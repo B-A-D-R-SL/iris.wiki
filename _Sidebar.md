@@ -110,7 +110,6 @@
 - [[Iteration 2 – Test Code Coverage]]
 - [[Iteration 2 – Acceptance Testing]]
 - [[Iteration 2 – System Testing]]
-- [[Release 1 – E2E Tests]]
 - [[Iteration 2 – Quality & Refactoring]]
 
 ---
@@ -126,7 +125,6 @@
 - [[Iteration 3 – Retrospective]]
 - [[Iteration 3 – Unit Testing]]
 - [[Iteration 3 – Test Code Coverage]]
-- [[Iteration 3 – E2E Tests]]
 
 ### Iteration 4
 - [[Iteration 4 – Summary]]
@@ -136,7 +134,6 @@
 - [[Iteration 4 – Retrospective]]
 - [[Iteration 4 – Unit Testing]]
 - [[Iteration 4 – Test Code Coverage]]
-- [[Iteration 4 – E2E Tests]]
 - [[Pilot Usability Testing]]
 
 ---
@@ -157,7 +154,6 @@
 - [[Iteration 5 – Code Review Report]]
 - [[Iteration 5 – Unit Testing]]
 - [[Iteration 5 – Test Code Coverage]]
-- [[Iteration 5 – E2E Tests]]
 
 ### Iteration 6
 - [[Iteration 6 – Summary]]
@@ -170,7 +166,6 @@
 - [[Iteration 6 – Code Review Report]]
 - [[Iteration 6 – Unit Testing]]
 - [[Iteration 6 – Test Code Coverage]]
-- [[Iteration 6 – E2E Tests]]
 
 ---
 
@@ -188,7 +183,6 @@
 ---
 
 ## Appendix
-- [[E2E Tool Comparison]]
 - [[Indoor Mapping Guide]]
 - [[SonarQube]]
 - [[External Libraries]]
