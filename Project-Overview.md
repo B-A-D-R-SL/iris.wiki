@@ -23,4 +23,4 @@ The committed scope follows a complete workflow:
 
 **Onboarding & Verification → Needs & Goods → Matching & Prioritization → Reservation & Pickup → Community Assistance → Impact Reporting**
 
-This structure allows Iris to function as more than a simple donation marketplace by combining redistribution, decision support, community-resource discovery, and nonprofit operations within a single platform. :chatgpt-content-reference{index="3"}
+This structure allows Iris to function as more than a simple donation marketplace by combining redistribution, decision support, community-resource discovery, and nonprofit operations within a single platform.
