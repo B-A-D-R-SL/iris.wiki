@@ -17,7 +17,7 @@ The system includes several major components:
 - **Administrative review and oversight**
 - **Impact reporting and analytics**
 
-AI is used to assist with conversational intake, document extraction, resource retrieval, and review support, while deterministic services handle decisions that must remain reproducible and auditable, such as eligibility, prioritization, and reservation rules. :chatgpt-content-reference{index="2"}
+AI is used to assist with conversational intake, document extraction, resource retrieval, and review support, while deterministic services handle decisions that must remain reproducible and auditable, such as eligibility, prioritization, and reservation rules.
 
 The committed scope follows a complete workflow:
 
