@@ -114,8 +114,6 @@
 
 ---
 
-## Release 2
-- [[Release 2 Overview]]
 
 ### Iteration 3
 - [[Iteration 3 – Summary]]
