@@ -1,26 +1,23 @@
 ## Project Overview
 
-**Iris** is an end-to-end community-service platform designed to support the redistribution of surplus goods through **B.A.D.R.** The system brings together three main groups: **beneficiaries**, **businesses and partner organizations**, and **B.A.D.R. staff**.
+**Iris** is a phone-first, bilingual web application developed for **B.A.D.R.**, a Montréal nonprofit organization. The platform combines two main functions: **verifying household eligibility for assistance** and **redistributing surplus goods to eligible households**.
 
-The platform supports the full redistribution workflow, from beneficiary onboarding and eligibility verification to donation publishing, matching, reservation, pickup, and impact reporting. Businesses can publish available goods with details such as category, quantity, pickup location, and availability period, while verified beneficiaries can search for and reserve resources that meet their needs.
+Households can apply either **online or in person at B.A.D.R.**. Eligibility is determined using the household's composition, the income reported on each adult's **Revenu Québec Notice of Assessment**, and official low-income thresholds. For online applications, Iris can use AI-assisted document reading to extract the required information and automate straightforward cases, while uncertain or sensitive cases are sent to B.A.D.R. staff for human review.
 
-Iris also allows beneficiaries and community organizations to register their needs. When resources are limited, the platform can apply transparent prioritization rules defined with B.A.D.R. to help determine how available goods should be allocated.
+Once approved, households can browse surplus goods posted by participating businesses and by **B.A.D.R. itself**, reserve available items, and collect them from the corresponding store using a **pickup code or QR code**. When demand exceeds supply, priority tiers are used so that households with greater need receive earlier access to new listings.
 
-The system includes several major components:
+The platform supports several types of users:
 
-- **Beneficiary onboarding and eligibility verification**
-- **Donation and inventory management**
-- **Needs registration and supply-demand matching**
-- **Reservation and pickup management**
-- **Transparent prioritization of limited resources**
-- **Multilingual community-resource assistant**
-- **Administrative review and oversight**
-- **Impact reporting and analytics**
+- **Households** – apply for eligibility, browse goods, make reservations, and manage their file
+- **Partner stores** – publish surplus goods and manage pickups
+- **Businesses** – apply to become approved Iris partners
+- **B.A.D.R. intake workers** – register and assist households in person
+- **B.A.D.R. administrators** – review applications, manage partners and rules, handle exceptional cases, and monitor the platform
 
-AI is used to assist with conversational intake, document extraction, resource retrieval, and review support, while deterministic services handle decisions that must remain reproducible and auditable, such as eligibility, prioritization, and reservation rules.
+Iris is designed with **privacy, fairness, and accountability** as core requirements. Personal information is minimized, sensitive decisions remain reviewable by B.A.D.R. staff, important actions are recorded in an audit log, and personal data is hosted in Canada in accordance with **Quebec Law 25**.
 
-The committed scope follows a complete workflow:
+The core workflow of the system is:
 
-**Onboarding & Verification → Needs & Goods → Matching & Prioritization → Reservation & Pickup → Community Assistance → Impact Reporting**
+**Household Registration → Eligibility Verification → Goods Published → Priority & Browsing → Reservation → Pickup**
 
-This structure allows Iris to function as more than a simple donation marketplace by combining redistribution, decision support, community-resource discovery, and nonprofit operations within a single platform.
+Additional features such as **needs-based matching, a community-resource assistant, and furniture redistribution** are planned as secondary or stretch functionality depending on project progress.
