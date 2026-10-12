@@ -2,9 +2,7 @@
 
 Low-fidelity wireframes for Iris: partner, store, household, registration and staff screens.
 
-**Figma:** [Iris Wireframes](https://www.figma.com/design/mxXyzEOGl4nuDVdYeoRNPA/Wireframes?node-id=0-1&m=dev) · **Status:** draft for review · **Updated:** 2026-10-12
-
-**Tasks:** SET-11 (#402) by Anthony Monaco · SET-10 screens by Vladimir, rebuilt in the same format
+**Figma:** [Iris Wireframes](https://www.figma.com/design/mxXyzEOGl4nuDVdYeoRNPA/Wireframes?node-id=0-1&m=dev) 
 
 ## How to read
 
@@ -30,6 +28,8 @@ Low-fidelity wireframes for Iris: partner, store, household, registration and st
 
 A business opens the partner form from the public welcome page, fills it in and sends its application. Also shows the form with errors and the "application already open" screen.
 
+<img width="100%" alt="Partner - Become a partner" src="https://github.com/user-attachments/assets/15b7f03c-6adc-4b5d-8413-9f0cf5e01e8d" />
+
 ---
 
 ## Store
@@ -38,21 +38,32 @@ A business opens the partner form from the public welcome page, fills it in and 
 
 From Today, store staff fill in the listing form, pick a category and publish, then see the new listing in My listings. Also shows the form with errors.
 
+<img width="100%" alt="Store - Post a listing" src="https://github.com/user-attachments/assets/206358b7-4951-4c42-a912-5932b46c188e" />
+
+
 ### S2 · Confirm a pickup
 
 From Today, store staff scan the household's QR code, find the reservation and confirm the pickup. Also shows typing the code by hand, nothing expected today, a late pickup, and the unknown, other store, already picked up and cancelled code cases.
+
+<img width="100%" alt="Store - Confirm a pickup" src="https://github.com/user-attachments/assets/fa56b843-ab30-4c20-860c-a4ba67a138b7" />
 
 ### S3 · Edit a listing
 
 From Today, store staff open My listings, change a listing and save it. Also shows an empty My listings and a quantity set below the units already reserved.
 
+<img width="100%" alt="Store - Edit a listing" src="https://github.com/user-attachments/assets/ff5533b7-2b8c-483a-880a-329a2b96c6bc" />
+
 ### S4 · Cancel a listing
 
 From Today, store staff open My listings, cancel a listing and confirm it in a dialog.
 
+<img width="100%" alt="Store - Cancel a listing" src="https://github.com/user-attachments/assets/43d567b0-c630-4353-ba9d-06c16684d7c0" />
+
 ### S5 · Repost a listing
 
 From Today, store staff open My listings, copy a past listing with a new pickup day and times, and publish it again.
+
+<img width="100%" alt="Store - Repost a listing" src="https://github.com/user-attachments/assets/95c799d7-0e0e-49e5-8bb7-a00a6264c3b9" />
 
 ---
 
@@ -62,13 +73,19 @@ From Today, store staff open My listings, copy a past listing with a new pickup 
 
 From the household home, the household browses the offers, filters on today, opens a listing and reserves it, then sees it in My reservations. Also shows a file not approved yet, no results, a sold-out listing and the limit of 3 reservations.
 
+<img width="100%" alt="Household - Find and reserve" src="https://github.com/user-attachments/assets/4c53f6e7-4673-4f85-9b27-eba0e6ace5a8" />
+
 ### H2 · Pick up with the code
 
 From the household home, the household opens My reservations, shows its QR code at the store, then sees the reservation marked as picked up. Also shows an empty My reservations.
 
+<img width="100%" alt="Household - Pick up with the code" src="https://github.com/user-attachments/assets/f7be177a-0dd6-4885-97f6-d375fa158a70" />
+
 ### H3 · Cancel a reservation
 
 From the household home, the household cancels a reservation and confirms it in a dialog. Also shows the case where the pickup window has already started.
+
+<img width="100%" alt="Household - Cancel a reservation" src="https://github.com/user-attachments/assets/cea21286-f559-4377-84ba-93c007b1cf72" />
 
 ---
 
