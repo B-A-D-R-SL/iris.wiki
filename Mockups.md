@@ -95,7 +95,7 @@ From the household home, the household cancels a reservation and confirms it in 
 
 From the welcome page, a household creates an account, verifies its email, fills in its contact details, household, resources and needs, and uploads its documents, then reviews and submits its application. Also shows signing in, a saved draft, the Iris assistant, invalid answers, a failed upload and asking for help.
 
-<img width="4620" height="2787" alt="Registration" src="https://github.com/user-attachments/assets/b6004dc0-cd53-4b1d-9645-cd332ba16c93" />
+<img width="100%" alt="Registration" src="https://github.com/user-attachments/assets/e9cc8120-3a2f-4aa4-94c4-b8b225ec67ee" />
 
 ---
 
@@ -105,33 +105,24 @@ From the welcome page, a household creates an account, verifies its email, fills
 
 From Households, staff search for a household and open its record. Also shows no results and a document the staff member's role can't open.
 
-<img width="2308" height="2537" alt="Staff household" src="https://github.com/user-attachments/assets/9a5c61d9-af2c-4fbe-832c-503d6b99abfa" />
+<img width="100%" alt="Staff household" src="https://github.com/user-attachments/assets/98aaebe7-ce5c-401c-98e4-670ba7fa53b2" />
 
 ### W2 · Review a flagged application
 
 From Households, an admin opens the review queue, reviews a flagged application and asks the household for a clearer document. Also shows approving the application, closing it with a reason, and a decision that couldn't be saved.
 
-<img width="1631" height="857" alt="image" src="https://github.com/user-attachments/assets/398acbe1-8114-412b-b4c6-336cb2f62a1d" />
-<img width="1625" height="932" alt="image" src="https://github.com/user-attachments/assets/9fb97d4f-efc1-401c-8b69-6713ff8715ba" />
-<img width="1518" height="822" alt="image" src="https://github.com/user-attachments/assets/a3b9b5c6-05e1-484c-a0be-6b48a80cc76b" />
-<img width="1066" height="797" alt="image" src="https://github.com/user-attachments/assets/c05c6fcc-609a-496d-b309-778a760ccce6" />
-<img width="1480" height="715" alt="image" src="https://github.com/user-attachments/assets/03fc9842-4f75-45e6-a527-6cb09014bc2f" />
-<img width="747" height="695" alt="image" src="https://github.com/user-attachments/assets/bbfe0b9a-0b8e-41e6-96c2-37efe11fd98d" />
+<img width="100%" alt="Staff Review-application" src="https://github.com/user-attachments/assets/2a27345a-9014-4008-b415-bee9fbf7cb84" />
 
 ### W3 · Register a household in person
 
 From Households, an intake worker registers a household at the counter, checks for a possible duplicate and sends the file for review. Also shows a saved draft.
 
-<img width="992" height="917" alt="image" src="https://github.com/user-attachments/assets/17e52015-d2ad-4df5-9db8-75cd10887917" />
-<img width="691" height="925" alt="image" src="https://github.com/user-attachments/assets/48287b38-a8a4-402e-a3ad-fffa372ab70b" />
-<img width="852" height="828" alt="image" src="https://github.com/user-attachments/assets/4ed7ddc8-38f7-4427-acd4-5cc5987e2c73" />
-<img width="1090" height="932" alt="image" src="https://github.com/user-attachments/assets/e66a0418-510d-424c-9a01-bc121709afaa" />
+<img width="100%" alt="Staff register-household" src="https://github.com/user-attachments/assets/1ce45f1d-65f8-4208-8464-3669f6cc0c17" />
 
 ### W4 · Review a partnership application
 
 From Households, an admin opens the partnership applications, reviews a business and approves it. Also shows asking the business for clarification.
 
-<img width="1795" height="947" alt="image" src="https://github.com/user-attachments/assets/96851ee4-d9a5-456c-94b2-39bfe1f7fc59" />
-<img width="1407" height="922" alt="image" src="https://github.com/user-attachments/assets/7e1219f4-4af2-4d47-8892-51504691b90f" />
+<img width="100%" alt="Staff Review-partnership-application" src="https://github.com/user-attachments/assets/8d4ce30e-7481-4f30-8760-cfd876797bda" />
 
 
