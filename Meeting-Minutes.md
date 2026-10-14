@@ -2,8 +2,8 @@
 
 ## Table of Contents
 
-- [[October 5, 2026](app://-/index.html#october-5-2026)](#october-5-2026)
-- [[October 13, 2026](app://-/index.html#october-13-2026)](#october-13-2026)
+- [October 5, 2026](#october-5-2026)
+- [October 13, 2026](#october-13-2026)
 
 ---
 
