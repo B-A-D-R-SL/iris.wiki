@@ -1,31 +1,71 @@
 # Team Meeting Minutes
 
 ## Table of Contents
-- [October 5, 2026](#october-5-2026)
+
+- [[October 5, 2026](app://-/index.html#october-5-2026)](#october-5-2026)
+- [[October 13, 2026](app://-/index.html#october-13-2026)](#october-13-2026)
 
 ---
 
 ## October 5, 2026
+
 **Duration:** 75 minutes
 
 ### Meeting Discussion
 
-* **Coding Practices**
-  * **@Leon K.** discussed Git naming conventions and workflow with a tool (`githooks`).
-  * Proposed branch hierarchy: `Main` $\leftarrow$ `Release` $\leftarrow$ `Epic` $\leftarrow$ `User Story`
-  * Task-specific branches are not required, but commits should remain tightly scoped to a single task.
-  * Since we will all be using AI-assisted coding tools, we should define shared coding practices and instructions in a `.codex` or `.claude` folder within the project workspace.
+- **Coding Practices**
 
-* **Weekly Meetings**
-  * Set up recurring weekly meeting times.
+  - **@Leon K.** discussed Git naming conventions and workflow with a tool (`githooks`).
+  - Proposed branch hierarchy: `Main` $\leftarrow$ `Release` $\leftarrow$ `Epic` $\leftarrow$ `User Story`
+  - Task-specific branches are not required, but commits should remain tightly scoped to a single task.
+  - Since we will all be using AI-assisted coding tools, we should define shared coding practices and instructions in a `.codex` or `.claude` folder within the project workspace.
 
-* **Software Architecture**
-  * Defined and discussed the overall software architecture.
+- **Weekly Meetings**
 
-* **GitHub Project Structure**
-  * Discussed how the GitHub project will be organized and how development iterations will work.
+  - Set up recurring weekly meeting times.
 
-* **Next Steps**
-  * Establish pair-programming assignments.
-  * Set up Azure subscriptions and accounts.
-  * Determine whether an NDA is required.
+- **Software Architecture**
+
+  - Defined and discussed the overall software architecture.
+
+- **GitHub Project Structure**
+
+  - Discussed how the GitHub project will be organized and how development iterations will work.
+
+- **Next Steps**
+
+  - Establish pair-programming assignments.
+  - Set up Azure subscriptions and accounts.
+  - Determine whether an NDA is required.
+
+---
+
+## October 13, 2026
+
+**Duration:** 30 minutes
+
+### Meeting Discussion
+
+- **Task Review**
+
+  - Reviewed current tasks and overall progress.
+  - Discussed current blockers and task dependencies.
+
+- **Task Blockers and Priorities**
+
+  - Identified a potential risk with layered blocked tasks, where one task may depend on another task that is itself blocked.
+  - For example, Task C could be blocked by Task B, while Task B is blocked by Task A.
+  - To reduce this risk, blocked and dependent tasks were given higher priority, especially with the deadline in 5 days.
+
+- **User Personas (UX)**
+
+  - Reviewed and discussed the user personas that have already been created.
+
+- **UI/UX Design**
+
+  - Presented the current UI mockups and user flows in Figma.
+
+- **SonarQube Setup**
+
+  - Discussed the SonarQube setup.
+  - **Vlad** requires admin approval before the setup can be completed.
