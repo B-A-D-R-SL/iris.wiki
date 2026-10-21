@@ -13,7 +13,7 @@
 
 The team's unit testing standards are on [[Rules]].
 
-## Set up today
+## Set up
 
 | Part | Tools | Where the tests live |
 | --- | --- | --- |
