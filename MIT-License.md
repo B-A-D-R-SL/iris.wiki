@@ -6,7 +6,7 @@ Iris is open source under the MIT License ([LICENSE](https://github.com/B-A-D-R-
 - The copyright notice and the license text must stay with every copy.
 - The software comes without any warranty, and its authors aren't liable for how it's used.
 
-Third-party packages keep their own licenses; see [[Licenses]].
+Third-party packages keep their own licenses. They're listed in [backend/pyproject.toml](https://github.com/B-A-D-R-SL/iris/blob/main/backend/pyproject.toml) and [frontend/package.json](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/package.json).
 
 ## Full text
 

@@ -1,42 +1,26 @@
-Iris has two jobs for B.A.D.R.:
-
-1. **Verify that a household is low-income**, online or at B.A.D.R.'s office, using each adult's Revenu Québec notice of assessment and the official low-income cut-offs.
-2. **Get surplus food and goods to those households.** Partner stores, and B.A.D.R. itself as a store, post their surplus. Verified households reserve it and pick it up at the store with a code. Households most in need see new listings first.
-
-Every requirement is written as a user story in GitHub. This page gives the overview; the stories themselves are in [[User Stories]].
-
-## Users
-
-| User | What they do in Iris |
-| --- | --- |
-| Household (account holder) | Applies, uploads notices of assessment, browses and reserves surplus, picks it up |
-| Partner store staff and managers | Post surplus, see today's pickups, confirm pickups; managers invite their staff |
-| Business applying to be a partner | Fills in the public "Become a partner" form |
-| B.A.D.R. intake worker | Registers walk-in households, searches files, reserves for people who need help |
-| B.A.D.R. admin | Approves partners, decides review cases, sets the rules, sees reports and the audit log |
-
-See [[Personas]] for the people behind these roles.
+What Iris must do, by feature area. How Iris works and who uses it is on [[Project Overview]]; the people behind each role are on [[Personas]].
 
 ## Feature areas
 
-Each feature area is an epic in GitHub.
+Each feature area is an epic in GitHub. The story counts link to its user stories.
 
-| Epic | What it covers |
-| --- | --- |
-| [ES-01 Accounts & access](https://github.com/B-A-D-R-SL/iris/issues/421) | Sign-in, household accounts, staff and store invitations, roles, two-factor sign-in, language |
-| [ES-02 Partner stores](https://github.com/B-A-D-R-SL/iris/issues/438) | B.A.D.R. as a store, businesses applying to become partners, admin approval, store management |
-| [ES-03 Household registration & verification](https://github.com/B-A-D-R-SL/iris/issues/456) | Walk-in and online registration, notices of assessment, AI reading, eligibility, automatic approval, duplicates |
-| [ES-04 Household file lifecycle](https://github.com/B-A-D-R-SL/iris/issues/481) | Status, expiry, reminders, renewal, changes, suspension |
-| [ES-05 Surplus listings](https://github.com/B-A-D-R-SL/iris/issues/490) | Posting, safety checks, categories, browsing, editing, store pickup list |
-| [ES-06 Reservations & pickup](https://github.com/B-A-D-R-SL/iris/issues/512) | Reserving, pickup codes, cancelling, confirming pickups, no-shows, history |
-| [ES-07 Priority & fairness](https://github.com/B-A-D-R-SL/iris/issues/529) | Priority score and tiers, early access by tier, strikes, overrides, priority settings |
-| [ES-08 Notifications](https://github.com/B-A-D-R-SL/iris/issues/537) | Emails, reminders, digest, failed emails, no sensitive data in emails |
-| [ES-09 Staff console, review & audit](https://github.com/B-A-D-R-SL/iris/issues/546) | Audit log, household search and page, notes, review queue and decisions, rule settings |
-| [ES-10 Reporting](https://github.com/B-A-D-R-SL/iris/issues/561) | Dashboard, CSV export, value redistributed |
-| [ES-11 Privacy rights (Law 25)](https://github.com/B-A-D-R-SL/iris/issues/565) | Privacy page, retention, data download, consents, human review, corrections, account closure, incident register |
-| [ES-12 Needs & matching](https://github.com/B-A-D-R-SL/iris/issues/574) | Households declare needs and get matching listings |
-| [ES-13 Community resource assistant](https://github.com/B-A-D-R-SL/iris/issues/578) | Answers about local resources from approved sources |
-| [ES-14 Furniture](https://github.com/B-A-D-R-SL/iris/issues/584) | Donors offer furniture through B.A.D.R. |
+| Epic | What it covers | Stories |
+| --- | --- | --- |
+| [ES-01 Accounts & access](https://github.com/B-A-D-R-SL/iris/issues/421) | Sign-in, household accounts, staff and store invitations, roles, two-factor sign-in, language | [10](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+accounts%22): 8 Must, 2 Should |
+| [ES-02 Partner stores](https://github.com/B-A-D-R-SL/iris/issues/438) | B.A.D.R. as a store, businesses applying to become partners, admin approval, store management | [5](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+partner-stores%22): 4 Must, 1 Should |
+| [ES-03 Household registration & verification](https://github.com/B-A-D-R-SL/iris/issues/456) | Walk-in and online registration, notices of assessment, AI reading, eligibility, automatic approval, duplicates | [11](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+registration%22): 11 Must |
+| [ES-04 Household file lifecycle](https://github.com/B-A-D-R-SL/iris/issues/481) | Status, expiry, reminders, renewal, changes, suspension | [6](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+file-lifecycle%22): 5 Must, 1 Should |
+| [ES-05 Surplus listings](https://github.com/B-A-D-R-SL/iris/issues/490) | Posting, safety checks, categories, browsing, editing, store pickup list | [8](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+listings%22): 5 Must, 3 Should |
+| [ES-06 Reservations & pickup](https://github.com/B-A-D-R-SL/iris/issues/512) | Reserving, pickup codes, cancelling, confirming pickups, no-shows, history | [9](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+reservations%22): 8 Must, 1 Should |
+| [ES-07 Priority & fairness](https://github.com/B-A-D-R-SL/iris/issues/529) | Priority score and tiers, early access by tier, strikes, overrides, priority settings | [7](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+priority%22): 7 Must |
+| [ES-08 Notifications](https://github.com/B-A-D-R-SL/iris/issues/537) | Emails, reminders, digest, failed emails, no sensitive data in emails | [5](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+notifications%22): 3 Must, 2 Should |
+| [ES-09 Staff console, review & audit](https://github.com/B-A-D-R-SL/iris/issues/546) | Audit log, household search and page, notes, review queue and decisions, rule settings | [8](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+staff-console%22): 7 Must, 1 Should |
+| [ES-10 Reporting](https://github.com/B-A-D-R-SL/iris/issues/561) | Dashboard, CSV export, value redistributed | [3](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+reporting%22): 2 Must, 1 Should |
+| [ES-11 Privacy rights (Law 25)](https://github.com/B-A-D-R-SL/iris/issues/565) | Privacy page, retention, data download, consents, human review, corrections, account closure, incident register | [8](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+privacy%22): 7 Must, 1 Should |
+| [ES-12 Needs & matching](https://github.com/B-A-D-R-SL/iris/issues/574) | Households declare needs and get matching listings | [3](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+needs%22): 3 Should |
+| [ES-13 Community resource assistant](https://github.com/B-A-D-R-SL/iris/issues/578) | Answers about local resources from approved sources | [5](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+assistant%22): 5 Should |
+| [ES-14 Furniture](https://github.com/B-A-D-R-SL/iris/issues/584) | Donors offer furniture through B.A.D.R. | [4](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+furniture%22): 4 Could |
+| **Total** | | **92**: 67 Must, 21 Should, 4 Could |
 
 ## Scope
 

@@ -31,4 +31,4 @@ Set by the team where B.A.D.R. hadn't specified anything; an admin can change th
 
 ## Low running cost
 
-B.A.D.R. is a nonprofit with no developers, so Iris has to be cheap to run after the project ends. Hosting is estimated at about 35 to 50 USD per month, covered by B.A.D.R.'s Microsoft nonprofit grant. See [[Cloud Cost Estimation]].
+B.A.D.R. is a nonprofit with no developers, so Iris has to be cheap to run after the project ends. Costs are on [[Cloud Cost Estimation]].

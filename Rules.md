@@ -124,22 +124,22 @@ it("should return true for valid email", () => {
 # Bug template
 
 ## 🐛 Bug
-Destination field becomes locked after selecting a room in indoor navigation.
+One-line summary of the bug.
 
 ## 📍 Location
-Indoor navigation – destination selection.
+Screen, page or module where it happens.
 
 ## ❌ Current Behavior
-User cannot change the destination unless they restart the navigation process.
+What happens now.
 
 ## ✅ Expected Behavior
-User should be able to change the destination freely after selecting a room.
+What should happen.
 
 ## 📝 Notes
-Might require enabling map tap listeners for both start and destination fields.
+Anything that helps reproduce or fix it.
 
 ## 🔗 Reference
-Originally reported in PR #259 comment.
+Where it was found, for example a pull request comment.
 
 when the bug is fixed and committed. Please comment the commit number on the bug issue itself
 

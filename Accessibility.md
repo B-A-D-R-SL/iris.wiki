@@ -1,14 +1,6 @@
 Iris should be usable by every household B.A.D.R. serves, including people with disabilities, people more comfortable in English, and people without a smartphone.
 
-## Targets
-
-| Area | Requirement |
-| --- | --- |
-| Accessibility | WCAG 2.1 AA: labels on every field, keyboard use, 4.5:1 contrast, visible focus |
-| Languages | Every screen and email in French (default) and English |
-| Devices | Works on phones from 360 px wide and on tablets; last two versions of Chrome, Safari (iOS), Firefox and Edge |
-
-These are NFR-01 to NFR-03 in [[Non-Functional Requirements]].
+The targets (WCAG 2.1 AA, French and English, phone-first) are NFR-01 to NFR-03 on [[Non-Functional Requirements]].
 
 ## No smartphone needed
 

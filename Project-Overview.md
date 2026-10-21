@@ -20,4 +20,4 @@ The core workflow of the system is:
 
 **Household Registration → Eligibility Verification → Goods Published → Priority & Browsing → Reservation → Pickup**
 
-Additional features such as **needs-based matching, a community-resource assistant, and furniture redistribution** are planned as secondary or stretch functionality depending on project progress.
+Additional features such as **needs-based matching, a community-resource assistant, and furniture redistribution** are planned as secondary or stretch functionality depending on project progress. The full scope is on [[Functional Requirements]].

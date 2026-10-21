@@ -2,7 +2,6 @@
 
 - Each scheduled story has a unit-tests task, for example [T-03.16.1 Unit tests: Eligibility engine](https://github.com/B-A-D-R-SL/iris/issues/458). Release 1 has 20.
 - At least one test per acceptance criterion ([[Acceptance Criteria]]).
-- A story isn't done until its unit-tests task is closed and CI is green.
 
 ## Test rules
 
@@ -17,7 +16,7 @@ The team's unit testing standards are on [[Rules]].
 
 | Part | Tools | Where the tests live |
 | --- | --- | --- |
-| Backend | pytest, pytest-django, factory_boy, coverage (70% minimum) | `backend/tests` and `backend/modules/<module>/tests` |
+| Backend | pytest, pytest-django, factory_boy, coverage | `backend/tests` and `backend/modules/<module>/tests` |
 | Frontend | Vitest, Testing Library, jsdom, coverage | Next to the code (`*.test.ts`, `*.test.tsx`) and `frontend/src/test` |
 | API types | Node's test runner | `frontend/scripts/test-api-generation.mjs` |
 

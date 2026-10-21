@@ -8,7 +8,7 @@ Every [[user story|User Stories]] lists its acceptance criteria: the conditions 
 
 ## How we use them
 
-- **Tests:** at least one test per acceptance criterion.
+- **Tests:** every criterion gets at least one test; see [[Testing Plan]].
 - **Done:** a story is done only when every criterion is met, along with the rest of the definition of done below.
 - **Sign-off:** B.A.D.R. confirms the story works, recorded with the `signed-off` label on the issue.
 

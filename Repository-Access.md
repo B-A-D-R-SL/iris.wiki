@@ -12,8 +12,4 @@ Every team member has write access to the repository and the Project Iris board 
 
 ## Protected main branch
 
-Nobody can push straight to `main` or bypass its rules, admins included. Every change goes through a pull request; see [[Pull Request & Code Review Process]].
-
-## Secrets
-
-Tokens used by CI, such as SonarQube's, are stored as GitHub Actions secrets and variables, which admins manage. They never go in the code; see [[Private Repository Policy]].
+Nobody can push straight to `main` or bypass its rules, admins included. See [[Pull Request & Code Review Process]].

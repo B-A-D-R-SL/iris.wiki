@@ -1,10 +1,4 @@
-## Targets
-
-From NFR-04 in [[Non-Functional Requirements]]:
-
-- 95% of data requests answered in under 500 ms at 100 requests per second
-- Household search under 1 second with 5,000 households
-- First page load under 3 seconds on a mid-range phone with 4G
+The overall performance targets are NFR-04 on [[Non-Functional Requirements]].
 
 ## Story targets
 

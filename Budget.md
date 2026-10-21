@@ -4,9 +4,7 @@
 - Hosting is covered by B.A.D.R.'s Microsoft nonprofit grant ([ADR 0001](https://github.com/B-A-D-R-SL/iris/blob/main/docs/adr/0001-tech-stack.md)).
 - B.A.D.R. signed a Sponsorship Acknowledgement form (see [[Stakeholder]]).
 
-## Spending limit
-
-Hosting must stay under 60 USD per month per environment, with a budget alert at that amount (NFR-07 in [[Non-Functional Requirements]]). Estimate: [[Cloud Cost Estimation]].
+Hosting costs and the spending limit are on [[Cloud Cost Estimation]].
 
 ## Tools
 

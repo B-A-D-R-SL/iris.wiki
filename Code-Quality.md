@@ -1,11 +1,6 @@
 ## Automated checks
 
-These run on every pull request ([[Continuous Integration]]).
-
-| Code | Tools |
-| --- | --- |
-| Python | Ruff (lint and format), mypy, import-linter (module boundaries), missing-migration check |
-| TypeScript and React | ESLint, Prettier, TypeScript with strict checking |
+Linters, formatters, type checks and tests run on every pull request; see [[Continuous Integration]].
 
 Ruff also enforces some of the [review rules](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/review-rules.md):
 
@@ -35,7 +30,3 @@ The quality gate checks new code:
 - coverage at least 80%
 - duplication at most 3%
 - every security hotspot reviewed
-
-## Code review
-
-Pull requests are checked against the ten review rules by a teammate and by CodeRabbit. See [[Pull Request & Code Review Process]].

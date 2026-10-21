@@ -24,7 +24,7 @@ Iteration 1 was about planning the project with B.A.D.R. and setting up our tool
 **Planning documents** (SET-04, [#383](https://github.com/B-A-D-R-SL/iris/issues/383))
 
 - In the repo: [README](https://github.com/B-A-D-R-SL/iris/blob/main/README.md), [AI usage record](https://github.com/B-A-D-R-SL/iris/blob/main/AI_USAGE.md), [project overview](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md), [personas](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/personas.md), [how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md), [architecture](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md) and the [Iteration 2 plan](https://github.com/B-A-D-R-SL/iris/blob/main/docs/06-planning/iteration-2.md).
-- In the wiki: [[Introduction]], [[Rules]], [[Requirements]], [[Project Overview]], [[Stakeholder]], [[Stakeholder Responsibilities]], [[Risks]], [[Missing Knowledge & Independent Learning]], [[Meeting Minutes]] and [[User Personas]].
+- In the wiki: [[Introduction]], [[Rules]], Requirements (now [[User Stories]]), [[Project Overview]], [[Stakeholder]], [[Stakeholder Responsibilities]], [[Risks]], [[Missing Knowledge & Independent Learning]], [[Meeting Minutes]] and User Personas (now [[Personas]]).
 
 ## Points
 
@@ -37,4 +37,4 @@ Iteration 1 was about planning the project with B.A.D.R. and setting up our tool
 ## Not done
 
 - No `Iteration1` tag was created on the submitted version.
-- Decision records 0002 to 0004 weren't written, and `CONTRIBUTING.md` and the testing strategy are still empty.
+- Decision records 0002 to 0004 were never committed, and `CONTRIBUTING.md` and the testing strategy were committed empty.

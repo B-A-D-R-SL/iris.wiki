@@ -12,9 +12,4 @@ How well Iris must work, beyond what it does.
 
 ## Privacy and security
 
-Quebec's privacy law (Law 25) applies, and B.A.D.R. is responsible for the data. Two rules shape everything:
-
-- No real personal data goes into Iris before B.A.D.R. signs the privacy impact assessment. Until then we only use generated test data.
-- Iris collects only what eligibility and pickups need.
-
-The full lists are on [[Privacy & Data Protection]] (PRV-01 to PRV-10) and [[Security]] (SEC-01 to SEC-10).
+These have their own pages: [[Privacy & Data Protection]] (PRV-01 to PRV-10) and [[Security]] (SEC-01 to SEC-10).

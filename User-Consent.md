@@ -26,6 +26,4 @@ Each purpose has its own box, in French and English:
 ## Rules
 
 - Each consent is stored with the version of the text and the time it was given.
-- Optional emails are off by default.
 - Households can withdraw optional consents later ([US-76](https://github.com/B-A-D-R-SL/iris/issues/569)).
-- No real personal data goes into Iris before B.A.D.R. signs the privacy impact assessment.

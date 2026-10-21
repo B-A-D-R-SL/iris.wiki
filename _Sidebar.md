@@ -2,7 +2,6 @@
 
 - [[Home]]
 - [[Introduction]]
-- [[Requirements]]
 - [[Rules]]
 
 ---
@@ -13,7 +12,6 @@
 - [[Stakeholder Responsibilities]]
 - [[Meeting Minutes]]
 - [[Initial Stakeholder Meetings]]
-- [[Iteration Reviews & Sign-Off]]
 - [[Risks]]
 - [[Missing Knowledge & Independent Learning]]
 
@@ -35,8 +33,6 @@
 - [[Diversity Statement]]
 - [[Accessibility]]
 - [[Privacy & Data Protection]]
-- [[Copyright & IP Agreement]]
-- [[Licenses]]
 - [[AI Usage Policy]]
 
 ---
@@ -49,7 +45,6 @@
 ---
 
 ## Architecture
-- [[Overall Architecture]]
 - [[Architecture Overview]]
 - [[Domain Model]]
 - [[Component Diagram]]
@@ -64,8 +59,6 @@
 
 ## UI Design
 - [[UI Design Overview]]
-- [[Personas]]
-- [[Equity & Accessibility]]
 - [[Mockups]]
 
 ---
@@ -113,7 +106,6 @@
 
 ---
 
-
 ### Iteration 3
 - [[Iteration 3 – Summary]]
 - [[Iteration 3 – Stakeholder Review]]
@@ -135,7 +127,6 @@
 
 ## Release 3
 - [[Release 3 Overview]]
-- [[Code Quality – SonarQube]]
 - [[Usability Testing]]
 
 ### Iteration 5
@@ -171,12 +162,3 @@
 - [[NDA]]
 - [[Copyright & IP]]
 - [[MIT License]]
-- [[End-User License Agreement]]
-
----
-
-## Appendix
-- [[Indoor Mapping Guide]]
-- [[SonarQube]]
-- [[External Libraries]]
-- [[Signed Agreements]]
