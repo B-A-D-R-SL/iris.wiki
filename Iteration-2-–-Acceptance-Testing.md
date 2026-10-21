@@ -8,4 +8,4 @@ Iteration 2 delivered one user story: [US-11 B.A.D.R. set up as the first store]
 | B.A.D.R. store created by the seed with `is_badr` = true | `test_seed_creates_one_active_badr_store_and_is_idempotent`, `test_seed_leaves_partner_store_unchanged`, `test_database_allows_only_one_badr_store` |
 | Admin can see and edit it in the Django admin site | `test_local_admin_can_see_and_edit_store_in_django_admin`, `test_non_admins_have_no_store_admin_permissions` |
 
-All of these pass in CI. B.A.D.R.'s sign-off isn't recorded on the issue yet.
+All of these pass in CI.

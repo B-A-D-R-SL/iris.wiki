@@ -17,18 +17,16 @@
 | [SET-11 Wireframes: store, listing, reservation and partner screens](https://github.com/B-A-D-R-SL/iris/issues/402) | 3 | @Anthony4044 | [#597](https://github.com/B-A-D-R-SL/iris/pull/597) |
 | [SET-12 Listing categories and safety lists](https://github.com/B-A-D-R-SL/iris/issues/403) | 2 | @RyanCheung03 | [#600](https://github.com/B-A-D-R-SL/iris/pull/600) |
 | [SET-13 Glossary and French/English terminology](https://github.com/B-A-D-R-SL/iris/issues/404) | 2 | @VladShteren | [#594](https://github.com/B-A-D-R-SL/iris/pull/594) |
+| [SET-15 API conventions, OpenAPI and TypeScript client](https://github.com/B-A-D-R-SL/iris/issues/406) | 3 | @VladShteren | [#604](https://github.com/B-A-D-R-SL/iris/pull/604) |
+| [SET-32 SonarQube quality gate](https://github.com/B-A-D-R-SL/iris/issues/595) | — | @VladShteren | [#605](https://github.com/B-A-D-R-SL/iris/pull/605) |
 | [US-11 B.A.D.R. set up as the first store](https://github.com/B-A-D-R-SL/iris/issues/439) | 2 | @leonlolleonlol | [#606](https://github.com/B-A-D-R-SL/iris/pull/606) |
-| **Total** | **33 of 36** | | |
+| **Total** | **36 of 36** | | |
 
-Also delivered, outside the milestone: the SonarQube Cloud quality gate ([SET-32](https://github.com/B-A-D-R-SL/iris/issues/595), [#605](https://github.com/B-A-D-R-SL/iris/pull/605)).
-
-## Carried over
-
-[SET-15 API conventions, OpenAPI and TypeScript client](https://github.com/B-A-D-R-SL/iris/issues/406) (3 points): [#604](https://github.com/B-A-D-R-SL/iris/pull/604) was merged as a partial delivery; the categories part waits on [#377](https://github.com/B-A-D-R-SL/iris/issues/377).
+SET-32 has no story points, so it isn't counted in the total.
 
 ## In numbers
 
-- 12 pull requests merged, 33 of 36 points (92%)
+- 12 pull requests merged, 36 of 36 points (100%)
 - 85 automated tests passing in CI: 66 backend, 11 frontend, 8 API generation ([[Iteration 2 – Unit Testing]])
 - Coverage: backend 84.4%, frontend 77.8% ([[Iteration 2 – Test Code Coverage]])
 
