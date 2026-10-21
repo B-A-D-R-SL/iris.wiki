@@ -97,14 +97,11 @@
 
 ### Iteration 1
 - [[Iteration 1 – Summary]]
-- [[Iteration 1 – Meeting Minutes]]
 - [[Iteration 1 – Stakeholder Review]]
 - [[Iteration 1 – Sign-Off]]
-- [[Iteration 1 – Retrospective]]
 
 ### Iteration 2
 - [[Iteration 2 – Summary]]
-- [[Iteration 2 – Meeting Minutes]]
 - [[Iteration 2 – Stakeholder Review]]
 - [[Iteration 2 – Sign-Off]]
 - [[Iteration 2 – Retrospective]]
@@ -119,7 +116,6 @@
 
 ### Iteration 3
 - [[Iteration 3 – Summary]]
-- [[Iteration 3 – Meeting Minutes]]
 - [[Iteration 3 – Stakeholder Review]]
 - [[Iteration 3 – Sign-Off]]
 - [[Iteration 3 – Retrospective]]
@@ -128,7 +124,6 @@
 
 ### Iteration 4
 - [[Iteration 4 – Summary]]
-- [[Iteration 4 – Meeting Minutes]]
 - [[Iteration 4 – Stakeholder Review]]
 - [[Iteration 4 – Sign-Off]]
 - [[Iteration 4 – Retrospective]]
@@ -145,7 +140,6 @@
 
 ### Iteration 5
 - [[Iteration 5 – Summary]]
-- [[Iteration 5 – Meeting Minutes]]
 - [[Iteration 5 – Stakeholder Review]]
 - [[Iteration 5 – Sign-Off]]
 - [[Iteration 5 – Retrospective]]
@@ -157,7 +151,6 @@
 
 ### Iteration 6
 - [[Iteration 6 – Summary]]
-- [[Iteration 6 – Meeting Minutes]]
 - [[Iteration 6 – Stakeholder Review]]
 - [[Iteration 6 – Sign-Off]]
 - [[Iteration 6 – Retrospective]]
