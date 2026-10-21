@@ -33,8 +33,3 @@ Iteration 1 was about planning the project with B.A.D.R. and setting up our tool
 | SET-03 Project board and repository settings | 2 | Done |
 | SET-04 Planning documents and Iteration 1 submission | 2 | Done |
 | **Total** | **4 of 4** | |
-
-## Not done
-
-- No `Iteration1` tag was created on the submitted version.
-- Decision records 0002 to 0004 were never committed, and `CONTRIBUTING.md` and the testing strategy were committed empty.
