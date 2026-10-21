@@ -1,14 +1,16 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/B-A-D-R-SL/iris/images/iris-banner.jpg" alt="Iris and B.A.D.R. banner: Connecting Needs. Empowering Communities." width="100%">
+</p>
 
-<img width="2244" height="701" alt="image" src="https://github.com/user-attachments/assets/ec71ffb9-1f2a-4ca1-89f3-f6dc54cfea3c" />
+<h2 align="center">Community Service, Goods Redistribution &amp; Decision-Support Platform</h2>
 
-### Community Service, Goods Redistribution & Decision-Support Platform
+<p align="center"><em>Connecting community needs with available resources through transparent, secure, and human-centered technology.</em></p>
 
-> **Connecting community needs with available resources through transparent, secure, and human-centered technology.**
-
-**Course:** SOEN 490 Capstone Project  
-**Term:** Fall 2026 – Winter 2027  
-**Community Partner:** B.A.D.R. — Bureau Associatif pour la Diversité et la Réinsertion  
-**Stakeholder:** Nadia Misraoui, General Coordinator  
+<p align="center">
+  <b>SOEN 490 Capstone Project</b> · Fall 2026 – Winter 2027<br>
+  Community partner: <b>B.A.D.R.</b>, Bureau Associatif pour la Diversité et la Réinsertion<br>
+  Stakeholder: Nadia Misraoui, General Coordinator
+</p>
 
 ---
 
