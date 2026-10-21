@@ -8,6 +8,7 @@ A task is considered **Done** when:
 * 📊 Unit test code coverage is 80% or higher unless justified  
 * ✅ All tests pass successfully  
 * Team members are responsible for putting their tasks to "In Progress" and "closed" when it's done
+* 🗂️ Board columns: Backlog → Ready → In Progress → In Review → Done ([how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md))
 
 ---
 

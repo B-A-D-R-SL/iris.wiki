@@ -32,6 +32,7 @@ Iris holds personal and financial information about low-income households, so se
 - **Password checks.** Passwords that are too short, too common, only numbers or too close to the user's details are refused.
 - **Dependency audits.** CI fails on known vulnerabilities: `pip-audit` for the backend, and `pnpm audit` on high and critical issues for the frontend.
 - **Locked-down CI.** The CI workflow has read-only access and pins every action to an exact commit.
+- **Logs without personal data.** Backend logs keep only a fixed list of fields; message text, exception details, request bodies, query strings, headers and personal information are dropped ([[Infrastructure & Tools]]).
 - **Code review.** [Review rules](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/review-rules.md) 4 (every endpoint checks role and ownership, deny by default) and 5 (no sensitive data in logs, emails or storage). CodeRabbit's setup includes matching "Role and ownership" and "Sensitive data" checks.
 - **Branch protection.** `main` only accepts pull requests with a teammate's approval and passing backend and frontend checks.
 - **SonarQube Cloud.** Pull requests and `main` are scanned, and the quality gate includes security conditions.

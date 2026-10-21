@@ -30,3 +30,16 @@ Each feature area is an epic in GitHub. The story counts link to its user storie
 | **Should** (if time allows) | Needs matching, community resource assistant, conveniences (repost, digest, store self-service, alternate for pickups) |
 | **Could** (stretch) | Furniture through B.A.D.R. |
 | **Won't** (out of scope) | Food bank management (memberships, baskets, weekly slots); online payment; SMS; native mobile apps; delivery routing; demand forecasting; immigration status checks; other organizations using Iris |
+
+## Detailed specifications
+
+Kept in the repository next to the code:
+
+| Document | What it covers |
+| --- | --- |
+| [Business rules](https://github.com/B-A-D-R-SL/iris/blob/main/docs/02-requirements/business-rules.md) | Listing categories with their default values, and prohibited items |
+| [Forms and fields](https://github.com/B-A-D-R-SL/iris/blob/main/docs/02-requirements/forms-and-fields.md) | Every field of the partner application, store and listing forms, with its labels and validation |
+| [Glossary](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/glossary.md) | French and English terms used on screens and in code |
+| [API](https://github.com/B-A-D-R-SL/iris/blob/main/docs/03-design/api.md) | API conventions and every planned endpoint, with its status |
+| [Low-income thresholds](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-data/lico-thresholds.md) | The Statistics Canada cut-offs used for eligibility |
+| [Mock notices of assessment](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-data/mock-notices-of-assessment.md) | The generated test notices and the cases they cover |
