@@ -4,6 +4,7 @@
 
 - [October 5, 2026](#october-5-2026)
 - [October 13, 2026](#october-13-2026)
+- [October 20, 2026](#october-20-2026)
 
 ---
 
@@ -69,3 +70,28 @@
 
   - Discussed the SonarQube setup.
   - **Vlad** requires admin approval before the setup can be completed.
+
+---
+
+## October 20, 2026
+
+### Meeting Discussion
+
+- **Pull Requests**
+
+  - **Vlad** is closing the pull requests for `set-15` and `set-32`.
+  - **Leon** plans to submit a pull request tonight. **Reuven** will review it.
+
+- **Sprint Planning and GitHub Issues**
+
+  - Discussed how to plan future sprints based on the work completed in prior sprints.
+  - Discussed how often new issues should be posted on GitHub.
+
+- **Story Naming**
+
+  - Discussed naming policies for epic stories and user stories.
+
+- **AI Usage**
+
+  - The team will ask the professor to clarify what counts as “AI-generated” work. The discussion distinguished delegating entire GitHub user stories to an AI tool from understanding the requirements, designing a solution, requesting a specific output, and reviewing the result.
+  - The team’s policy is to give AI tools bounded tasks and review everything they generate to ensure it meets the requirements and aligns with user intent.
