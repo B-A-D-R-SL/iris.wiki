@@ -27,9 +27,9 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 #### Iteration 2
 
 - SET-05 Database schema review and ERD ([#384](https://github.com/B-A-D-R-SL/iris/issues/384)):
-  - Reviewed the Release 1 database schema, identified missing fields and clarified user and address storage ([#385](https://github.com/B-A-D-R-SL/iris/issues/385)).
+  - Worked on the Release 1 database schema, identified missing fields and clarified user and address storage ([#385](https://github.com/B-A-D-R-SL/iris/issues/385)).
   - Updated the ERD and domain model diagrams, clarified relationships and documented the migration order ([#386](https://github.com/B-A-D-R-SL/iris/issues/386)).
 - SET-06 Architecture diagrams ([#387](https://github.com/B-A-D-R-SL/iris/issues/387)):
-  - Updated the system context, architecture and module dependency diagrams for Release 1 ([#388](https://github.com/B-A-D-R-SL/iris/issues/388)).
+  - Designed the system context, architecture and module dependency diagrams for Release 1 ([#388](https://github.com/B-A-D-R-SL/iris/issues/388)).
   - Refined sequence diagrams for registration, partner onboarding and reserve-and-pickup flows, including approval and rejection notifications ([#389](https://github.com/B-A-D-R-SL/iris/issues/389)).
 - Reviewed and approved PR [#594](https://github.com/B-A-D-R-SL/iris/pull/594), covering the glossary, French/English translations and validation tests.
