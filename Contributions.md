@@ -41,4 +41,3 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 - SET-10 Wireframes: registration and staff screens ([#401](https://github.com/B-A-D-R-SL/iris/issues/401), PR [#597](https://github.com/B-A-D-R-SL/iris/pull/597)):
   - Wrote the user personas ([personas.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/personas.md)).
   - Added the registration and staff wireframes: registration, staff review of a household application, staff review of a partnership application, the staff household page, and walk-in registration.
-  - Renamed the old project name, Trait d'Union, to Iris in the personas.
