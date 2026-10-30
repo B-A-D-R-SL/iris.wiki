@@ -25,3 +25,5 @@ Iris is a phone-first, bilingual web app for **B.A.D.R.**, a Montréal nonprofit
 - [[Functional Requirements]]: what Iris must do, and what's out of scope
 - [[Architecture Overview]]: how Iris is built
 - [[Rules]]: how the team works
+- [Docs in the repository](https://github.com/B-A-D-R-SL/iris/tree/main/docs): the design, the rules, and the guides in the code repository
+- [Project board](https://github.com/orgs/B-A-D-R-SL/projects/1): the stories, who they are assigned to, and which iteration they are in
