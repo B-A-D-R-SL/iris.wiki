@@ -29,6 +29,12 @@ Source: [observability guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/
 - Message text, exception details, bodies, query strings, raw URLs, headers and personal information are never logged.
 - The frontend has one logger with fixed event names and no user-supplied values.
 
+The code:
+
+- [`backend/iris/observability.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/iris/observability.py) writes the JSON log line and the request id.
+- The `LOGGING` setting is in [`backend/iris/settings/base.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/iris/settings/base.py).
+- [`frontend/src/shared/logger.ts`](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/shared/logger.ts) is the only frontend logger.
+
 ## API contract
 
 drf-spectacular publishes the OpenAPI schema at `/api/schema/` (docs at `/api/docs/`). `pnpm gen:api` turns it into TypeScript types, and CI fails if the committed types are out of date ([generation guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/api-generation.md)).
