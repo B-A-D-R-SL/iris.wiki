@@ -41,3 +41,27 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 - SET-10 Wireframes: registration and staff screens ([#401](https://github.com/B-A-D-R-SL/iris/issues/401), PR [#597](https://github.com/B-A-D-R-SL/iris/pull/597)):
   - Wrote the user personas ([personas.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/personas.md)).
   - Added the registration and staff wireframes: registration, staff review of a household application, staff review of a partnership application, the staff household page, and walk-in registration.
+
+### @leonlolleonlol
+
+#### Iteration 1
+Proposed using Githooks during team meatings to enforce commit naming standards and reviewed online how to implement this tool in codebase.
+
+#### Iteration 2
+
+- SET-08 Low-income thresholds and Git hooks ([#394](https://github.com/B-A-D-R-SL/iris/issues/394), PR [#603](https://github.com/B-A-D-R-SL/iris/pull/603)):
+  - Documented the seven official 2024 Statistics Canada thresholds and their source ([#395](https://github.com/B-A-D-R-SL/iris/issues/395)).
+  - Added the CSV, validation tests, and version 1 rule seed ([#396](https://github.com/B-A-D-R-SL/iris/issues/396)).
+  - Added local Git hooks and a pull-request commit-policy check ([#596](https://github.com/B-A-D-R-SL/iris/issues/596)).
+- US-11 B.A.D.R. as the first store ([#439](https://github.com/B-A-D-R-SL/iris/issues/439), PR [#606](https://github.com/B-A-D-R-SL/iris/pull/606)):
+  - Added Store model, seed, and Django admin tests ([#440](https://github.com/B-A-D-R-SL/iris/issues/440)).
+  - Implemented the Store model, migration, validation, and admin registration ([#441](https://github.com/B-A-D-R-SL/iris/issues/441)).
+  - Added a repeatable seed for the B.A.D.R. store that preserves later edits ([#442](https://github.com/B-A-D-R-SL/iris/issues/442)).
+
+#### Iteration 3
+
+- US-01 Sign in and sign out ([#422](https://github.com/B-A-D-R-SL/iris/issues/422), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610), in review):
+  - Added authentication, lockout, role, and sign-out tests ([#423](https://github.com/B-A-D-R-SL/iris/issues/423)).
+  - Implemented the email-based user model, session authentication, and `/api/me/` endpoint ([#424](https://github.com/B-A-D-R-SL/iris/issues/424)).
+  - Built the French and English sign-in screen, role redirects, and sign-out controls ([#425](https://github.com/B-A-D-R-SL/iris/issues/425)).
+  - Addressed review findings on admin lockout, profile retry, test data, and API language types.
