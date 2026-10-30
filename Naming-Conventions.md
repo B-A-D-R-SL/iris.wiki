@@ -14,3 +14,9 @@
 | Branches, commits, pull requests | See [[Pull Request & Code Review Process]] | `T-00.08.3 chore(git): add commit policy hooks` | |
 
 Python and TypeScript style is enforced by Ruff, ESLint and Prettier in CI ([[Continuous Integration]]).
+
+## Coding styles we follow
+- **Python:** [PEP 8](https://peps.python.org/pep-0008/), checked by Ruff. The project rules are in [`backend/pyproject.toml`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/pyproject.toml).
+- **Django:** the [Django coding style](https://docs.djangoproject.com/en/stable/internals/contributing/writing-code/coding-style/). One business area per module. The finished example is [`backend/modules/categories/`](https://github.com/B-A-D-R-SL/iris/tree/main/backend/modules/categories).
+- **React:** ESLint and Prettier, configured in [`frontend/eslint.config.js`](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/eslint.config.js).
+
