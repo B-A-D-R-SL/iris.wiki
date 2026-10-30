@@ -11,3 +11,12 @@ The patterns the Iris design relies on, and why. Sources: [architecture.md](http
 | Queue after commit | Emails are queued only after the database transaction commits, then sent by background jobs | No email goes out for a change that was rolled back |
 | Atomic conditional update | Stock is taken with one conditional database update, in the same transaction as the reservation | Two households can never get the last unit (review rule 3) |
 | Generated API contract | The OpenAPI schema generates the frontend's TypeScript types; CI fails when they drift | Frontend and backend can't silently disagree |
+
+## Where to see it in the code
+
+The categories module is the copy-this example ([reference guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/reference-module.md)).
+
+- Rules: [`backend/modules/categories/domain/rules.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/categories/domain/rules.py)
+- The write action: [`backend/modules/categories/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/categories/services.py)
+- The endpoint: [`backend/modules/categories/api/views.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/categories/api/views.py)
+- Email behind an adapter: [`backend/adapters/mailer/base.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/adapters/mailer/base.py)
