@@ -45,7 +45,7 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 ### @leonlolleonlol
 
 #### Iteration 1
-Proposed using Githooks during team meatings to enforce commit naming standards and reviewed online how to implement this tool in codebase.
+- Proposed using Githooks during team meatings to enforce commit naming standards and reviewed online how to implement this tool in codebase.
 
 #### Iteration 2
 
