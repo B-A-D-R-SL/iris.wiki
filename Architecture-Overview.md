@@ -116,3 +116,4 @@ Eight points still need team agreement, including how pickup codes are looked up
 - [[Design Patterns]]
 - [[Infrastructure & Tools]] and [[External Libraries]]
 - [[Naming Conventions]]
+- [[Notice Reading]]: which service reads notices of assessment (SET-19, proposed in ADR 0005)

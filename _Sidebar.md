@@ -54,6 +54,9 @@
 - [[Infrastructure & Tools]]
 - [[External Libraries]]
 - [[Naming Conventions]]
+- [[Notice Reading]]
+  - [[Notice Reading – Results]]
+  - [[Notice Reading – Law 25 Evidence]]
 
 ---
 

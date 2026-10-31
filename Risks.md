@@ -10,7 +10,7 @@ The risks below focus on issues that could prevent **Iris** from being safely de
 - **Incorrect AI extraction from Notices of Assessment — High**  
   Online eligibility depends partly on extracting information such as names, addresses, tax years, and income from uploaded documents. Incorrect extraction could produce an incorrect eligibility result if it is trusted without validation.  
   **Mitigation:** AI is used only to extract information, not to define eligibility. Extracted values include confidence levels and are shown to the applicant for confirmation. Low-confidence, edited, or inconsistent values are sent for human review instead of being automatically approved.  
-  **Evidence:** [SET-19 – AI document-reading spike](https://github.com/B-A-D-R-SL/iris/issues?q=SET-19), [US-22 – AI reads the notice](https://github.com/B-A-D-R-SL/iris/issues?q=US-22), [US-23 – Check and correct read values](https://github.com/B-A-D-R-SL/iris/issues?q=US-23)
+  **Evidence:** [SET-19 – AI document-reading spike](https://github.com/B-A-D-R-SL/iris/issues?q=SET-19), [US-22 – AI reads the notice](https://github.com/B-A-D-R-SL/iris/issues?q=US-22), [US-23 – Check and correct read values](https://github.com/B-A-D-R-SL/iris/issues?q=US-23), [[Notice Reading]] (spike results)
 
 - **Incorrect or unfair eligibility and prioritization decisions — Critical**  
   Iris helps determine whether a household qualifies for assistance and when households gain access to scarce goods. Errors or poorly designed rules could unfairly disadvantage vulnerable users and undermine trust in the platform.  

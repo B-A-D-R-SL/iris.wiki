@@ -48,4 +48,5 @@ Each right is a user story ([ES-11 Privacy rights](https://github.com/B-A-D-R-SL
 ## What we do today
 
 - **Generated data only.** The mock notices of assessment used for testing carry the watermark *SPÉCIMEN – DOCUMENT FICTIF – NE PAS UTILISER* ([spec](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-data/mock-notices-of-assessment.md)).
+- **AI reading providers checked against Law 25.** [[Notice Reading – Law 25 Evidence]] compares Azure AI Document Intelligence and Gemini on Vertex AI for B.A.D.R.'s privacy impact assessment; only fictional or public redacted notices were sent to either service.
 - **Reviews check for personal data.** [Review rule 5](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/review-rules.md): never log, email or store a SIN, income amounts, immigration status or document text outside their tables. CodeRabbit's review setup also includes a "Sensitive data" check.
