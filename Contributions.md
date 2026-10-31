@@ -62,6 +62,11 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 
 - US-01 Sign in and sign out ([#422](https://github.com/B-A-D-R-SL/iris/issues/422), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610), in review):
   - Added authentication, lockout, role, and sign-out tests ([#423](https://github.com/B-A-D-R-SL/iris/issues/423)).
-  - Implemented the email-based user model, session authentication, and `/api/me/` endpoint ([#424](https://github.com/B-A-D-R-SL/iris/issues/424)).
   - Built the French and English sign-in screen, role redirects, and sign-out controls ([#425](https://github.com/B-A-D-R-SL/iris/issues/425)).
-  - Addressed review findings on admin lockout, profile retry, test data, and API language types.
+  - Addressed review findings on admin lockout, cache SQL, profile retry, test data, and API language types.
+
+### @VladShteren
+
+#### Iteration 3
+
+- Implemented the core US-01 user model and sign-in API ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)), including `accounts.User`, session authentication, `/api/me/`, and the Argon2 dependency.
