@@ -67,9 +67,40 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 
 ### @VladShteren
 
+#### Iteration 1
+
+- **SET-13 Glossary and French/English terminology** ([#404](https://github.com/B-A-D-R-SL/iris/issues/404), PR [#594](https://github.com/B-A-D-R-SL/iris/pull/594)):
+  - Established consistent French and English terminology for the application.
+  - Created the bilingual glossary and added terminology validation tests.
+
+#### Iteration 2
+
+- **SET-15 API conventions, OpenAPI and TypeScript client** ([#406](https://github.com/B-A-D-R-SL/iris/issues/406), PR [#604](https://github.com/B-A-D-R-SL/iris/pull/604)):
+  - Documented API conventions and published the OpenAPI specification.
+  - Implemented automated TypeScript type generation from the backend OpenAPI schema.
+  - Added schema validation, API generation tests, and CI checks to detect outdated generated types.
+  - Documented the API generation workflow.
+
+- **SET-32 SonarQube Cloud quality gate** ([#595](https://github.com/B-A-D-R-SL/iris/issues/595), PR [#605](https://github.com/B-A-D-R-SL/iris/pull/605)):
+  - Integrated SonarQube Cloud with GitHub Actions.
+  - Configured backend and frontend test coverage reporting.
+  - Implemented automated quality-gate checks for pull requests.
+  - Improved CI workflows to reuse coverage artifacts and avoid duplicate test execution.
+
 #### Iteration 3
 
-- Implemented the core US-01 user model and sign-in API ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)), including `accounts.User`, session authentication, `/api/me/`, and the Argon2 dependency.
+- Implemented the core **US-01 user model and sign-in API** ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)), including `accounts.User`, session authentication, `/api/me/`, and the Argon2 dependency.
+
+- **US-16 Eligibility engine** ([#457](https://github.com/B-A-D-R-SL/iris/issues/457), [#458](https://github.com/B-A-D-R-SL/iris/issues/458)):
+  - Implemented unit tests for household income calculations and eligibility decisions.
+  - Tested income thresholds for different household sizes, including boundary conditions.
+  - Verified eligibility rules and calculation consistency.
+
+- **US-62 Audit log** ([#547](https://github.com/B-A-D-R-SL/iris/issues/547), [#548](https://github.com/B-A-D-R-SL/iris/issues/548) and [#549](https://github.com/B-A-D-R-SL/iris/issues/549)):
+  - Implemented the audit model and service for recording system actions.
+  - Added audit records containing the actor, action, affected record, and timestamp.
+  - Implemented append-only audit behavior to prevent modification or deletion of audit records.
+  - Added unit tests covering audit logging and data integrity.
 
 ### @RyanCheung03
 
