@@ -70,3 +70,12 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 #### Iteration 3
 
 - Implemented the core US-01 user model and sign-in API ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)), including `accounts.User`, session authentication, `/api/me/`, and the Argon2 dependency.
+
+### @RyanCheung03
+
+#### Iteration 3
+
+- US-12 Business applies to become a partner ([#443], PR [#618]):
+  - Built the `PartnerApplication` model and migration, with database rules for one open application per email, consent, at least one category and a reason on rejection, plus the `Store.application` link for US-13 ([#445]).
+  - Added the public `POST /api/partner-applications/` endpoint, limited to 5 requests per hour per IP, with French and English field errors, a confirmation email sent after the save, and a read-only Django admin list ([#445]).
+  - Added model, service, API and admin tests for each acceptance criterion, including a concurrent duplicate-submission test ([#444]).
