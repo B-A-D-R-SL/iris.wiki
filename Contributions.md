@@ -89,7 +89,10 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 
 #### Iteration 3
 
-- Implemented the core **US-01 user model and sign-in API** ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)), including `accounts.User`, session authentication, `/api/me/`, and the Argon2 dependency.
+- **US-01 User model and sign-in API** ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)):
+  - Implemented the custom `accounts.User` model and database migration.
+  - Added session-based authentication and the `/api/me/` endpoint.
+  - Configured Argon2 password hashing and required dependencies.
 
 - **US-16 Eligibility engine** ([#457](https://github.com/B-A-D-R-SL/iris/issues/457), [#458](https://github.com/B-A-D-R-SL/iris/issues/458)):
   - Implemented unit tests for household income calculations and eligibility decisions.
