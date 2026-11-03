@@ -18,6 +18,15 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 - Wrote the team [review rules](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/review-rules.md) and set up CodeRabbit to check them ([`.coderabbit.yaml`](https://github.com/B-A-D-R-SL/iris/blob/main/.coderabbit.yaml)), with Ruff rules for what CodeRabbit can't cover.
 - Reviewed PRs [#593](https://github.com/B-A-D-R-SL/iris/pull/593), [#604](https://github.com/B-A-D-R-SL/iris/pull/604) and [#605](https://github.com/B-A-D-R-SL/iris/pull/605).
 
+#### Iteration 3
+
+- SET-19 AI reading spike: notice of assessment ([#410](https://github.com/B-A-D-R-SL/iris/issues/410), PR [#612](https://github.com/B-A-D-R-SL/iris/pull/612)):
+  - Compared Azure AI Document Intelligence and Gemini on Vertex AI (Montréal) on the 50 mock notices ([results](https://github.com/B-A-D-R-SL/iris/wiki/Notice-Reading-%E2%80%93-Results)).
+  - Defined the `DocumentReader` interface for US-22 and recorded the recommendation in [ADR 0005](https://github.com/B-A-D-R-SL/iris/blob/main/docs/adr/0005-notice-reading.md).
+  - Wrote the [Notice Reading](https://github.com/B-A-D-R-SL/iris/wiki/Notice-Reading) wiki pages, including the [Law 25 evidence](https://github.com/B-A-D-R-SL/iris/wiki/Notice-Reading-%E2%80%93-Law-25-Evidence) for both providers.
+- Opened follow-up issues for the security alerts and SonarCloud findings: [#613](https://github.com/B-A-D-R-SL/iris/issues/613), [#614](https://github.com/B-A-D-R-SL/iris/issues/614), [#615](https://github.com/B-A-D-R-SL/iris/issues/615) and [#616](https://github.com/B-A-D-R-SL/iris/issues/616).
+- Reviewed PRs [#610](https://github.com/B-A-D-R-SL/iris/pull/610) and [#622](https://github.com/B-A-D-R-SL/iris/pull/622).
+
 
 
 ### @markantoun0
