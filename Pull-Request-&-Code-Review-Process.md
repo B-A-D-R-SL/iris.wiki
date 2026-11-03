@@ -8,7 +8,7 @@ Work moves from task branches into user story branches, then epic branches, then
 
 Every commit message follows `<ID> <type>(<scope>): <summary>`, for example `T-00.08.3 chore(git): add commit policy hooks`.
 
-- IDs start with `T`, `SET`, `US` or `ES`.
+- IDs start with `T`, `SET`, `FIX`, `US` or `ES`. `SET` is for setup tasks and `FIX` for fix tasks raised by audits and reviews, for example `FIX-01 refactor(listings): split post_listing`.
 - Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`.
 - Merge commits are exempt.
 
