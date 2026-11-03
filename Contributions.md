@@ -128,3 +128,31 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Connected the rule to posting with French and English error messages under each field. If the safety settings are missing or damaged, posting is blocked with "Listing safety rules need configuration." instead of letting the listing through ([#499](https://github.com/B-A-D-R-SL/iris/issues/499)).
   - Added `GET /api/store/listings/categories/` for store staff and managers, so the form only offers categories that are not prohibited ([#499](https://github.com/B-A-D-R-SL/iris/issues/499)).
   - Updated the posting form to hide prohibited categories and added a placeholder "See the list of prohibited items" link matching the wireframe ([#500](https://github.com/B-A-D-R-SL/iris/issues/500)).
+
+### @Reuven01
+
+#### Iteration 1
+
+- Participated in team discussions to clarify project requirements, covering both the software and how the team would organize the project on GitHub.
+- Helped set up the project on GitHub as part of the team's initial planning and coordination ([kickoff context #591](https://github.com/B-A-D-R-SL/iris/issues/591)).
+
+#### Iteration 2
+
+- **SET-07 Rule settings module** ([#390](https://github.com/B-A-D-R-SL/iris/issues/390), merged PR [#601](https://github.com/B-A-D-R-SL/iris/pull/601)):
+  - Implemented versioned `RuleSetVersion` records, the publication service, and effective-date lookup ([#391](https://github.com/B-A-D-R-SL/iris/issues/391)).
+  - Added JSON Schema validation for the supported business-rule types ([#392](https://github.com/B-A-D-R-SL/iris/issues/392)).
+  - Added repeatable default-rule seeding and tests for schemas, publication, historical lookup, and seeding ([#393](https://github.com/B-A-D-R-SL/iris/issues/393)). The PR records 40 passing tests at submission.
+- Reviewed PRs [#603](https://github.com/B-A-D-R-SL/iris/pull/603) and [#606](https://github.com/B-A-D-R-SL/iris/pull/606). For US-11, contributed fixes for E.164 phone validation and read-only B.A.D.R. identity fields in Django admin ([commit 40496d7](https://github.com/B-A-D-R-SL/iris/commit/40496d7), [commit 9b4bad5](https://github.com/B-A-D-R-SL/iris/commit/9b4bad5)).
+
+#### Iteration 3
+
+- **US-62 Audit search API and screen** ([#550](https://github.com/B-A-D-R-SL/iris/issues/550), merged PR [#619](https://github.com/B-A-D-R-SL/iris/pull/619)):
+  - Built administrator-only search by household UUID, staff UUID, and date range, with pagination.
+  - Added the French/English audit screen, filter validation, loading/error/empty states, backend search tests, frontend tests, and API documentation ([commit 03ec1a0](https://github.com/B-A-D-R-SL/iris/commit/03ec1a0)).
+  - Addressed integration and review findings, including store-role tests and audit migration/test-cleanup behavior. The audit model and recording service were shared work; Vladimir's contribution is documented separately.
+- **US-12 Become a partner page** ([#446](https://github.com/B-A-D-R-SL/iris/issues/446), open PR [#618](https://github.com/B-A-D-R-SL/iris/pull/618), status checked November 3, 2026):
+  - Built the public French/English partner application form, client validation, server-error handling, and thank-you screen, integrating with Ryan's backend.
+  - Added frontend tests and addressed review feedback; documented partner application rule IDs `BR-PARTNER-01/02` ([commit 61c5f76](https://github.com/B-A-D-R-SL/iris/commit/61c5f76), [commit 3a39f72](https://github.com/B-A-D-R-SL/iris/commit/3a39f72), [commit 5c5175c](https://github.com/B-A-D-R-SL/iris/commit/5c5175c)).
+- **SET-31 Professional and project context documentation** ([#590](https://github.com/B-A-D-R-SL/iris/issues/590), open PR [#620](https://github.com/B-A-D-R-SL/iris/pull/620), status checked November 3, 2026):
+  - Prepared five wiki-ready drafts covering risks and mitigations, societal impact, equity and diversity, economics, and legal/ethical issues.
+  - Added a review/publishing guide and documented outstanding teammate reviews and stakeholder confirmations. These are drafts submitted for review; the PR does not itself publish the wiki pages.
