@@ -52,6 +52,19 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Wrote the user personas ([personas.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/personas.md)).
   - Added the registration and staff wireframes: registration, staff review of a household application, staff review of a partnership application, the staff household page, and walk-in registration.
 
+
+#### Iteration 3
+
+- **SET-30 Project wiki: structure and engineering pages** ([#589](https://github.com/B-A-D-R-SL/iris/issues/589), merged PR [#609](https://github.com/B-A-D-R-SL/iris/pull/609)):
+  - Organized and updated the project wiki with engineering documentation covering naming conventions, CI pipeline, testing strategy and coverage, logging configuration, and framework best practices.
+  - Updated the README with links to the project wiki and GitHub project board.
+
+- **SET-18 Seed data generator** ([#409](https://github.com/B-A-D-R-SL/iris/issues/409), merged PR [#617](https://github.com/B-A-D-R-SL/iris/pull/617)):
+  - Implemented `python manage.py seed` to generate a consistent fictional dataset using fixed random seed 18: 1 admin, 2 intake workers, B.A.D.R. and 4 partner stores with staff, 50 households, 30 listings, and 40 reservations.
+  - Added household and reservation models, database migrations, validation, and French translations to support the seeded data.
+  - Added tests for repeatable seeding, preventing duplicate records, and preserving existing edits.
+  - Documented the dataset and setup instructions in [seed-data.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-data/seed-data.md), using no real personal data.
+
 ### @leonlolleonlol
 
 #### Iteration 1
