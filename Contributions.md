@@ -22,6 +22,7 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 
 ### @markantoun0
 
+#### Iteration 1
 - Discussed Release 1 requirements with team members to clarify the scope and agree on the database and architecture design.
 
 #### Iteration 2
