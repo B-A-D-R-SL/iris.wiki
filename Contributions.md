@@ -201,3 +201,48 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Time-to-post check ([#496](https://github.com/B-A-D-R-SL/iris/issues/496)): wrote the [study protocol](https://github.com/B-A-D-R-SL/iris/blob/main/docs/usability/time-to-post.md) and built a preview API and timing scripts in `frontend/scripts/usability/` with unit tests. Ran the study with three participants and recorded their times on the issue.
   - Opened the US-33 pull request and answered the review comments.
 - Reviewed PRs [#608](https://github.com/B-A-D-R-SL/iris/pull/608) and [#617](https://github.com/B-A-D-R-SL/iris/pull/617).
+
+
+
+
+---
+### @DaniK1001
+
+#### Iteration 1
+
+- Contributed to the project kickoff and foundational planning, collaborating with stakeholders and teammates to clarify requirements, establish technical direction, organize the initial backlog, and align development priorities for Release 1 ([#591](https://github.com/B-A-D-R-SL/iris/issues/591)).
+- Helped establish consistent GitHub project management practices by creating and refining issue templates for bug reports, feature requests, and user stories, making requirements and follow-up work easier to track ([commit e400991](https://github.com/B-A-D-R-SL/iris/commit/e40099164beea8e93680eb0f9f01999fdeb3d493), [commit 014ab97](https://github.com/B-A-D-R-SL/iris/commit/014ab97a4de26943a9edba47427d9a73fb61d710)).
+- Added the project's MIT license to clarify terms for reuse and distribution ([commit 95444f1](https://github.com/B-A-D-R-SL/iris/commit/95444f187da172cfd2f61c4887d78fba22c8ff01)).
+
+#### Iteration 2
+
+- **SET-01 — Full-stack project foundation and local development environment** ([#373](https://github.com/B-A-D-R-SL/iris/issues/373), merged PR [#593](https://github.com/B-A-D-R-SL/iris/pull/593)):
+  - Established the Django 6.1 / Python 3.13 backend with PostgreSQL, REST API tooling, authentication configuration, environment-specific settings, health checks, and automated linting, typing, and testing ([#374](https://github.com/B-A-D-R-SL/iris/issues/374)).
+  - Bootstrapped the React 19 / TypeScript frontend using Vite, Mantine, React Router, and TanStack Query; implemented French-first internationalization, English switching, and a working backend-connectivity page ([#375](https://github.com/B-A-D-R-SL/iris/issues/375)).
+  - Delivered a reproducible Docker-based development stack integrating the frontend, backend, PostgreSQL 17, Azurite, and Mailpit, with administrator provisioning, email-testing support, and setup/troubleshooting documentation ([#376](https://github.com/B-A-D-R-SL/iris/issues/376)).
+  - Introduced structured JSON logging and request IDs to support consistent observability and troubleshooting as the application grows.
+  - Verified the foundation with backend and frontend tests, type checks, formatting/lint checks, service startup, database migrations, and local integration checks. **Impact:** Provided the common development baseline that enabled feature teams to build on a consistent stack rather than independently configuring their own environments.
+- **Code review and quality assurance:** Reviewed PRs [#592](https://github.com/B-A-D-R-SL/iris/pull/592), [#594](https://github.com/B-A-D-R-SL/iris/pull/594), and [#605](https://github.com/B-A-D-R-SL/iris/pull/605). Raised actionable concerns around mock-data acceptance criteria and AI-source declarations, and approved changes after review as appropriate.
+
+#### Iteration 3
+
+- **SET-14 — Modular architecture and enforceable dependency boundaries** ([#405](https://github.com/B-A-D-R-SL/iris/issues/405), merged PR [#608](https://github.com/B-A-D-R-SL/iris/pull/608)):
+  - Established a consistent structure across **15 Django modules**, separating APIs, domain rules, services, queries, models, background tasks, and tests.
+  - Introduced Import Linter contracts enforcing adapter isolation, explicitly allowed inter-module dependencies, and framework-independent domain logic; integrated these checks with the existing CI workflow.
+  - Documented module ownership, public interfaces, dependency rules, and integration expectations to give contributors a clear implementation pattern.
+  - **Impact:** Turned architectural conventions into automatically checked rules, reducing the risk of tightly coupled features and regressions as parallel development accelerates.
+- **SET-01 — End-to-end Categories reference module** ([#377](https://github.com/B-A-D-R-SL/iris/issues/377), merged PR [#608](https://github.com/B-A-D-R-SL/iris/pull/608)):
+  - Implemented the Categories model, pure domain validation, transactional services, read queries, and public `GET /api/categories/` endpoint.
+  - Built a bilingual React categories page with loading, empty, and error states; implemented repeatable seeding of **16 approved categories**, preserving existing records and administrator changes.
+  - Added layer-specific tests and a detailed [reference-module guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/reference-module.md) to help other teams follow the same architecture. PR #608 reported **91 passing backend tests**, **86.86% overall coverage**, and **three enforced import contracts with zero violations** at verification.
+  - **Impact:** Delivered both a functional feature and a reusable full-stack example for subsequent modules.
+- **US-16 — Explainable and auditable eligibility engine** ([#457](https://github.com/B-A-D-R-SL/iris/issues/457), merged PR [#621](https://github.com/B-A-D-R-SL/iris/pull/621)):
+  - Designed and implemented deterministic eligibility calculations based on official Statistics Canada LICO thresholds, using integer-cent arithmetic, adult income totals, and correct household-size handling ([#459](https://github.com/B-A-D-R-SL/iris/issues/459)).
+  - Built the transactional decision service and **immutable eligibility decision records**, retaining the decision inputs, threshold, rule version, outcome, and authorization context for accountability and later review ([#460](https://github.com/B-A-D-R-SL/iris/issues/460)).
+  - Covered income-threshold boundaries, historical rule versions, evidence validation, persistence, and access control through automated tests. PR #621 reported **75 eligibility tests**, **100% domain coverage**, and passing checks for all **21 mandatory threshold-boundary cases**.
+  - Identified and documented integration dependencies with the shared audit log and the later income-notice/household approval workflows, without claiming those follow-up integrations were complete.
+  - **Impact:** Established a repeatable, testable basis for eligibility decisions in a sensitive workflow where calculation mistakes could directly affect access to assistance.
+- **Cross-team reviews and integration coordination:**
+  - Reviewed PRs [#611](https://github.com/B-A-D-R-SL/iris/pull/611), [#612](https://github.com/B-A-D-R-SL/iris/pull/612), and [#617](https://github.com/B-A-D-R-SL/iris/pull/617), examining listing permissions and validation, AI document-reading safeguards and Canadian data-residency considerations, and seed-data reliability.
+  - Raised concrete questions on provider-region restrictions and extraction confidence in PR [#612](https://github.com/B-A-D-R-SL/iris/pull/612), helping surface privacy and accuracy considerations before integration.
+  - Coordinated the eligibility-to-audit handoff through PR [#619](https://github.com/B-A-D-R-SL/iris/pull/619), calling attention to audit-event requirements and the representation of automatic decisions without exposing sensitive income information.
