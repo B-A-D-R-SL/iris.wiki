@@ -21,3 +21,5 @@ Held at the end of Iteration 3, in Start, Stop and Continue format. Cards are co
 | --- | --- | --- |
 | Do more sanity check on the project overall | Danial K | 0 |
 | Shipping tests with every story. Every story merged this iteration came with tests for both the normal case and edge or error cases. | Massimo | 0 |
+| Giving a heads up to the team and the devs whose work depend on your tasks, by communicating on wiki, PR description, or discord message.  | Leon | 0 |
+
