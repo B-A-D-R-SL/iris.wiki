@@ -246,3 +246,59 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Reviewed PRs [#611](https://github.com/B-A-D-R-SL/iris/pull/611), [#612](https://github.com/B-A-D-R-SL/iris/pull/612), and [#617](https://github.com/B-A-D-R-SL/iris/pull/617), examining listing permissions and validation, AI document-reading safeguards and Canadian data-residency considerations, and seed-data reliability.
   - Raised concrete questions on provider-region restrictions and extraction confidence in PR [#612](https://github.com/B-A-D-R-SL/iris/pull/612), helping surface privacy and accuracy considerations before integration.
   - Coordinated the eligibility-to-audit handoff through PR [#619](https://github.com/B-A-D-R-SL/iris/pull/619), calling attention to audit-event requirements and the representation of automatic decisions without exposing sensitive income information.
+
+### @ammarranko
+
+#### Iteration 1
+
+- **Stakeholder relationship with B.A.D.R.** ([kickoff #591](https://github.com/B-A-D-R-SL/iris/issues/591)):
+  - Made the first contact with B.A.D.R. and was the team's main point of contact with the nonprofit and its General Coordinator, Nadia Misraoui, who became the project's Product Owner (see [[Stakeholder]]).
+  - Secured B.A.D.R. as the project's stakeholder and sponsor.
+  - Led the requirements gathering with B.A.D.R. and analysed their needs with the team to define the project scope.
+  - Handled the paperwork: the Stakeholder Responsibilities and Liability Limitation form and the Sponsorship Acknowledgement form, signed and submitted to Dr. Morales, who approved the project on September 28, 2026.
+- **Team organization and planning:**
+  - Ran the team meetings in which we discussed the requirements, the project structure and the project goals.
+  - Defined the team rules, the roles and the way of working with the team (see [[Rules]] and [how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md)).
+  - Planned the releases and iterations with the team (see [[Release Strategy]]).
+- **Project organization and setup:**
+  - SET-03 Project board and repository settings ([#382](https://github.com/B-A-D-R-SL/iris/issues/382)): set up the [Project Iris board](https://github.com/orgs/B-A-D-R-SL/projects/1), the epic, user-story and task labels, and one milestone per iteration.
+  - Organized the backlog into epics, user stories and tasks, and wrote the scripts that created the project on GitHub.
+  - Managed the GitHub organization and gave every team member access to the repository and the board (see [[Repository Access]]).
+  - SET-04 Planning documents and Iteration 1 submission ([#383](https://github.com/B-A-D-R-SL/iris/issues/383)).
+
+#### Iteration 2
+
+- **SET-02 CI workflow and branch protection** ([#378](https://github.com/B-A-D-R-SL/iris/issues/378), merged PR [#598](https://github.com/B-A-D-R-SL/iris/pull/598)):
+  - Back-end CI job ([#379](https://github.com/B-A-D-R-SL/iris/issues/379)): Ruff, mypy, import-linter, missing-migration check, pytest on PostgreSQL 17 with a 70% coverage minimum, and pip-audit.
+  - Front-end CI job ([#380](https://github.com/B-A-D-R-SL/iris/issues/380)): ESLint, Prettier, TypeScript, Vitest with coverage, production build, and an audit that fails on high and critical vulnerabilities.
+  - Fixed the first CI run and hardened the workflow, including not keeping the checkout token in CI.
+  - Branch protection on `main` ([#381](https://github.com/B-A-D-R-SL/iris/issues/381)): pull request, green CI and one approval required; force pushes blocked. Opened a test pull request ([#602](https://github.com/B-A-D-R-SL/iris/pull/602)) with a deliberate lint error to check that a red CI blocks the merge.
+  - Ran every step locally and checked that each one fails when it should (lint error, failing test, coverage under the minimum, TypeScript error).
+- Took part in the architecture and design discussions for Release 1.
+- **Pull requests and reviews:**
+  - Opened [#598](https://github.com/B-A-D-R-SL/iris/pull/598) (CI workflow) and answered CodeRabbit's requested changes until it approved; @Anthony4044 approved it, and I merged it.
+  - Opened the test pull request [#602](https://github.com/B-A-D-R-SL/iris/pull/602) for branch protection, closed once the merge block was confirmed.
+  - On [#605](https://github.com/B-A-D-R-SL/iris/pull/605) (SonarQube Cloud, @VladShteren), found why the new check was failing and fixed it as a repository admin: added the SonarQube organization, project key and token, switched SonarQube Cloud to CI-based analysis, and re-ran CI to confirm the coverage reached SonarQube so the pull request could be merged.
+
+#### Iteration 3
+
+- **US-17 Walk-in registration: household and members** ([#461](https://github.com/B-A-D-R-SL/iris/issues/461), merged PR [#622](https://github.com/B-A-D-R-SL/iris/pull/622)), with Danial, who built the backend models and API:
+  - Built the four-step walk-in screens (holder, address, members, review) in French and English, with the draft saved at every step and resumed at the first step still missing information ([#465](https://github.com/B-A-D-R-SL/iris/issues/465)).
+  - Wrote the tests ([#462](https://github.com/B-A-D-R-SL/iris/issues/462)): one or more per acceptance criterion, role checks on the API and the screen, an accessibility check, and the migration upgrade and rollback; 49 frontend tests for walk-in.
+  - Added the data-processing consent, stored with its time and text version.
+  - Resolved the households migration conflict with the SET-18 seed data, as agreed on [#461](https://github.com/B-A-D-R-SL/iris/issues/461) with @DaniK1001 and @Lemonada10, and fixed a PostgreSQL error the migration test found.
+  - Updated the schema, ERD, API and architecture documentation.
+- **US-35 Admin manages categories** ([#501](https://github.com/B-A-D-R-SL/iris/issues/501), PR [#649](https://github.com/B-A-D-R-SL/iris/pull/649), in review):
+  - Built the admin category API and the management screen ([#503](https://github.com/B-A-D-R-SL/iris/issues/503)): add, rename, change the food flag and default value, deactivate and reactivate, with no delete so listings keep their history.
+  - Wrote the tests ([#502](https://github.com/B-A-D-R-SL/iris/issues/502)), taken over from Ryan: 37 API tests, 3 listing tests and 31 frontend tests.
+  - Fixed the four issues found by CodeRabbit, each with a regression test, and added the category rule IDs BR-CAT-001 to BR-CAT-003 to the business rules.
+- **Stakeholder check-in** on November 2, 2026, in person with Nadia Misraoui ([[Iteration 3 – Stakeholder Review]]):
+  - Presented the team's progress and the main user flows, and collected her feedback.
+  - Received $1,000 in gift cards from B.A.D.R. ($100 per team member) to help fund the team's AI tools (see [[Budget]]).
+  - Planned the official review and sign-off with the whole team for the following week.
+- Wrote the [[Iteration 3 – Unit Testing]] and [[Iteration 3 – Test Code Coverage]] wiki pages.
+- **Pull requests and reviews:**
+  - Opened [#622](https://github.com/B-A-D-R-SL/iris/pull/622) (US-17) and answered CodeRabbit's review (27 comments, with 13 replies explaining the fixes or the decisions); approved by @MassPaol and CodeRabbit, and merged.
+  - Opened [#649](https://github.com/B-A-D-R-SL/iris/pull/649) (US-35), checked each CodeRabbit finding against the code, fixed the four that were valid, and asked for a new review.
+  - Reviewed [#621](https://github.com/B-A-D-R-SL/iris/pull/621) (US-16 eligibility engine, @DaniK1001): requested a change to the test data so it matches the new walk-in channel value from US-17, then approved.
+  - Reviewed [#612](https://github.com/B-A-D-R-SL/iris/pull/612) (SET-19 AI reading spike, @MassPaol): approved, and suggested keeping ADR 0005 as Proposed until B.A.D.R.'s privacy officer answers the open Law 25 questions.
