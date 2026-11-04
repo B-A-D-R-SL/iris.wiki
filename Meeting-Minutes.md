@@ -5,6 +5,7 @@
 - [October 5, 2026](#october-5-2026)
 - [October 13, 2026](#october-13-2026)
 - [October 20, 2026](#october-20-2026)
+- [November 3, 2026](#november-3-2026)
 
 ---
 
@@ -95,3 +96,30 @@
 
   - The team will ask the professor to clarify what counts as “AI-generated” work. The discussion distinguished delegating entire GitHub user stories to an AI tool from understanding the requirements, designing a solution, requesting a specific output, and reviewing the result.
   - The team’s policy is to give AI tools bounded tasks and review everything they generate to ensure it meets the requirements and aligns with user intent.
+
+---
+
+## November 3, 2026
+
+### Meeting Discussion
+
+- **Iteration 3 Status**
+
+  - Reviewed the current status of Iteration 3 and worked on closing open pull requests.
+  - Discussed `SET-31`. It will remain in the backlog for Iteration 4 pending stakeholder discussion and review.
+
+- **Iteration 4 Planning**
+
+  - Discussed plans for Iteration 4 and the team's practices going forward.
+
+- **Retrospective**
+
+  - Discussed the Reetro board.
+
+- **Stakeholder Meeting**
+
+  - Arrange a meeting with the stakeholder.
+
+- **Wiki Documentation**
+
+  - Continue filling out the wiki, including the testing documentation.
