@@ -171,3 +171,33 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 - **SET-31 Professional and project context documentation** ([#590](https://github.com/B-A-D-R-SL/iris/issues/590), open PR [#620](https://github.com/B-A-D-R-SL/iris/pull/620), status checked November 3, 2026):
   - Prepared five wiki-ready drafts covering risks and mitigations, societal impact, equity and diversity, economics, and legal/ethical issues.
   - Added a review/publishing guide and documented outstanding teammate reviews and stakeholder confirmations. These are drafts submitted for review; the PR does not itself publish the wiki pages.
+
+
+### @Anthony4044
+
+#### Iteration 1
+
+- Took part in the team kickoff and planning ([#591](https://github.com/B-A-D-R-SL/iris/issues/591)).
+
+#### Iteration 2
+
+- SET-11 Wireframes: store, listing, reservation and partner screens ([#402](https://github.com/B-A-D-R-SL/iris/issues/402), PR [#597](https://github.com/B-A-D-R-SL/iris/pull/597)):
+  - Designed the phone-first low-fidelity wireframes for the partner application, the store screens (post, edit, cancel and repost a listing, confirm a pickup) and the household reservation screens (find and reserve, cancel a reservation, pick up with the code), and exported them as PNGs to [`docs/03-design/mockups`](https://github.com/B-A-D-R-SL/iris/tree/main/docs/03-design/mockups).
+  - Wrote [forms-and-fields.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/02-requirements/forms-and-fields.md): the shared field rules, address fields, and the partner application, store and listing forms.
+- Reviewed PRs [#598](https://github.com/B-A-D-R-SL/iris/pull/598) and [#600](https://github.com/B-A-D-R-SL/iris/pull/600).
+
+#### Iteration 3
+
+- SET-16 Design system, translations and app shell ([#407](https://github.com/B-A-D-R-SL/iris/issues/407), merged PR [#607](https://github.com/B-A-D-R-SL/iris/pull/607)):
+  - Built the Iris theme from the SET-11 wireframes: grayscale look, touch-friendly 48 px buttons and 44 px inputs, and Tabler icons.
+  - Added layouts for the public, household, store and staff areas with role-based navigation and redirects, plus a welcome page, a "page not found" screen and a crash screen.
+  - Added the shared form fields `TextField`, `DateField`, `PostalCodeField`, `PhoneField`, `MoneyField` and `FileUpload`, with validation messages in French and English that switch language instantly.
+  - Added loading, empty and error states, and made the app installable on a phone with a web app manifest and icons.
+  - Wrote the [design system guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/design-system.md) and added 158 Vitest tests (94.3% coverage), including axe accessibility checks and tests of every role's menu and redirects.
+  - Fixed the CodeRabbit review findings and upgraded `filelock` so `pip-audit` passes.
+- US-33 Post a listing ([#491](https://github.com/B-A-D-R-SL/iris/issues/491), merged PR [#611](https://github.com/B-A-D-R-SL/iris/pull/611)), paired with @markantoun0, who built the posting service and API ([#494](https://github.com/B-A-D-R-SL/iris/issues/494)):
+  - Listing model ([#493](https://github.com/B-A-D-R-SL/iris/issues/493)): built the `Listing` model with database rules for quantity and the pickup window, the migration, and factories and tests for listings and categories.
+  - Posting form ([#495](https://github.com/B-A-D-R-SL/iris/issues/495)): built the one-screen, phone-first form at `/store/listings/new` from the SET-11 wireframe, with sensible defaults, a bottom-sheet category picker, − / + quantity buttons, day chips, a best-before date only for food, and an error summary. It works in French and English and has component and form-rule tests.
+  - Time-to-post check ([#496](https://github.com/B-A-D-R-SL/iris/issues/496)): wrote the [study protocol](https://github.com/B-A-D-R-SL/iris/blob/main/docs/usability/time-to-post.md) and built a preview API and timing scripts in `frontend/scripts/usability/` with unit tests. Ran the study with three participants and recorded their times on the issue.
+  - Opened the US-33 pull request and answered the review comments.
+- Reviewed PRs [#608](https://github.com/B-A-D-R-SL/iris/pull/608) and [#617](https://github.com/B-A-D-R-SL/iris/pull/617).
