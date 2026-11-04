@@ -1,12 +1,13 @@
 Results from CI on the last pull request of the iteration ([#649](https://github.com/B-A-D-R-SL/iris/pull/649), commit [d7e3be1](https://github.com/B-A-D-R-SL/iris/commit/d7e3be1), which contains all of `main`). Tools and conventions are on [[Testing Plan]].
 
-| Suite | Tests | Result |
-| --- | --- | --- |
-| Backend (pytest) | 727 | All passed |
-| Frontend (Vitest) | 359 in 26 files | All passed |
-| API type generation (Node test runner) | 8 | All passed |
+| Suite | Added in Iteration 3 | Cumulative so far | Result |
+| --- | --- | --- | --- |
+| Backend (pytest) | 661 | 727 | All passed |
+| Frontend (Vitest) | 348 | 359 in 26 files | All passed |
+| API type generation (Node test runner) | 0 | 8 | All passed |
+| **Total** | **1,009** | **1,094** | |
 
-Iteration 2 ended with 66 backend and 11 frontend tests. The tools in `tools/` (mock notice generator, notice reading spike) have their own tests, which CI doesn't run yet.
+"Added" is the net change since the end of Iteration 2 (66 backend, 11 frontend and 8 API generation tests, 85 in total). A few earlier tests were rewritten along the way, such as the category page tests in US-35. The tools in `tools/` (mock notice generator, notice reading spike) have their own tests, which CI doesn't run yet.
 
 ## What's tested
 
