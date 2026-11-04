@@ -4,23 +4,24 @@ Review of Iteration 3 with the Product Owner. The stakeholder and her role are d
 - **Format:** In person, 1 hour
 - **Present:** Nadia Misraoui, General Coordinator of B.A.D.R. (Product Owner); Ammar Ranko (team)
 
-A short review, so one team member attended; a full-team meeting follows (see Next steps).
+This was an informal check-in, held before Iteration 3 ended, so one team member attended. It is not the official review or sign-off; that takes place next week with the whole team (see Next steps).
 
 ## Purpose
 
-- Show the wireframes and the progress so far.
-- Get feedback on what was shown.
-- Report on how the project is going.
-- Ask for her opinion on the project in general.
+- Explain the team's current progress.
+- Show where the project stands right now.
+- Get her feedback and her opinion on the project in general.
 
 ## What we showed
 
-Iteration 3 was mostly infrastructure, so the review walked through the wireframes and the main user flows rather than finished screens.
+- The team's progress so far. Iteration 3 was mostly infrastructure.
+- An idea of the main user flows.
+- A quick look at where the application is right now.
 
 ## Feedback
 
 - The flows follow the plans agreed with B.A.D.R.
-- She likes the wireframes and the direction of the project.
+- She likes the direction of the project.
 
 ## Funding
 
@@ -30,4 +31,4 @@ B.A.D.R. gave the team $1,000 in gift cards, $100 for each team member, to help 
 
 | Action | Owner | Due |
 | --- | --- | --- |
-| Meeting with Nadia Misraoui and the whole team to go over the project in more depth | Ammar Ranko | Week of November 9, 2026 |
+| Official review with Nadia Misraoui and the whole team: go over the application now that the flows are set, and get her sign-off | Ammar Ranko | Week of November 9, 2026 |
