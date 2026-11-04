@@ -44,6 +44,28 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Refined sequence diagrams for registration, partner onboarding and reserve-and-pickup flows, including approval and rejection notifications ([#389](https://github.com/B-A-D-R-SL/iris/issues/389)).
 - Reviewed and approved PR [#594](https://github.com/B-A-D-R-SL/iris/pull/594), covering the glossary, French/English translations and validation tests.
 
+
+
+#### Iteration 3
+
+- **US-33 Post a listing** ([#491](https://github.com/B-A-D-R-SL/iris/issues/491), merged PR [#611](https://github.com/B-A-D-R-SL/iris/pull/611)), paired with @Anthony4044:
+  - Built the posting service and API ([#494](https://github.com/B-A-D-R-SL/iris/issues/494)), including validation, store permissions, and French/English errors.
+  - Added unit and integration tests ([#492](https://github.com/B-A-D-R-SL/iris/issues/492)) for valid requests, invalid inputs, permissions, and failure cases.
+  - Wrote a guide explaining the implementation, testing commands, and remaining integrations.
+
+- **Fixed review issues in PR #611:**
+  - Protected private photo references, checked uploaded image bytes, and handled invalid rule settings.
+  - Made missing-safety tests reliable and moved posting-limit decisions from the frontend to the API.
+  - Fixed preview attempt tracking after restarts and updated the documentation.
+
+- **Validation:** the full branch passed 255 backend tests with 90.38% coverage and 227 frontend tests. Lint, formatting, type checks, import checks, and the frontend build also passed.
+
+- **Reviewed teammates’ PRs:**
+  - [#607](https://github.com/B-A-D-R-SL/iris/pull/607): requested a fix for the failing dependency audit, then approved after it was resolved.
+  - [#608](https://github.com/B-A-D-R-SL/iris/pull/608): reviewed the module architecture and Categories reference implementation.
+
+
+
 ### @Lemonada10
 
 #### Iteration 2
