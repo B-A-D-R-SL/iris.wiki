@@ -21,7 +21,7 @@
 | [US-62 Audit log](https://github.com/B-A-D-R-SL/iris/issues/547) | 5 | @Reuven01, @VladShteren | [#619](https://github.com/B-A-D-R-SL/iris/pull/619) |
 | **Total** | **49 of 49** | | |
 
-The total covers the 13 point-bearing items in the Iteration 3 milestone. The commit-hook follow-up carried no additional points. [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) moved to Iteration 4 and is not included.
+The total covers the 13 point-bearing items in the Iteration 3 milestone. [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) moved to Iteration 4 and is not included.
 
 ## In numbers
 
