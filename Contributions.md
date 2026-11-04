@@ -87,6 +87,8 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Added authentication, lockout, role, and sign-out tests ([#423](https://github.com/B-A-D-R-SL/iris/issues/423)).
   - Built the French and English sign-in screen, role redirects, and sign-out controls ([#425](https://github.com/B-A-D-R-SL/iris/issues/425)).
   - Addressed review findings on admin lockout, cache SQL, profile retry, test data, and API language types.
+- Reviewed PRs [#618](https://github.com/B-A-D-R-SL/iris/pull/618) and [#624](https://github.com/B-A-D-R-SL/iris/pull/624).
+
 
 ### @VladShteren
 
