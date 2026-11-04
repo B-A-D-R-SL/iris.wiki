@@ -19,7 +19,6 @@
 | [US-34 Listing safety checks](https://github.com/B-A-D-R-SL/iris/issues/497) | 2 | @Lemonada10, @RyanCheung03 | [#624](https://github.com/B-A-D-R-SL/iris/pull/624) |
 | [US-35 Admin manages categories](https://github.com/B-A-D-R-SL/iris/issues/501) | 3 | @ammarranko, @RyanCheung03 | [#649](https://github.com/B-A-D-R-SL/iris/pull/649) |
 | [US-62 Audit log](https://github.com/B-A-D-R-SL/iris/issues/547) | 5 | @Reuven01, @VladShteren | [#619](https://github.com/B-A-D-R-SL/iris/pull/619) |
-| Commit-hook follow-up: accept `FIX` IDs | — | @leonlolleonlol | [#626](https://github.com/B-A-D-R-SL/iris/pull/626) |
 | **Total** | **49 of 49** | | |
 
 The total covers the 13 point-bearing items in the Iteration 3 milestone. The commit-hook follow-up carried no additional points. [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) moved to Iteration 4 and is not included.
