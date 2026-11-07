@@ -58,6 +58,7 @@ flowchart LR
 
 - `domain/` holds pure business rules: no Django, database, network code or adapters.
 - Each module writes only its own tables; other modules go through its public services and queries.
+- One exception: `manage.py seed` writes demo rows into every module's tables, because the workflows cannot create them yet (approved files, picked-up reservations). The import-linter contract "Only the seed command imports module models" stops any other file in `iris` or `adapters` from doing the same. The reason is at the top of `backend/iris/management/commands/seed.py`.
 - Eligibility, limits and time windows come from versioned rules, never from the frontend.
 
 ```mermaid
