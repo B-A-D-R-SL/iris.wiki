@@ -39,7 +39,7 @@ The visual specifications retain **Inter**, the established 12/14/16/18/22 px ty
 ### Foundations · Iris colour
 
 <!-- Screenshot to upload: Foundations · Iris colour.png -->
-<img width="100%" alt="Foundations — Iris colour palette, tokens, contrast and colour-vision checks" src="PASTE_GITHUB_URL_FOUNDATIONS" />
+<img width="100%" alt="Foundations · Iris colour" src="https://github.com/user-attachments/assets/33d4774e-c00f-45b8-a9a8-f27abfc5575b" />
 
 ### Status colours
 
