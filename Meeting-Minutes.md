@@ -6,6 +6,7 @@
 - [October 13, 2026](#october-13-2026)
 - [October 20, 2026](#october-20-2026)
 - [November 3, 2026](#november-3-2026)
+- [November 10, 2026](#november-10-2026)
 
 ---
 
@@ -56,7 +57,7 @@
 - **Task Blockers and Priorities**
 
   - Identified a potential risk with layered blocked tasks, where one task may depend on another task that is itself blocked.
-  - For example, Task C could be blocked by Task B, while Task B is blocked by Task A.
+  - For example, Task C could be blocked by Task B, while Task B could be blocked by Task A.
   - To reduce this risk, blocked and dependent tasks were given higher priority, especially with the deadline in 5 days.
 
 - **User Personas (UX)**
@@ -123,3 +124,41 @@
 - **Wiki Documentation**
 
   - Continue filling out the wiki, including the testing documentation.
+
+---
+
+## November 10, 2026
+
+### Meeting Discussion
+
+- **Development Deadline**
+
+  - Complete all coding tasks by **Saturday, November 14**.
+  - Focus on documentation and end-to-end (E2E) testing from Saturday through **Tuesday, November 17**.
+
+- **Sponsor Sign-Off**
+
+  - **Dani** and **Firas** will prepare a document containing all user stories (US) for the sponsor to review and sign.
+
+- **Project Tracker**
+
+  - Everyone must keep the tracker updated to reflect current task progress.
+  - Do not mark a task as **Closed** until its corresponding pull request has been closed.
+
+- **Pull Request Reviews and Communication**
+
+  - Use **CodeRabbit** for the initial PR review. For the second pass, use its approval option rather than requesting another full review.
+  - Keep the team updated on the server about PR progress and blockers.
+
+- **E2E Testing**
+
+  - **Ammar** and **Vlad** will work on E2E testing.
+
+- **Wiki Documentation**
+
+  - **Dani, Ammar, Massimo, Ryan, Reuven**, and the remaining team members will contribute to the wiki.
+  - Wiki sections will be distributed to ensure everyone contributes.
+
+- **Final Presentation**
+
+  - Prepare the project presentation as part of the upcoming deliverables.
