@@ -7,7 +7,7 @@
 - [October 20, 2026](#october-20-2026)
 - [November 3, 2026](#november-3-2026)
 - [November 10, 2026](#november-10-2026)
-- [November 11, 2026](#november-10-2026)
+- [November 11, 2026](#november-11-2026)
 
 
 ---
