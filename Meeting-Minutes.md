@@ -7,6 +7,8 @@
 - [October 20, 2026](#october-20-2026)
 - [November 3, 2026](#november-3-2026)
 - [November 10, 2026](#november-10-2026)
+- [November 11, 2026](#november-10-2026)
+
 
 ---
 
@@ -162,3 +164,31 @@
 - **Final Presentation**
 
   - Prepare the project presentation as part of the upcoming deliverables.
+
+
+## November 11, 2026
+
+**Duration:** 30 minutes
+
+### BADR Meeting Discussion
+### 🎨 Design & Feature Feedback
+* **Positive Reception:** Badr praised the application’s visual design, noting that the color scheme is calm, non-aggressive, and visually pleasant.
+* **Improvement suggestion:** Badr suggested adding SMS notifications (mentionned mailchimp).
+
+### ⚙️ App Capabilities & Features
+* **No Capacity Limits:** There are no hard limits in the app regarding the number of merchants versus users; it is open and scales based on storage capacity.
+* **Merchant Controls:** Merchants have the ability to modify reservations.
+* **"Forbidden List" (Liste Interdite):** A feature is already in place allowing BADR to block specific products or categories (e.g., following Ministry of Health regulations) so that no merchant can list them.
+* **Admin & User Management (BADR Side):** The platform allows reviewing user files, tracking creation/update dates, managing registrations, validating statuses, and sending automated annual renewal reminder emails. Automated SMS notifications are also programmed.
+
+### 📅 Timeline & Phase 2
+* **Current Focus:** Building the core foundational modules to establish the basic workflow.
+* **Phase 2 Rollout:** Advanced rules, automated messaging, and finalizing visuals are targeted for **February**. Another meeting will be scheduled then to review and validate these elements with BADR.
+
+### 🏙️ Branding & Partnerships
+* **Municipal Acknowledgments:** Badr requested space for a mention/logo acknowledging financial support from the **City of Montreal** and the **City of Saint-Léonard**.
+* **Partner Section:** Ammar confirmed that a dedicated partners/sponsors section can easily display these logos, along with participating stores.
+
+### 🚀 Next Steps
+* **Future Meeting:** The team will coordinate a follow-up meeting with BADR once further advancements or visual components are ready for validation.
+* **Community Support:** Badr expressed strong appreciation for the team's "excellent work" and reiterated that BADR remains fully available to support the team however needed.
