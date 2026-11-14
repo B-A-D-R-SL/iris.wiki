@@ -87,6 +87,23 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Added tests for repeatable seeding, preventing duplicate records, and preserving existing edits.
   - Documented the dataset and setup instructions in [seed-data.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-data/seed-data.md), using no real personal data.
 
+#### Iteration 4
+
+- **FIX-15 Seed command boundary and household expiry** ([#641](https://github.com/B-A-D-R-SL/iris/issues/641), merged PR [#663](https://github.com/B-A-D-R-SL/iris/pull/663)):
+  - Documented why `seed` may write other modules' tables, and added an import-linter contract so only the seed command can import `modules.*.models`.
+  - Moved household file expiry into `households/domain/expiry.py` (calendar months in Montreal time, per status) so US-18 can reuse it.
+  - Fixed approved demo files to expire from the approval date (not the seed date), with domain/seed tests for month-end, leap year, and invalid rule settings.
+
+- **SET-33 Colour prototypes and design docs** ([#651](https://github.com/B-A-D-R-SL/iris/issues/651), merged PR [#668](https://github.com/B-A-D-R-SL/iris/pull/668)):
+  - Updated the Release 1 mockup exports under `docs/03-design/mockups` to the Step 4 file names, and restored later-release grayscale exports where needed.
+  - Replaced the Theme section in the [design system guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/design-system.md) with the Foundations token table and status colour map.
+
+- **US-44 Confirm pickup by scan or code** ([#520](https://github.com/B-A-D-R-SL/iris/issues/520)):
+  - Pickup service and API ([#522](https://github.com/B-A-D-R-SL/iris/issues/522), [#521](https://github.com/B-A-D-R-SL/iris/issues/521), merged PR [#684](https://github.com/B-A-D-R-SL/iris/pull/684)): `POST /api/store/pickups/lookup/` and `…/confirm/` for the signed-in staff member's store; first name + last initial; refusals for wrong store, unknown/cancelled/already picked up, and outside the window; row-lock timing; French messages and BR-RES-001–005; role, concurrency, and API/DB tests.
+  - Confirm scan screen ([#523](https://github.com/B-A-D-R-SL/iris/issues/523), merged PR [#686](https://github.com/B-A-D-R-SL/iris/pull/686)): `/store/confirm` with `@zxing/browser` camera QR scan and typed 6-character code fallback; review then one-tap confirm; French/English error paths; local Cloudflare/ngrok tunnel helpers for phone testing; Sonar coverage and FIX-13 size/route repair after merging `main`.
+
+- Reviewed PRs [#662](https://github.com/B-A-D-R-SL/iris/pull/662), [#669](https://github.com/B-A-D-R-SL/iris/pull/669), [#685](https://github.com/B-A-D-R-SL/iris/pull/685), [#687](https://github.com/B-A-D-R-SL/iris/pull/687) and [#699](https://github.com/B-A-D-R-SL/iris/pull/699).
+
 ### @leonlolleonlol
 
 #### Iteration 1
