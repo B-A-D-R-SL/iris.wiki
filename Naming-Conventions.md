@@ -13,6 +13,16 @@
 | Tests | `test_*.py` and `*.test.ts(x)`; test names state the rule they check | `test_database_allows_only_one_badr_store` | [[Testing Plan]] |
 | Branches, commits, pull requests | See [[Pull Request & Code Review Process]] | `T-00.08.3 chore(git): add commit policy hooks` | |
 
+## Documented exceptions
+
+### Listing quantity
+
+The listing API uses `quantity` in requests, responses and validation errors. It maps to `Listing.quantity_total` in the database.
+
+This is an intentional exception to the Fields convention above. The API name is retained for compatibility with existing clients and generated TypeScript types. The database name distinguishes the total offered quantity from `quantity_reserved`.
+
+Tracked in [FIX-01 (#627)](https://github.com/B-A-D-R-SL/iris/issues/627).
+
 Python and TypeScript style is enforced by Ruff, ESLint and Prettier in CI ([[Continuous Integration]]).
 
 ## Coding styles we follow
