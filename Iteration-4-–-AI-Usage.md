@@ -48,6 +48,7 @@ longer record are collapsed under each entry.
 | [FIX-24 Dockerfile hardening](#fix-24-dockerfile-hardening) | @leonlolleonlol | OpenAI Codex | 50% or more | [#711](https://github.com/B-A-D-R-SL/iris/pull/711) |
 | [FIX-29 Audit the walk-in notice and decision summary screens](#fix-29-audit-the-walk-in-notice-and-decision-summary-screens) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#715](https://github.com/B-A-D-R-SL/iris/pull/715) |
 | [FIX-30 Require consent before recording a walk-in notice](#fix-30-require-consent-before-recording-a-walk-in-notice) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#716](https://github.com/B-A-D-R-SL/iris/pull/716) |
+| [FIX-31 Clear the last SonarCloud issues and Dependabot alerts](#fix-31-clear-the-last-sonarcloud-issues-and-dependabot-alerts) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#721](https://github.com/B-A-D-R-SL/iris/pull/721) (open) |
 
 ## User stories
 
@@ -2745,5 +2746,40 @@ AI-assisted files for this entry:
 
 - Level: 50% or more AI-generated (Claude Code); compiled catalog exempt
 - Pull request: The pull request that closes #714. Verified by tests written first and watched failing (201 before the fix): a notice without consent is refused in French before any upload, and consent withdrawn during the upload is caught under the row lock and the file removed. A mutation check confirmed that removing the early check fails the first test. Review fixes from Danial on the PR test a missing consent time and a missing text version separately (a mutation keeping only the time fails), and compare every notice row and audit event of the household before and after a refusal
+
+</details>
+
+### FIX-31 Clear the last SonarCloud issues and Dependabot alerts
+
+**Story** [#717](https://github.com/B-A-D-R-SL/iris/issues/717) · **Pull request** [#721](https://github.com/B-A-D-R-SL/iris/pull/721) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code listed the open SonarCloud issues and Dependabot alerts, wrote the FIX-31 issue and fixed each one. It removed the `User.Role` alias, so code uses `UserRole` (other modules import it from `accounts.queries`), and rewrote the email pattern to run in linear time. It also updated pyasn1, minimatch (eslint 10.15 plus one scoped override) and Zod. The alias was removed rather than the warning hidden, and the dev audit's Zod advisory was added to the issue.
+
+**How we verified it**
+
+- `validators.test.tsx`: tests written first failed on the old pattern. It accepted `a@b..ca`, `a@.b.ca` and `a@b.ca.`, and took 8.9 s on 100,000 dots; the new one is under 100 ms and gives the French message.
+- `test_role_groups.py::test_one_role_enum_and_no_case_only_alias` failed while `User.Role` existed. It also checks that the field's choices come from `queries.UserRole`.
+- 3,387 backend tests and all frontend tests, lint, types and build passed. The household search load test misses 500 ms on the laptop on `main` too, and passes in CI.
+- `pnpm audit` with development dependencies and `pip-audit` on the spike find no known vulnerability. SonarCloud shows 0 new issues on the PR.
+- Ryan's [review](https://github.com/B-A-D-R-SL/iris/pull/721#pullrequestreview-5913183328) checked that nothing outside accounts uses `accounts.roles` or `User.Role`, and that the lockfile only moves eslint, minimatch and Zod.
+
+**Problems found and corrections**
+
+- The AI's rename script also rewrote the new test's docstring and added a duplicate import. Fixed by hand.
+- A partial `__all__` in `accounts/queries.py` would have hidden its public functions. Dropped.
+- `pnpm update --depth Infinity` also bumped `@babel/runtime` into a second copy. The lock was rebuilt from `main` and only Zod refreshed.
+- Ryan's review: the long-input test used 50,000 dots, not the 100,000 in #717, and only checked `not.toBeNull()`. It now uses 100,000 and checks the message. He also asked why the minimatch override is there; the README now lists each override and when to remove it. The record moved from `AI_USAGE.md` to this page.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `frontend/src/shared/forms/{validators.ts,validators.test.tsx}`
+- `backend/modules/accounts/{models.py,queries.py,services.py,README.md}`
+- `backend/modules/accounts/tests/{factories.py,test_accounts.py,test_api.py,test_invitation_logging.py,test_invitations.py,test_role_groups.py}`
+- `backend/modules/reservations/tests/{conftest.py,test_pickup_api.py,test_pickup_service.py}`
+- `backend/modules/stores/tests/{conftest.py,test_application_decisions.py,test_application_recovery.py,test_staff_application_api.py,test_staff_store_api.py,test_store_admin_service.py}`
+- `backend/iris/management/commands/seed.py`, `backend/tests/{test_api.py,test_endpoint_access.py,test_seed.py}`
+- `backend/pyproject.toml`, `frontend/package.json`, `README.md`
+- Generated lockfiles (exempt): `frontend/pnpm-lock.yaml`, `tools/notice_reading_spike/uv.lock`
 
 </details>
