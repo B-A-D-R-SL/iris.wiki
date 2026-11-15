@@ -22,7 +22,7 @@ Status on November 15, 2026. **Done:** built and tested. **Partial:** part is bu
 | ID | What's missing | Closed by | Release |
 | --- | --- | --- | --- |
 | SEC-06 | Photos of notices of assessment keep their metadata; only listing photos are cleaned. Removing it is part of the notice upload story. | [US-21](https://github.com/B-A-D-R-SL/iris/issues/473) | Release 2 (tentative) |
-| SEC-08 | Listing a walk-in file's notices, opening its decision summary and recording a notice write no audit event. | [FIX-29](https://github.com/B-A-D-R-SL/iris/issues/713) | Release 1 |
+| SEC-08 | Listing a walk-in file's notices, opening its decision summary and recording a notice write no audit event. | [FIX-29](https://github.com/B-A-D-R-SL/iris/issues/713), in review in [PR #715](https://github.com/B-A-D-R-SL/iris/pull/715) | Release 1 |
 | SEC-10 | The `tools/` projects and the frontend's development dependencies aren't audited, and no Dependabot configuration opens update pull requests. | [FIX-25](https://github.com/B-A-D-R-SL/iris/issues/616) | Release 1 |
 
 Two-factor sign-in (SEC-03) has to be in place before the Release 2 pilot with real households. Until then, the sign-in screen refuses a two-factor challenge it doesn't expect ([api.ts](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/shared/auth/api.ts)).
