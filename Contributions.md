@@ -192,6 +192,13 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Built the Stores list and edit screens from Figma W7 in French and English: a weekly opening-hours grid typed in 24-hour time, "*" markers and a notice for changes not yet saved, and confirmation dialogs that show what will be cancelled ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
   - Added service, API, role and database tests for each acceptance criterion, including that a deactivated store can't post, plus frontend tests for both screens and dialogs ([#453](https://github.com/B-A-D-R-SL/iris/issues/453)).
 
+- FIX-06 Remove TODO-only scaffolding and unused code ([#632](https://github.com/B-A-D-R-SL/iris/issues/632), PR [#712](https://github.com/B-A-D-R-SL/iris/pull/712), in review):
+  - Deleted 47 backend files that held only a TODO docstring, and the empty `api/`, `domain/` and `tests/` packages they left behind. Each module keeps `__init__.py`, `apps.py` and a README listing the stories that will add its files.
+  - Removed unused code: the frontend health client, the unattributed create-vite icon sprite, the `@emotion/react` dependency, and two categories helpers that only tests called.
+  - Split `CategoriesPage` into a hook, a table and a confirmation dialog so no function is over 50 lines, and fixed a bug where one category's reactivation finishing closed another category's open deactivation confirmation.
+  - Made vulture report nothing, using an ignore list in `backend/pyproject.toml` that explains each name, and updated the reference-module guide to say a module adds its files when its story starts.
+  - Added a guard test that fails on any new TODO-only file or TODO comment, plus frontend tests for refusal messages and the confirmation fix.
+
 ### @Reuven01
 
 #### Iteration 1
