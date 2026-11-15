@@ -199,6 +199,11 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Made vulture report nothing, using an ignore list in `backend/pyproject.toml` that explains each name, and updated the reference-module guide to say a module adds its files when its story starts.
   - Added a guard test that fails on any new TODO-only file or TODO comment, plus frontend tests for refusal messages and the confirmation fix.
 
+- FIX-16 One best-before rule for listings ([#642](https://github.com/B-A-D-R-SL/iris/issues/642), PR [#696](https://github.com/B-A-D-R-SL/iris/pull/696), merged):
+  - Removed the unused copy of the food best-before rule from `categories/domain/rules.py`, so the rule now lives only in `listings/domain/safety.py`, which posting uses.
+  - Moved the deleted tests into the listing safety tests and named each case (same day, exact margin, one day short, non-food), adding a case for a date before the end of pickup with a margin.
+  - Updated the reference-module guide to point at the listing safety rule.
+
 ### @Reuven01
 
 #### Iteration 1
