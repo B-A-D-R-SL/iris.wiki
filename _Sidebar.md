@@ -33,7 +33,12 @@
 - [[Diversity Statement]]
 - [[Accessibility]]
 - [[Privacy & Data Protection]]
-- [[AI Usage Policy]]
+- [[AI Usage]]
+  - [[Iteration 1 – AI Usage]]
+  - [[Iteration 2 – AI Usage]]
+  - [[Iteration 3 – AI Usage]]
+  - [[Iteration 4 – AI Usage]]
+  - [[Iteration 5 – AI Usage]]
 
 ---
 
@@ -95,6 +100,7 @@
 - [[Iteration 1 – Summary]]
 - [[Iteration 1 – Stakeholder Review]]
 - [[Iteration 1 – Sign-Off]]
+- [[Iteration 1 – AI Usage]]
 
 ### Iteration 2
 - [[Iteration 2 – Summary]]
@@ -106,6 +112,7 @@
 - [[Iteration 2 – Acceptance Testing]]
 - [[Iteration 2 – System Testing]]
 - [[Iteration 2 – Quality & Refactoring]]
+- [[Iteration 2 – AI Usage]]
 
 ### Iteration 3
 - [[Iteration 3 – Summary]]
@@ -114,6 +121,7 @@
 - [[Iteration 3 – Retrospective]]
 - [[Iteration 3 – Unit Testing]]
 - [[Iteration 3 – Test Code Coverage]]
+- [[Iteration 3 – AI Usage]]
 
 ### Iteration 4
 - [[Iteration 4 – Summary]]
@@ -122,6 +130,7 @@
 - [[Iteration 4 – Retrospective]]
 - [[Iteration 4 – Unit Testing]]
 - [[Iteration 4 – Test Code Coverage]]
+- [[Iteration 4 – AI Usage]]
 - [[Pilot Usability Testing]]
 
 ---
@@ -139,6 +148,7 @@
 - [[Iteration 5 – Code Review Report]]
 - [[Iteration 5 – Unit Testing]]
 - [[Iteration 5 – Test Code Coverage]]
+- [[Iteration 5 – AI Usage]]
 
 ### Iteration 6
 - [[Iteration 6 – Summary]]

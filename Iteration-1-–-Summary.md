@@ -23,7 +23,7 @@ Iteration 1 was about planning the project with B.A.D.R. and setting up our tool
 
 **Planning documents** (SET-04, [#383](https://github.com/B-A-D-R-SL/iris/issues/383))
 
-- In the repo: [README](https://github.com/B-A-D-R-SL/iris/blob/main/README.md), [AI usage record](https://github.com/B-A-D-R-SL/iris/blob/main/AI_USAGE.md), [project overview](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md), [personas](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/personas.md), [how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md), [architecture](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md) and the [Iteration 2 plan](https://github.com/B-A-D-R-SL/iris/blob/main/docs/06-planning/iteration-2.md).
+- In the repo: [README](https://github.com/B-A-D-R-SL/iris/blob/main/README.md), [AI usage record](https://github.com/B-A-D-R-SL/iris/blob/main/AI_USAGE.md) (now [[AI Usage]] in the wiki), [project overview](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md), [personas](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/personas.md), [how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md), [architecture](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md) and the [Iteration 2 plan](https://github.com/B-A-D-R-SL/iris/blob/main/docs/06-planning/iteration-2.md).
 - In the wiki: [[Introduction]], [[Rules]], Requirements (now [[User Stories]]), [[Project Overview]], [[Stakeholder]], [[Stakeholder Responsibilities]], [[Risks]], [[Missing Knowledge & Independent Learning]], [[Meeting Minutes]] and User Personas (now [[Personas]]).
 
 ## Points

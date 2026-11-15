@@ -11,4 +11,4 @@ Iris decides who gets help and handles income documents from vulnerable househol
 - **Fair and explainable decisions.** Eligibility uses fixed rules, and every decision stores its inputs, threshold, rule version and result ([US-16](https://github.com/B-A-D-R-SL/iris/issues/457)). A household can ask a person to review an automated decision ([US-77](https://github.com/B-A-D-R-SL/iris/issues/570)).
 - **B.A.D.R. decides policy.** Iris supports B.A.D.R.'s work; the eligibility and priority rules it applies are defined or approved by B.A.D.R. See [[Stakeholder Responsibilities]].
 - **No real data during development.** We only use generated data; see [[Privacy & Data Protection]].
-- **Declared AI use.** See [[AI Usage Policy]].
+- **Declared AI use.** See [[AI Usage]].
