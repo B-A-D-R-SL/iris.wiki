@@ -183,6 +183,15 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Added `GET /api/store/listings/categories/` for store staff and managers, so the form only offers categories that are not prohibited ([#499](https://github.com/B-A-D-R-SL/iris/issues/499)).
   - Updated the posting form to hide prohibited categories and added a placeholder "See the list of prohibited items" link matching the wireframe ([#500](https://github.com/B-A-D-R-SL/iris/issues/500)).
 
+#### Iteration 4
+
+- US-14 Admin edits or deactivates a store ([#452](https://github.com/B-A-D-R-SL/iris/issues/452), PR [#710](https://github.com/B-A-D-R-SL/iris/pull/710), in review):
+  - Added admin-only endpoints to list, search and filter stores, edit a store's details, and deactivate or reactivate it with a required reason. The B.A.D.R. store can't be deactivated, and repeating an action is refused ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
+  - Deactivation runs in one transaction: the store can no longer post, its listings whose pickup hasn't ended are cancelled, and their reservations become "cancelled by store" with no strike. Each household gets an email naming the quantity, listing and store. Ended pickups are left for the no-show process (US-45) ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
+  - Added the `update` and `deactivate` audit actions, plus store reactivation, so every edit, deactivation and reactivation is recorded with only the changed field names, the reason and the cancelled counts ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
+  - Built the Stores list and edit screens from Figma W7 in French and English: a weekly opening-hours grid typed in 24-hour time, "*" markers and a notice for changes not yet saved, and confirmation dialogs that show what will be cancelled ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
+  - Added service, API, role and database tests for each acceptance criterion, including that a deactivated store can't post, plus frontend tests for both screens and dialogs ([#453](https://github.com/B-A-D-R-SL/iris/issues/453)).
+
 ### @Reuven01
 
 #### Iteration 1
