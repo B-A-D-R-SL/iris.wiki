@@ -1852,13 +1852,14 @@ verification evidence are preserved in
 
 **Story** [#632](https://github.com/B-A-D-R-SL/iris/issues/632) · **Pull request** [#712](https://github.com/B-A-D-R-SL/iris/pull/712) (open) · **Directed by** @RyanCheung03 · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
 
-**What AI helped with.** Ryan asked Claude Code to carry out FIX-06 against the current `main`. It surveyed the stubs, unused code and vulture findings, deleted 47 TODO-only backend files, removed unused frontend and backend code, split `CategoriesPage` into a hook and two components, and added a vulture configuration and a no-scaffolding guard test. Ryan chose to keep the inert prohibited-items link with a plain note, reviewed each change, and decided which CodeRabbit findings to fix.
+**What AI helped with.** Ryan asked Claude Code to carry out FIX-06 against the current `main`. It surveyed the stubs, unused code and vulture findings, deleted 47 TODO-only backend files, removed unused frontend and backend code, split `CategoriesPage` into a hook and two components, and added a vulture configuration and a no-scaffolding guard test. Ryan chose to keep the inert prohibited-items link with a plain note, reviewed each change, and decided which CodeRabbit findings to fix. After Ammar's review, Claude Code made the three requested changes, including running vulture in CI.
 
 **How we verified it**
 
 - Frontend typecheck, ESLint, Prettier and all 914 Vitest tests passed; backend Ruff, mypy, four import contracts, `manage.py check`, `makemigrations --check` and vulture passed.
 - The guard test `test_no_scaffolding.py` failed on a temporary TODO-only stub, and the new confirmation test failed without its fix.
 - All CI checks on [#712](https://github.com/B-A-D-R-SL/iris/pull/712) passed, including the full backend suite; 44 local Docker failures also fail on `main` (email, file store, load timing).
+- CI now runs vulture after `lint-imports`, and the backend job passed with it on `0c1f3c4`.
 
 **Problems found and corrections**
 
@@ -1867,6 +1868,7 @@ verification evidence are preserved in
 - After CodeRabbit's review, another category's deactivation confirmation now stays open when a reactivation ends, with refusal-message tests (`ffff0ea`).
 - CodeRabbit's suggestions to let the API decide which category buttons show, and to restore tests for deleted helpers, were declined with reasons on the PR.
 - Vulture flagged the required `frame` parameter of SET-17's two signal handlers; `frame` was added to the justified ignore list.
+- Ammar's review asked for three changes, all made in `0c1f3c4`: the `CategoriesPage` exception was removed from ESLint's `OVER_THE_LIMIT` list, the empty `privacy/tests/__init__.py` was restored now that `main` adds a test there, and vulture became a locked dev dependency that CI runs.
 
 <details>
 <summary>Files with substantial AI help</summary>
@@ -1884,6 +1886,8 @@ verification evidence are preserved in
 - `frontend/package.json`
 - `docs/guides/reference-module.md`
 - `docs/03-design/{api,api-implementation-notes}.md`
+- `.github/workflows/ci.yml`
+- `frontend/eslint.config.js`
 
 </details>
 
