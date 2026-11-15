@@ -42,6 +42,7 @@ longer record are collapsed under each entry.
 | [FIX-15 Seed command boundary and household expiry](#fix-15-seed-command-boundary-and-household-expiry) | @Lemonada10 | Claude Code (Anthropic) | 50% or more | [#663](https://github.com/B-A-D-R-SL/iris/pull/663) |
 | [FIX-16 One best-before rule for listings](#fix-16-one-best-before-rule-for-listings) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#696](https://github.com/B-A-D-R-SL/iris/pull/696) |
 | [FIX-17 CI security gates: secret scanning and ZAP baseline](#fix-17-ci-security-gates-secret-scanning-and-zap-baseline) | @ammarranko | Claude Code (Anthropic) | 50% or more | [#676](https://github.com/B-A-D-R-SL/iris/pull/676) |
+| [FIX-19 Performance and naming pages; naming and complexity in Ruff](#fix-19-performance-and-naming-pages-naming-and-complexity-in-ruff) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#720](https://github.com/B-A-D-R-SL/iris/pull/720) (open) |
 | [FIX-21 Split the mock notice page-drawing functions](#fix-21-split-the-mock-notice-page-drawing-functions) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#667](https://github.com/B-A-D-R-SL/iris/pull/667) |
 | [FIX-23 Frontend development dependency security](#fix-23-frontend-development-dependency-security) | @VladShteren | Claude Code (Anthropic) | 50% or more | [#680](https://github.com/B-A-D-R-SL/iris/pull/680) |
 | [FIX-24 Dockerfile hardening](#fix-24-dockerfile-hardening) | @leonlolleonlol | OpenAI Codex | 50% or more | [#711](https://github.com/B-A-D-R-SL/iris/pull/711) |
@@ -2493,6 +2494,34 @@ AI-assisted files for this entry:
 
 - Level: 50% or more AI-generated
 - Pull request: [#676](https://github.com/B-A-D-R-SL/iris/pull/676)
+
+</details>
+
+### FIX-19 Performance and naming pages; naming and complexity in Ruff
+
+**Story** [#645](https://github.com/B-A-D-R-SL/iris/issues/645) · **Pull request** [#720](https://github.com/B-A-D-R-SL/iris/pull/720) (open) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code turned on Ruff's naming (`N`) and complexity (`C901`, limit 15) rules. It found that the audit table had no search index and that the date filter would have blocked one anyway, then added two indexes and a time-range filter. It wrote the query-count and timed audit tests and the [[Performance]] and [[Naming Conventions]] pages. Exceptions keep names without the `Error` suffix, documented on the naming page, instead of 26 renames.
+
+**How we verified it**
+
+- `tests/test_lint_rules.py` lints sample code with the project's Ruff settings. Complexity 15 passes and 16 fails, and names that break PEP 8 fail. It failed before the rules were turned on.
+- `audit/tests/test_search_performance.py`: `EXPLAIN` showed a sequential scan of the audit table before the indexes. On 100,010 events, the 95th percentile went from 104 ms to 12 ms. A page takes two queries, however many events there are.
+- The Montreal day across the November 1 clock change passed before and after the date-filter change.
+- `test_fix19_posting_takes_a_fixed_number_of_queries`: 35 queries, with 0 or 10 earlier listings.
+
+**Problems found and corrections**
+
+- The first timed test had three problems. It picked a household with no event in the week it searched. It counted the cold first request (about 1 second of URL loading) as a search. It took a 95th percentile from 18 samples that came out above the maximum. It now takes a household from that week's events, logs the cold request separately and uses an inclusive percentile.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/pyproject.toml`, `backend/adapters/photos.py`, `backend/tests/test_lint_rules.py`
+- `backend/modules/audit/{models.py,queries.py,migrations/0009_search_indexes.py}`
+- `backend/modules/audit/tests/{test_search_performance.py,test_search_api.py}`
+- `backend/modules/listings/tests/test_post_listing_api.py`
+- Wiki: [[Performance]], [[Naming Conventions]]
 
 </details>
 
