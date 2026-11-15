@@ -24,6 +24,7 @@ longer record are collapsed under each entry.
 | [SET-33 Colour prototypes for every Release 1 screen](#set-33-colour-prototypes-for-every-release-1-screen) | @Lemonada10 | Claude Code (Anthropic) | 50% or more | [#668](https://github.com/B-A-D-R-SL/iris/pull/668) |
 | [SET-34 Apply the colour palette in the app](#set-34-apply-the-colour-palette-in-the-app) | @Reuven01 | OpenAI Codex | 50% or more | [#671](https://github.com/B-A-D-R-SL/iris/pull/671) |
 | [SET-35 create-pr skill for opening pull requests](#set-35-create-pr-skill-for-opening-pull-requests) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#693](https://github.com/B-A-D-R-SL/iris/pull/693) |
+| [SET-36 Move the AI usage record to the wiki](#set-36-move-the-ai-usage-record-to-the-wiki) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#719](https://github.com/B-A-D-R-SL/iris/pull/719) (open) |
 | [FIX-01 Listing posting refactor and failure logging](#fix-01-listing-posting-refactor-and-failure-logging) | @markantoun0 | OpenAI Codex | 50% or more | [#699](https://github.com/B-A-D-R-SL/iris/pull/699) |
 | [FIX-02 Private listing-photo processing and storage](#fix-02-private-listing-photo-processing-and-storage) | @markantoun0 | OpenAI Codex | 50% or more | [#678](https://github.com/B-A-D-R-SL/iris/pull/678) |
 | [FIX-03 Eligibility decision refactor and logging](#fix-03-eligibility-decision-refactor-and-logging) | @DaniK1001 | OpenAI Codex | 50% or more | [#687](https://github.com/B-A-D-R-SL/iris/pull/687) |
@@ -1585,6 +1586,39 @@ verification evidence are preserved in
 - **Owner's decisions:** Ryan decided what the skill had to do, its behaviour, and its restrictions and limitations, and tested the skill.
 - **How we verified it:** PR #693 was opened with the skill itself. `check_pr.py` passed on its title and description before the push, and the PR got its assignee, milestone and Project Iris as the skill describes (checked with `gh pr view`).
 - **Problems found and corrections:** the first `gh pr create` failed because the project was passed as "Iris" instead of its full title, "Project Iris"; the PR was opened on the retry. Checking the story against the skill showed two requirements were not implemented (repeating the command's answers back in one line, and checking for an already open PR before pushing); they were removed from #692 rather than claimed as done.
+
+</details>
+
+### SET-36 Move the AI usage record to the wiki
+
+**Story** [#718](https://github.com/B-A-D-R-SL/iris/issues/718) · **Pull request** [#719](https://github.com/B-A-D-R-SL/iris/pull/719) (open) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code (Anthropic) moved the AI usage record from `AI_USAGE.md` and `docs/05-process/` to these wiki pages, wrote the short summary for each entry, turned `AI_USAGE.md` into a pointer, added instructions for AI assistants, and wrote the PR policy check that refuses AI usage files in the repository, with its tests. Massimo chose the structure (a main page plus one page per iteration), kept the pointer file, and decided the corrections to the moved records.
+
+**How we verified it**
+
+- Seven `AiUsageRecordTests` in `.github/scripts/test_pr_policy.py` cover edits, deletion, new and renamed AI usage files, and look-alike names that must pass; all 72 script tests and Ruff passed.
+- The published pages were downloaded and checked: all 60 summary-table links reach their entries, and the whole Iteration 4 page renders.
+- Spot checks compared the new summaries with their original records, which stay collapsed under each entry.
+
+**Problems found and corrections**
+
+- FIX-07's record held US-35's corrections, and FIX-07's own review corrections sat under US-18; both were put back with the right feature.
+- Nine entries had no recorded tool and FIX-04 named the wrong one; Massimo set the tools, and Vlad was added as co-owner of US-01, US-16 and US-62 from the issue assignments and commits.
+- The local policy run failed on this PR's own pointer change; GitHub runs `main`'s copy of the check, which passes, so this is the one intended exception.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `AI_USAGE.md`
+- `AGENTS.md`
+- `CLAUDE.md`
+- `.github/copilot-instructions.md`
+- `.github/pull_request_template.md`
+- `.github/scripts/{pr_policy,test_pr_policy}.py`
+- `.claude/skills/create-pr/SKILL.md`
+- `docs/02-requirements/business-rules.md`, `docs/guides/{azure-staging,container-hardening}.md`
+- The wiki pages AI Usage and Iteration 1 to 5 – AI Usage
 
 </details>
 
