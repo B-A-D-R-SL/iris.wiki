@@ -1,3 +1,5 @@
+
+
 The CI workflow ([ci.yml](https://github.com/B-A-D-R-SL/iris/blob/main/.github/workflows/ci.yml)) runs on every pull request, whatever branch it targets, on every push to `main`, and on demand.
 
 Reviewed: 15 November 2026.
@@ -9,9 +11,17 @@ Reviewed: 15 November 2026.
 | `backend` | Ruff lint and format, mypy, import-linter boundaries, missing migrations, Django production deployment checks, pytest with coverage, `pip-audit`, API type drift, API generation tests, and `.github/scripts` lint/format/tests | Any check fails, backend coverage is below 70%, or dependency auditing fails |
 | `frontend` | ESLint, Prettier, TypeScript, Vitest with coverage, production build, and `pnpm audit --prod --audit-level high` | Any check fails or a production dependency has a High or Critical vulnerability |
 | `photo-expiry` | Tests listing-photo links against Azurite, including a real five-minute expiry wait | Access or expiry assertions fail |
+| `containers` | Builds and smoke-tests container images and Compose; tests the smoke runner’s security boundaries | Image build, runtime or security checks fail |
+| `secret-scan` | Scans commits with Gitleaks | A secret is detected or scanning fails |
+| `zap-baseline` | Runs an OWASP ZAP baseline scan against an isolated backend and validates the report | An unaccepted High-risk alert is found, or scanning/report validation fails |
+| `release-image` | Builds and starts the release container; checks its restricted worker directory, migrations, fictional seeding, readiness, release revision and frontend assets | Build, startup or smoke checks fail |
 | SonarQube Cloud | Runs after `backend` and `frontend` succeed, imports their coverage reports, scans the code and waits for the quality gate | Configuration, reports or scanning fail, or the quality gate fails or times out |
 
 The real photo-expiry test runs separately from the normal backend suite.
+
+The release-image checks use the reusable [release-image.yml](https://github.com/B-A-D-R-SL/iris/blob/main/.github/workflows/release-image.yml) workflow and an isolated PostgreSQL database. They exercise the combined Django/Gunicorn, React and Procrastinate release image described in [[Deployment Infrastructure]].
+
+These checks do not establish that Azure staging is deployed or that live storage and email delivery work.
 
 ## Coverage and dependency audits
 
