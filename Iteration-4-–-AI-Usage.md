@@ -2514,10 +2514,13 @@ AI-assisted files for this entry:
 - `audit/tests/test_search_performance.py`: `EXPLAIN` showed a sequential scan of the audit table before the indexes. On 100,010 events, the 95th percentile went from 104 ms to 12 ms. A page takes two queries, however many events there are.
 - The Montreal day across the November 1 clock change passed before and after the date-filter change.
 - `test_fix19_posting_takes_a_fixed_number_of_queries`: 35 queries, with 0 or 10 earlier listings.
+- Ryan's [review](https://github.com/B-A-D-R-SL/iris/pull/720#pullrequestreview-5913119987) checked the migration, that the time range means the same as the old date filter, the tests' assertions and the reason for turning off N818. It found the first two problems below.
 
 **Problems found and corrections**
 
 - The first timed test had three problems. It picked a household with no event in the week it searched. It counted the cold first request (about 1 second of URL loading) as a search. It took a 95th percentile from 18 samples that came out above the maximum. It now takes a household from that week's events, logs the cold request separately and uses an inclusive percentile.
+- The new indexes changed the order in which PostgreSQL returned audit events to a test that didn't order them, so `test_suspension_api.py` failed in CI. That test and the shared approval test helper now order by `created_at` and `pk`.
+- The time range added a day to the end date, so `?to=9999-12-31` caused a 500 error (that day has no next day). That end date now sets no upper bound, and a test covers the first and last possible dates.
 
 <details>
 <summary>Files with substantial AI help</summary>
@@ -2526,6 +2529,7 @@ AI-assisted files for this entry:
 - `backend/modules/audit/{models.py,queries.py,migrations/0009_search_indexes.py}`
 - `backend/modules/audit/tests/{test_search_performance.py,test_search_api.py}`
 - `backend/modules/listings/tests/test_post_listing_api.py`
+- `backend/modules/households/tests/{test_suspension_api.py,approval/helpers.py}`
 - Wiki: [[Performance]], [[Naming Conventions]]
 
 </details>
