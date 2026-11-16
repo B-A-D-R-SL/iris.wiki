@@ -49,7 +49,9 @@ flowchart LR
 
 ## Containers
 
-The API and the background worker run from the same release image. Hosting isn't set up yet; see [[Deployment Infrastructure]].
+The API and the background worker run from the same release image, and [release.py](https://github.com/B-A-D-R-SL/iris/blob/main/backend/iris/release.py) supervises both: if one stops, the container stops. Locally, Docker Compose runs the worker as its own service. Azure hosting isn't active yet; see [[Deployment Infrastructure]].
+
+The worker is built: it sends email with retries, cleans up finished email jobs and recovers stalled ones. Scheduled lifecycle jobs (file expiry, no-shows) are planned; no task runs them yet.
 
 ```mermaid
 flowchart TB
@@ -57,10 +59,10 @@ flowchart TB
         React["React 19 + TypeScript<br/>public, household, store and staff areas"]
     end
 
-    subgraph Azure["Azure Canada East — Release 1 staging"]
+    subgraph Azure["Azure staging target — activation pending; fictional data only"]
         subgraph Iris["Iris deployment — common release image"]
             API["Django 6.1 + Django REST Framework<br/>serves the built React application"]
-            Worker["Procrastinate worker<br/>email and scheduled lifecycle jobs"]
+            Worker["Procrastinate worker<br/>email delivery, email-job cleanup<br/>and stalled-job recovery"]
         end
 
         DB[("PostgreSQL 17<br/>application data and job queue")]
@@ -70,6 +72,7 @@ flowchart TB
     end
 
     React -->|"HTTPS /api"| API
+    React -->|"Short-lived photo links"| Blob
     API --> DB
     API --> Blob
     API -->|"Runtime configuration"| Vault
@@ -89,7 +92,7 @@ flowchart TB
 
 ## API
 
-React talks to Django through REST and JSON under `/api/`. drf-spectacular generates the OpenAPI schema at `/api/schema/` (browsable docs at `/api/docs/`), and the frontend's TypeScript types are generated from it; CI fails when they're out of date. Conventions and the status of every endpoint: [api.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/03-design/api.md). Implemented so far: the health check, the schema and the docs.
+React talks to Django through REST and JSON under `/api/`. drf-spectacular generates the OpenAPI schema at `/api/schema/` (browsable docs at `/api/docs/`), and the frontend's TypeScript types are generated from it; CI fails when they're out of date. Conventions and the status of every endpoint: [api.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/03-design/api.md). Implemented: the endpoints behind every screen under "Built so far" below, including sign-in and the current account, invitations, partner applications, listing posting and pickup for stores, browsing and reserving for households, and the staff endpoints for households, walk-ins, notices, decisions, partners, stores, categories and the audit log.
 
 ## Key flows
 
@@ -102,18 +105,26 @@ Sequence and state diagrams in the architecture document:
 
 ## Open decisions
 
-Eight points still need team agreement, including how pickup codes are looked up, when reserved stock is released after a no-show, and how the background worker is deployed. See [Review points](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#review-points).
+Pickup-code lookup, partner-form storage and worker deployment are now decided and built. Still open: linking a walk-in household to its account (US-93, Release 2), the review queue, no-show and late-pickup handling, and checking the live Azure deployment. See [Review points](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture-workflows.md#review-points) and the [Release 1 review](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#release-1-review).
 
 ## Built so far
 
-- **Backend:** the `rules` and `stores` modules (with the `RuleSetVersion` and `Store` models), the category and low-income threshold data, and the email adapter.
-- **Frontend:** the app shell, the home page, French and English translations, the logger and the generated API types.
+- **Backend:** 11 modules with tables (accounts, stores, households, documents, eligibility, rules, categories, listings, reservations, audit, notifications) and the privacy module's reason check. Workflows: sign-in, invitations, partner applications and decisions, store and category administration, walk-in registration with notices and the eligibility decision, staff search, suspension and reactivation, listing posting with photos and safety checks, browsing, reserving, pickup confirmation, the audit log and queued email. Adapters: notice files, listing photos and email.
+- **Worker:** email delivery, email-job cleanup and stalled-job recovery, in Compose and in the release image.
+- **Frontend:** the app shell with routes per area, the public, household, store and staff screens listed on [[UI Design Overview]], French and English translations, the logger and the generated API types.
+- **Planned:** priority, review and reporting modules, privacy-rights workflows, scheduled lifecycle jobs and AI notice reading.
 
 ## More
 
 - [[Component Diagram]]: modules, layers and dependencies
-- [[Domain Model]] and [[ER Diagram]]
+- [[Domain Model]], [[ER Diagram]] and [[Class Diagram]]
 - [[Design Patterns]]
 - [[Infrastructure & Tools]] and [[External Libraries]]
 - [[Naming Conventions]]
 - [[Notice Reading]]: which service reads notices of assessment (SET-19, proposed in ADR 0005)
+
+## Revisions
+
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-11-16 | Containers: the worker is built (email, cleanup, stalled-job recovery) and the browser reads photos through short-lived links; staging is a target, not yet active. API, open decisions and "Built so far" brought up to date; linked the new [[Class Diagram]] | [FIX-18 (#644)](https://github.com/B-A-D-R-SL/iris/issues/644): the page still described the state of early October (two modules built, health check only) |
