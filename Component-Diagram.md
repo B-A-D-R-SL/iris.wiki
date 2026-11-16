@@ -30,7 +30,7 @@ An arrow means the module at its tail may call the public `services.py` or `quer
 
 - **Solid arrow:** the code makes this call today.
 - **Dashed arrow:** import-linter allows it, but no code uses it yet. These belong to the planned modules.
-- **Thick arrow:** any module may call the shared interfaces: rules, audit, notifications and the role checks in `accounts.queries`.
+- **Thick arrow:** any module, built or planned, may call the shared interfaces: rules, audit, notifications and the role checks in `accounts.queries`. Calls between the shared interfaces themselves aren't drawn; they're in the table below.
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,7 @@ flowchart LR
     Built ==> Shared
 ```
 
-Four pairs call each other. import-linter allows them, and [architecture.md section 4](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#4-release-1-module-dependencies) explains why:
+Six pairs of modules call each other. import-linter allows all of them. The first three are business workflows, explained in [architecture.md section 4](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#4-release-1-module-dependencies) and its [Release 1 review](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#changes-and-reasons). The other three go through the shared interfaces.
 
 | Pair | Why both ways |
 | --- | --- |
@@ -103,6 +103,8 @@ Four pairs call each other. import-linter allows them, and [architecture.md sect
 | households and reservations | Suspending a household cancels its reservations; reserving locks the household row |
 | stores and listings | Deactivating a store cancels its open listings; posting a listing reads the store |
 | audit and rules | Publishing a rule version records an audit event; audit reads the maximum length of a suspension reason from rules |
+| audit and eligibility | A decision records an audit event; audit checks that an automatic-decision event matches a saved decision (`eligibility.queries`) |
+| accounts and notifications | Account emails from the sign-in library (allauth) go through notifications; the email task checks that an invitation is still usable (`accounts.queries`) |
 
 Other contracts checked in CI:
 
@@ -159,14 +161,14 @@ Planned: a `document_reader` adapter for reading notices automatically ([ADR 000
 
 ## Frontend
 
-The React application in `frontend/src/` has four layers. A layer imports only from the layers below it, and may skip one. ESLint's `no-restricted-imports` rule in [frontend/eslint.config.js](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/eslint.config.js) fails CI on an upward import (FIX-13). Tests are exempt so they can render the whole app.
+The React application in `frontend/src/` has four layers. A layer imports only from the layers below it, and may skip layers (routes in `app/` import `features/` and `shared/` directly). ESLint's `no-restricted-imports` rule in [frontend/eslint.config.js](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/eslint.config.js) fails CI on an upward import (FIX-13). Tests are exempt so they can render the whole app.
 
 ```mermaid
 flowchart LR
     app["app/<br/>routes, layouts, providers, theme"]
     areas["areas/<br/>public, household, store and staff screens"]
     features["features/<br/>code for one backend module"]
-    shared["shared/<br/>API client, auth, forms, translations, UI"]
+    shared["shared/<br/>API types, auth, forms, translations, UI"]
 
     app --> areas
     areas --> features
@@ -177,8 +179,8 @@ flowchart LR
 | --- | --- |
 | `app/` | Routes per area (`app/routes/`), layouts (`app/layouts/`), providers, theme, role guards and the error boundary |
 | `areas/` | One folder per area (`public`, `household`, `store`, `staff`), each with its `pages/` and, for household and store, `components/` |
-| `features/` | `accounts`, `categories`, `households`, `listings`, `reservations` and `stores` |
-| `shared/` | API client and generated types, auth, forms, French and English translations, UI components and the logger |
+| `features/` | `accounts`, `categories`, `households`, `listings`, `reservations` and `stores`, each with its own API calls (`api.ts`) |
+| `shared/` | Generated API types and the CSRF helper (`shared/api`), auth, forms, French and English translations, UI components and the logger |
 
 ## Revisions
 

@@ -25,24 +25,25 @@ From [ADR 0001](https://github.com/B-A-D-R-SL/iris/blob/main/docs/adr/0001-tech-
 
 ## System context
 
-Households provide their notices of assessment as income evidence; the notice and threshold arrows are supplied documents and reference data, not live connections to government systems.
+Households show their Revenu Québec notices of assessment to staff at the walk-in counter. Intake workers and admins upload those files and enter the notice values in Iris; households don't upload notices themselves in Release 1. The notice and threshold arrows are supplied documents and reference data, not live connections to government systems.
 
 ```mermaid
 flowchart LR
-    HH["Households"]
+    HH["Households<br/>notices shown to staff at the walk-in counter"]
     ST["Partner-store staff and managers<br/>including the B.A.D.R. store"]
     IW["B.A.D.R. intake workers and admins"]
     B["Businesses applying to become partners"]
     I["Iris — Release 1"]
     RQ["Revenu Québec notice of assessment<br/>provided by the household"]
     SC["Statistics Canada<br/>income-threshold reference table"]
-    AZ["Azure Canada East<br/>hosting, private files and email"]
+    AZ["Azure staging target — activation pending<br/>private files; email data in Canada"]
 
     HH -->|"Sign in, browse and reserve"| I
+    HH -->|"Show notices at the counter"| IW
     ST -->|"Post goods and confirm pickup"| I
-    IW -->|"Register households, review evidence,<br/>search and audit"| I
+    IW -->|"Register households; upload notices;<br/>enter values, decide, search and audit"| I
     B -->|"Submit partner application"| I
-    RQ -. "Uploaded document used as income evidence" .-> I
+    RQ -. "Document the household provides" .-> HH
     SC -. "Reference thresholds" .-> I
     I -->|"Uses platform services"| AZ
 ```
@@ -127,4 +128,4 @@ Pickup-code lookup, partner-form storage and worker deployment are now decided a
 
 | Date | Change | Why |
 | --- | --- | --- |
-| 2026-11-16 | Containers: the worker is built (email, cleanup, stalled-job recovery) and the browser reads photos through short-lived links; staging is a target, not yet active. API, open decisions and "Built so far" brought up to date; linked the new [[Class Diagram]] | [FIX-18 (#644)](https://github.com/B-A-D-R-SL/iris/issues/644): the page still described the state of early October (two modules built, health check only) |
+| 2026-11-16 | System context: staff upload the notices households show at the counter, and Azure is a staging target. Containers: the worker is built (email, cleanup, stalled-job recovery) and the browser reads photos through short-lived links; staging is a target, not yet active. API, open decisions and "Built so far" brought up to date; linked the new [[Class Diagram]] | [FIX-18 (#644)](https://github.com/B-A-D-R-SL/iris/issues/644): the page still described the state of early October (two modules built, health check only) |

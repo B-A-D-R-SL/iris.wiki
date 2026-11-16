@@ -2,7 +2,7 @@ The classes inside each built backend module, and how they use each other. It ma
 
 ## How to read it
 
-The backend follows Django's style: **services and queries are module-level functions, not classes**. Each `services.py`, `queries.py` or `domain/` file is drawn as one box named after its file (`households_services` is `backend/modules/households/services.py`) and lists its main public functions.
+The backend follows Django's style: **services and queries are module-level functions, not classes**. Each `services.py`, `queries.py` or `policies.py` file is drawn as one box named after its file (`households_services` is `backend/modules/households/services.py`) and lists its main public functions. Each module's `domain/` folder is one box (`households_domain`; the stores box is `store_rules`, its only domain file).
 
 | Label | Meaning |
 | --- | --- |
@@ -13,6 +13,10 @@ The backend follows Django's style: **services and queries are module-level func
 | `<<policy>>` | Who may do what (`policies.py`), built on the role checks in `accounts.queries` |
 | `<<dataclass>>` | Value object passed between layers |
 | `<<Protocol>>` | Interface; the classes that implement it are swappable (real provider, local emulator, test fake) |
+| `<<enumeration>>` | Fixed set of values |
+| `<<queryset>>` | Custom Django queryset; here it refuses updates and deletes |
+| `<<task>>` | Background jobs run by the Procrastinate worker (`tasks.py`) |
+| No label | Ordinary class (adapters, retry strategy) or helper file (`notifications_rendering`) |
 
 | Arrow | Meaning |
 | --- | --- |
