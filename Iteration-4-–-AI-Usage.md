@@ -46,6 +46,7 @@ longer record are collapsed under each entry.
 | [FIX-21 Split the mock notice page-drawing functions](#fix-21-split-the-mock-notice-page-drawing-functions) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#667](https://github.com/B-A-D-R-SL/iris/pull/667) |
 | [FIX-23 Frontend development dependency security](#fix-23-frontend-development-dependency-security) | @VladShteren | Claude Code (Anthropic) | 50% or more | [#680](https://github.com/B-A-D-R-SL/iris/pull/680) |
 | [FIX-24 Dockerfile hardening](#fix-24-dockerfile-hardening) | @leonlolleonlol | OpenAI Codex | 50% or more | [#711](https://github.com/B-A-D-R-SL/iris/pull/711) |
+| [FIX-25 Dependabot and dependency audits for every project](#fix-25-dependabot-and-dependency-audits-for-every-project) | @ammarranko | Claude Code (Anthropic) | 50% or more | [#724](https://github.com/B-A-D-R-SL/iris/pull/724) (open) |
 | [FIX-29 Audit the walk-in notice and decision summary screens](#fix-29-audit-the-walk-in-notice-and-decision-summary-screens) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#715](https://github.com/B-A-D-R-SL/iris/pull/715) |
 | [FIX-30 Require consent before recording a walk-in notice](#fix-30-require-consent-before-recording-a-walk-in-notice) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#716](https://github.com/B-A-D-R-SL/iris/pull/716) |
 | [FIX-31 Clear the last SonarCloud issues and Dependabot alerts](#fix-31-clear-the-last-sonarcloud-issues-and-dependabot-alerts) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#721](https://github.com/B-A-D-R-SL/iris/pull/721) (open) |
@@ -2675,6 +2676,39 @@ AI-assisted files for this entry:
 - **PR #711 Sonar follow-up:** the review identified three low-severity security findings and fourteen Bash conditional suggestions. Packaged backend files and all parent directories now stay root-owned and read-only; the image tests attempt append, chmod and deletion and require refusal. HTTP probes now validate a numeric loopback port, allow only three fixed paths and disable curl configuration, proxies and redirects. Outer Bash conditionals use `[[ ... ]]`; embedded POSIX-shell checks remain compatible. Nine offline boundary tests and Ruff lint/format checks pass. The full image/Compose suite passed again, including the source modification refusals, normal bind-mounted developer writes and Watch synchronization/rebuild. CI runs the new tests before the image/Compose suite; no scanner exclusions, suppressions or accepted-issue overrides were added.
 - **PR #711 human review follow-up:** all three of Ryan's comments were relevant. Backend environment/generated-output ignores now apply at the context root; recursive credential and tool-cache exclusions remain. Compose selects the development target, while a normal backend build defaults to a separate runtime image using the frozen lock with `--no-dev`. Application tests, repository tools, uv and dependency metadata never enter its final layers. The FIX-24 history moved here, with its heading and link retained in `AI_USAGE.md`. The complete smoke suite passed with both backend targets, nested resource canaries, real seed/translation/template/migration files, protected sources, production setup without a database connection, and production deployment/seed checks against the disposable database. Development checks still passed: 47 photo tests, eight API-generation cases, 80 focused Vitest cases, frontend build and Watch synchronization/rebuild. Nine offline HTTP-boundary tests, shell syntax, Compose configuration and whitespace checks passed. The first local image build ran out of host disk space; after removing unused build cache, the suite passed with serial legacy-builder builds.
 - **Runtime smoke credential correction:** CI passed all application/container checks after merging the latest `main`, but Sonar identified the synthetic password in the offline runtime probe's PostgreSQL URL. The probe now supplies a password-free URL: it runs without a network and asserts Django opens no database connection. Online deployment and seed checks still receive the disposable database credentials through configuration; no scanner suppression was added.
+
+</details>
+
+### FIX-25 Dependabot and dependency audits for every project
+
+**Story** [#616](https://github.com/B-A-D-R-SL/iris/issues/616) · **Pull request** [#724](https://github.com/B-A-D-R-SL/iris/pull/724) (open) · **Directed by** @ammarranko · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code built FIX-25 from the issue: `dependabot.yml` (grouped weekly uv, npm and GitHub Actions updates), the `dependency-audit.yml` workflow (`pip-audit` on every uv project, `tools/` included, and `pnpm audit` with development dependencies), the Dependabot exception in Commit policy, a test that every locked project is covered, and the README section. Ammar decided to audit development dependencies in a non-required workflow, then reviewed and audited the code.
+
+**How we verified it**
+
+- `test_dependency_coverage.py` (8 tests) fails when a tracked `uv.lock` or `pnpm-lock.yaml` is missing from `dependabot.yml` or from the audit workflow. Removing `tools/notice_reading_spike` from a copy of `dependabot.yml` made it fail and name the project.
+- The workflow's steps were run locally. Before FIX-31 merged, the audit caught `pyasn1` 0.6.4 in the reading spike and `zod` 4.6.5 in the frontend dev tools. On the merged branch, every project passes.
+- The Commit policy exception was simulated in a throwaway repository: Dependabot's own commit is skipped, and a person's commit on the same pull request is still checked.
+- All 80 `.github/scripts` tests and Ruff lint and format pass.
+
+**Problems found and corrections**
+
+- The issue names Dependabot's `pip` ecosystem. The `uv` ecosystem is used instead, because `pip` would update `pyproject.toml` without `uv.lock` and break `uv sync --locked` in CI.
+- The AI's first lock file fix (`pnpm update --depth Infinity`) also bumped `@babel/runtime`. FIX-31 fixed the same advisories on `main` in the meantime, so the lock files were restored to `main` and the pull request changes none.
+- A review against the CodeRabbit checks before the pull request opened, which Ammar asked for and checked, found that:
+  - the first Commit policy change skipped the whole job on Dependabot pull requests, so a person's commit pushed onto one went unchecked. It now skips only Dependabot's own commits;
+  - two tests only checked truthy values; they now check exact sets;
+  - a push to `main` could cancel the weekly scheduled audit; only pull request runs are cancelled now;
+  - the deprecated `America/Montreal` time zone became `America/Toronto`, and the local `pip-audit` command was pinned.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `.github/dependabot.yml`
+- `.github/workflows/{dependency-audit,commit-policy}.yml`
+- `.github/scripts/test_dependency_coverage.py`
+- `README.md`
 
 </details>
 
