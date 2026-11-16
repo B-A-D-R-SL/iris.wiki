@@ -64,7 +64,29 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - [#607](https://github.com/B-A-D-R-SL/iris/pull/607): requested a fix for the failing dependency audit, then approved after it was resolved.
   - [#608](https://github.com/B-A-D-R-SL/iris/pull/608): reviewed the module architecture and Categories reference implementation.
 
-
+Iteration 4
+- US-63 Find a household ([#551](https://github.com/B-A-D-R-SL/iris/issues/551), merged PR [#662](https://github.com/B-A-D-R-SL/iris/pull/662)):
+  - Built the search API ([#553](https://github.com/B-A-D-R-SL/iris/issues/553)) and French/English search screen ([#554](https://github.com/B-A-D-R-SL/iris/issues/554)).
+  - Staff can search by name, email, phone, member number or address.
+  - Added access controls, audit logging and tests, including performance checks with 5,000 households ([#552](https://github.com/B-A-D-R-SL/iris/issues/552)).
+- FIX-02 Private listing photos ([#628](https://github.com/B-A-D-R-SL/iris/issues/628), merged PR [#678](https://github.com/B-A-D-R-SL/iris/pull/678)):
+  - Added private photo storage with links that expire after five minutes.
+  - Added image validation, resizing, rotation correction and removal of private photo metadata.
+  - Tested uploads, cleanup and link expiry, and documented the setup.
+- FIX-01 Listing posting cleanup and logging ([#627](https://github.com/B-A-D-R-SL/iris/issues/627), merged PR [#699](https://github.com/B-A-D-R-SL/iris/pull/699)):
+  - Split large posting functions into smaller, clearer functions.
+  - Improved French/English error messages and added logs without personal information.
+  - Added tests for posting failures, permissions and photo cleanup.
+- SET-21 Release 1 documentation update ([#412](https://github.com/B-A-D-R-SL/iris/issues/412), merged PR [#722](https://github.com/B-A-D-R-SL/iris/pull/722)):
+  - Updated the architecture, database schema, ERD and API documents to match the Release 1 code.
+  - Fixed diagrams and links, and clarified unfinished features and deployment status.
+- Reviewed teammates’ PRs:
+  - [#684](https://github.com/B-A-D-R-SL/iris/pull/684): checked pickup permissions and confirmation rules, ran tests and approved.
+  - [#685](https://github.com/B-A-D-R-SL/iris/pull/685): tested listing browsing, reported a cropped-photo issue and verified the fix.
+  - [#686](https://github.com/B-A-D-R-SL/iris/pull/686): requested fixes for pickup error messages and code entry, then checked the fixes.
+  - [#687](https://github.com/B-A-D-R-SL/iris/pull/687): reviewed eligibility cleanup, logging and tests, and approved.
+  - [#688](https://github.com/B-A-D-R-SL/iris/pull/688): requested clearer request and email failure logs, then approved.
+  - [#689](https://github.com/B-A-D-R-SL/iris/pull/689): requested fixes for missing posting errors and incorrect logging, then approved.
 
 ### @Lemonada10
 
