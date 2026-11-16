@@ -307,6 +307,41 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Raised concrete questions on provider-region restrictions and extraction confidence in PR [#612](https://github.com/B-A-D-R-SL/iris/pull/612), helping surface privacy and accuracy considerations before integration.
   - Coordinated the eligibility-to-audit handoff through PR [#619](https://github.com/B-A-D-R-SL/iris/pull/619), calling attention to audit-event requirements and the representation of automatic decisions without exposing sensitive income information.
 
+
+#### Iteration 4
+
+- **FIX-03 — Eligibility service refactoring and safe decision logging** ([#629](https://github.com/B-A-D-R-SL/iris/issues/629), merged PR [#687](https://github.com/B-A-D-R-SL/iris/pull/687)):
+  - Split evidence validation and authorization checks into focused helpers, reducing the main decision function to 37 lines while preserving the eligibility rules and immutable decision history.
+  - Added structured logging after a decision's transaction commits. Events contain only decision and household identifiers, the outcome and the LICO rule version; personal information and income values stay out of logs.
+  - Added tests for successful decisions, invalid evidence, failed saves, transaction rollback and privacy filtering. The focused suite passed 114 tests.
+  - Updated the eligibility and observability documentation and recorded the AI-assisted work.
+
+- **FIX-05 — Request and email failure diagnostics** ([#631](https://github.com/B-A-D-R-SL/iris/issues/631), merged PR [#688](https://github.com/B-A-D-R-SL/iris/pull/688)):
+  - Added sanitized exception types and registered reason codes to failure logs, making HTTP and email failures easier to diagnose without recording exception messages, tracebacks or personal data.
+  - Made SMTP transport failures produce a structured event and a consistent `MailerError`, keeping recipients, subjects and message bodies out of logs.
+  - Changed expected signed-out session checks to INFO while retaining WARNING and ERROR for other failures.
+  - Added regression tests for Django errors, session logging, SMTP failures and privacy filtering. The focused suite passed 97 tests with 98.77% observability/mailer coverage.
+
+- **FIX-08 — Household access and eligibility audit integration** ([#634](https://github.com/B-A-D-R-SL/iris/issues/634), merged PR [#701](https://github.com/B-A-D-R-SL/iris/pull/701)):
+  - Connected walk-in creation, detail reads, edits and submission to the central audit log. Mutations and audit writes share a transaction, and detail reads refuse disclosure if auditing fails.
+  - Added audit events for eligibility decisions, retaining only the decision identifier, outcome and rule version. Automatic decisions use a system actor; staff decisions retain the actual staff actor.
+  - Added database constraints and reversible migrations that preserve existing audit history, plus French/English audit labels.
+  - Disabled caching and automatic retries/refetches for household detail reads while retaining manual retry. Added backend and frontend tests for rollback, actor consistency, migrations and audit display.
+
+- **SET-17 — Staging release packaging and Azure deployment workflow** ([#408](https://github.com/B-A-D-R-SL/iris/issues/408), merged PR [#700](https://github.com/B-A-D-R-SL/iris/pull/700)):
+  - Built a release Docker image containing the React application, Django/Gunicorn and a supervised background worker, with pinned dependencies and a non-root runtime user.
+  - Added release-image CI checks, database preparation, readiness checks and deployment smoke checks that verify the expected revision, frontend routes and static assets.
+  - Implemented a CI-gated GitHub Actions deployment workflow using Azure OIDC and exact image digests, with explicit activation and budget checks.
+  - Wrote staging setup, cost-control, operations and rollback guidance, and addressed review findings on deployment security, startup recovery and smoke-check deadlines.
+  - **Status:** Release packaging and deployment automation are merged and locally verified. Live Azure provisioning, activation and operational verification remain pending.
+
+- **Cross-team reviews and integration coordination:**
+  - Reviewed mock-notice refactoring, design exports and dependency fixes in PRs [#667](https://github.com/B-A-D-R-SL/iris/pull/667), [#668](https://github.com/B-A-D-R-SL/iris/pull/668) and [#672](https://github.com/B-A-D-R-SL/iris/pull/672).
+  - Reviewed production configuration and API access in PR [#683](https://github.com/B-A-D-R-SL/iris/pull/683), requesting changes before approving.
+  - Reviewed shared contact validation in PR [#702](https://github.com/B-A-D-R-SL/iris/pull/702) and independently ran all 42 normalization cases successfully.
+  - Reviewed household notice auditing and consent enforcement in PRs [#715](https://github.com/B-A-D-R-SL/iris/pull/715) and [#716](https://github.com/B-A-D-R-SL/iris/pull/716).
+  - Reviewed Release 1 documentation in PR [#722](https://github.com/B-A-D-R-SL/iris/pull/722), highlighting the required release record and outstanding pre-merge checks.
+
 ### @ammarranko
 
 #### Iteration 1
