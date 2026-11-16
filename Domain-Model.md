@@ -10,6 +10,7 @@ The business concepts in Iris and how they relate. Stored fields and database re
 | Partner application | PartnerApplication | stores | A business request to become a partner |
 | Household | Household | households | A household registration and approval file |
 | Household member | Member | households | A person belonging to a household |
+| Draft history | HouseholdDraftEvent | households | Who created, edited or submitted a walk-in draft, and when |
 | Income evidence | IncomeNotice | documents | Income evidence for an adult member, or their required non-filing explanation |
 | Eligibility decision | EligibilityDecision | eligibility | A preserved assessment of household eligibility, with the inputs and rules used |
 | Rule version | RuleSetVersion | rules | A preserved version of configurable business rules |
@@ -36,6 +37,7 @@ flowchart LR
         Household["Household<br/>Household"]
         Member["Household member<br/>Member"]
         IncomeNotice["Income evidence<br/>IncomeNotice"]
+        HouseholdDraftEvent["Draft history<br/>HouseholdDraftEvent"]
     end
 
     subgraph Eligibility["Eligibility and rules"]
@@ -58,6 +60,7 @@ flowchart LR
     Invitation ---|"Optional store assignment"| Store
     Household ---|"Contains members"| Member
     Member ---|"Has income evidence"| IncomeNotice
+    Household ---|"Keeps draft history"| HouseholdDraftEvent
     Household ---|"Has eligibility assessments"| EligibilityDecision
     RuleSetVersion ---|"Supplies applied rules"| EligibilityDecision
     Store ---|"Offers goods through"| Listing
@@ -107,3 +110,9 @@ flowchart LR
 ## Lifecycles
 
 State diagrams for the [household file](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#9-state--household-file) and the [reservation](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#10-state--reservation) are in the architecture document.
+
+## Revisions
+
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-11-16 | Added `HouseholdDraftEvent` (draft history) to the concepts and the relationships diagram | [FIX-18 (#644)](https://github.com/B-A-D-R-SL/iris/issues/644): the code has 15 models and this page listed 14 |
