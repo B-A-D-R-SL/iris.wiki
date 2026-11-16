@@ -2687,10 +2687,10 @@ AI-assisted files for this entry:
 
 **How we verified it**
 
-- `test_dependency_coverage.py` (8 tests) fails when a tracked `uv.lock` or `pnpm-lock.yaml` is missing from `dependabot.yml` or from the audit workflow. Removing `tools/notice_reading_spike` from a copy of `dependabot.yml` made it fail and name the project.
+- `test_dependency_coverage.py` (9 tests) fails when a tracked `uv.lock` or `pnpm-lock.yaml` is missing from `dependabot.yml` or from the audit workflow. Removing `tools/notice_reading_spike` from a copy of `dependabot.yml` made it fail and name the project.
 - The workflow's steps were run locally. Before FIX-31 merged, the audit caught `pyasn1` 0.6.4 in the reading spike and `zod` 4.6.5 in the frontend dev tools. On the merged branch, every project passes.
 - The Commit policy exception was simulated in a throwaway repository: Dependabot's own commit is skipped, and a person's commit on the same pull request is still checked.
-- All 80 `.github/scripts` tests and Ruff lint and format pass.
+- All 81 `.github/scripts` tests and Ruff lint and format pass.
 
 **Problems found and corrections**
 
@@ -2701,6 +2701,7 @@ AI-assisted files for this entry:
   - two tests only checked truthy values; they now check exact sets;
   - a push to `main` could cancel the weekly scheduled audit; only pull request runs are cancelled now;
   - the deprecated `America/Montreal` time zone became `America/Toronto`, and the local `pip-audit` command was pinned.
+- CodeRabbit's [review](https://github.com/B-A-D-R-SL/iris/pull/724#discussion_r4580999038) found that the GitHub Actions group had no `update-types`, so it would bundle major Action updates, against the one-PR-per-major rule. The AI's own review had missed it. The group now takes only minor and patch updates, and the coverage test requires that of every group; it fails on the old configuration.
 
 <details>
 <summary>Files with substantial AI help</summary>
