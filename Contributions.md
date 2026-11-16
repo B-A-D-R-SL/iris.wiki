@@ -262,6 +262,24 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Opened the US-33 pull request and answered the review comments.
 - Reviewed PRs [#608](https://github.com/B-A-D-R-SL/iris/pull/608) and [#617](https://github.com/B-A-D-R-SL/iris/pull/617).
 
+#### Iteration 4
+
+- US-36 Browse listings ([#504](https://github.com/B-A-D-R-SL/iris/issues/504)):
+  - Browse API ([#506](https://github.com/B-A-D-R-SL/iris/issues/506), merged PR [#659](https://github.com/B-A-D-R-SL/iris/pull/659)): added `GET /api/listings/` with today, category and store filters. One query decides what an approved household can see (published, units left, pickup not ended), sorted by pickup start, 20 per page. Signed-out visitors get 401; other roles and households that aren't approved get 403. Tests cover "today" in Montréal time across both daylight-saving changes, sold-out and just-ended listings, and every filter.
+  - Browse and detail screens ([#507](https://github.com/B-A-D-R-SL/iris/issues/507)) and their unit tests ([#505](https://github.com/B-A-D-R-SL/iris/issues/505)), merged PR [#685](https://github.com/B-A-D-R-SL/iris/pull/685): built `/listings` with « Aujourd'hui », « Catégorie » and « Commerce » filter chips kept in the page address, listing cards (photo, store, pickup window, units left, best-before) and « Afficher plus d'offres ». Built `/listings/:id`, which also works from a direct link. Added 33 tests with axe accessibility checks on each state.
+  - Fixed the CodeRabbit findings and the reviewer's note on the detail photo's size.
+- FIX-12 Split the listing posting screen and log posting failures ([#638](https://github.com/B-A-D-R-SL/iris/issues/638), merged PR [#689](https://github.com/B-A-D-R-SL/iris/pull/689)):
+  - Split the 244-line posting form into a `useNewListingMutation` hook and section components, and split `CategoryPicker`, `FileUpload`, `IntegerField` and `TextField`, so every component is 50 lines or fewer. The existing tests, axe checks included, pass unchanged.
+  - Added the `listing_post_failed` log event, which records the status code only (no personal data), with tests.
+  - Fixed two review findings: a refused post that names no field now shows a message, and a 201 whose answer can't be read keeps its status code in the log.
+- FIX-13 App shell: routes per area, frontend layer rule, no placeholder routes ([#639](https://github.com/B-A-D-R-SL/iris/issues/639), merged PR [#695](https://github.com/B-A-D-R-SL/iris/pull/695)):
+  - Moved the routes into one module per area, removed the placeholder routes and their tabs, and moved the signed-in user, roles and `AppBar` into `shared`.
+  - Wrote the layer rule (app, then areas, then features, then shared; never upward) in the [design system guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/design-system.md) and enforced it with ESLint, dynamic `import()` included.
+  - Turned on ESLint's 50-line and complexity-15 limits for `frontend/src`, holding files already over the limit at their current size until they're split.
+  - Built the role groups from the generated API `Role` type, and made the phone and postal-code checks ignore case and spacing, like the backend.
+  - Added tests that run ESLint on sample code to prove the rules fire.
+- Release 1 presentation: prepared the UX and mockups slide and the economics evaluation slide, with their speaker scripts.
+- Reviewed PRs [#676](https://github.com/B-A-D-R-SL/iris/pull/676), [#678](https://github.com/B-A-D-R-SL/iris/pull/678), [#681](https://github.com/B-A-D-R-SL/iris/pull/681), [#684](https://github.com/B-A-D-R-SL/iris/pull/684), [#696](https://github.com/B-A-D-R-SL/iris/pull/696) and [#724](https://github.com/B-A-D-R-SL/iris/pull/724).
 
 
 
