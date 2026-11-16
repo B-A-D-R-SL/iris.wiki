@@ -128,6 +128,29 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Addressed review findings on admin lockout, cache SQL, profile retry, test data, and API language types.
 - Reviewed PRs [#618](https://github.com/B-A-D-R-SL/iris/pull/618) and [#624](https://github.com/B-A-D-R-SL/iris/pull/624).
 
+#### Iteration 4
+- US-04 Accept an invitation and set a password ([#428](https://github.com/B-A-D-R-SL/iris/issues/428), merged PR [#657](https://github.com/B-A-D-R-SL/iris/pull/657)):
+  - Implemented the invitation model and services, with hashed tokens, configurable expiry, single-use acceptance and atomic account creation ([#430](https://github.com/B-A-D-R-SL/iris/issues/430)).
+  - Built the French/English invitation page with password confirmation, accessible validation, expired-link guidance and retry handling ([#431](https://github.com/B-A-D-R-SL/iris/issues/431)).
+  - Added backend, API and frontend tests covering permissions, expired or reused tokens, weak passwords, rollback and privacy-safe logging ([#429](https://github.com/B-A-D-R-SL/iris/issues/429)). Updated the API, schema and business-rule documentation.
+- US-57 Email system and core emails ([#538](https://github.com/B-A-D-R-SL/iris/issues/538), merged PR [#697](https://github.com/B-A-D-R-SL/iris/pull/697)), with @DaniK1001 on the mailer adapters:
+  - Implemented French/English core email templates and the background send job, with queueing after transaction commit, scheduled retries and retention cleanup ([#541](https://github.com/B-A-D-R-SL/iris/issues/541)).
+  - Added email delivery records that exclude message bodies, tokens and sensitive reasons, and connected notifications to partner decisions, invitations and household suspension/reactivation.
+  - Added tests for rendering, retries, transaction failures and privacy, and verified local delivery through Mailpit ([#539](https://github.com/B-A-D-R-SL/iris/issues/539)).
+- FIX-04 Harden production configuration and API access ([#630](https://github.com/B-A-D-R-SL/iris/issues/630), merged PR [#683](https://github.com/B-A-D-R-SL/iris/pull/683)):
+  - Made production settings reject unsafe secrets, hosts and non-delivery mailers, and configured production entry points, HTTPS safeguards and trusted-proxy handling.
+  - Restricted production API documentation to active Iris administrators and added configurable request throttling with French/English errors.
+  - Added security and permissions regression tests, production deployment checks and configuration guidance.
+- FIX-14 Shared phone and postal-code rules ([#640](https://github.com/B-A-D-R-SL/iris/issues/640), merged PR [#702](https://github.com/B-A-D-R-SL/iris/pull/702)):
+  - Centralized Canadian phone and postal-code normalization and validation across households, stores and partner applications, with matching frontend helpers.
+  - Preserved incomplete walk-in drafts and invalid pasted input, and added shared fixtures and regression tests for frontend/backend consistency.
+  - Removed dormant MFA scaffolding, simplified oversized authentication and test code, and updated the validation documentation.
+- FIX-24 Dockerfile hardening ([#615](https://github.com/B-A-D-R-SL/iris/issues/615), merged PR [#711](https://github.com/B-A-D-R-SL/iris/pull/711)):
+  - Hardened backend and frontend images with non-root users, restricted file copies, credential exclusions and safer dependency installation.
+  - Separated development and runtime backend images, keeping development tools and tests out of the runtime image and protecting packaged source files and dependencies.
+  - Added container smoke checks to CI covering service startup, permissions, excluded credentials and Compose Watch synchronization/rebuild, with container-hardening documentation.
+- Reviewed PRs [#679](https://github.com/B-A-D-R-SL/iris/pull/679), [#691](https://github.com/B-A-D-R-SL/iris/pull/691), [#700](https://github.com/B-A-D-R-SL/iris/pull/700), [#701](https://github.com/B-A-D-R-SL/iris/pull/701) and [#710](https://github.com/B-A-D-R-SL/iris/pull/710).
+
 
 ### @VladShteren
 
