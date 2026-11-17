@@ -296,6 +296,13 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Moved the deleted tests into the listing safety tests and named each case (same day, exact margin, one day short, non-food), adding a case for a date before the end of pickup with a margin.
   - Updated the reference-module guide to point at the listing safety rule.
 
+- SET-35 create-pr skill for opening pull requests ([#692](https://github.com/B-A-D-R-SL/iris/issues/692), merged PR [#693](https://github.com/B-A-D-R-SL/iris/pull/693)):
+  - Built the `create-pr` agent skill (`.claude/skills/create-pr/SKILL.md`), which takes a branch to an open pull request that passes `pr-policy`. It asks every question up front (target branch, uncommitted changes, which tests, whether to confirm before pushing, tasks finished, AI level), then merges the target branch in with a merge commit, runs the chosen checks in Docker, writes the description from the PR template, and opens the PR with the assignee, milestone and Project Iris. It never rebases, force-pushes, skips hooks or merges the PR, and it stops to ask about conflicts that need a decision and about test failures.
+  - Added `scripts/check_pr.py`, which runs the same `pr_policy` rules on the local branch before the pull request exists.
+  - Wrote the [create-pr guide](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/create-pr.md) (what it asks, how it behaves, `gh` setup and the `project` scope) and added a pointer to it in `CONTRIBUTING.md`.
+  - Tried it end to end on real pull requests: [#691](https://github.com/B-A-D-R-SL/iris/pull/691) (US-41) and [#696](https://github.com/B-A-D-R-SL/iris/pull/696) (FIX-16).
+  - Addressed @MassPaol's and CodeRabbit's reviews: the full test run now lists what is left to CI instead of claiming to match it, lock-only dependency upgrades are no longer dropped in a merge conflict, dependency-only changes now run the backend checks, and `check_pr.py` warns when it falls back to `main`.
+
 ### @Reuven01
 
 #### Iteration 1
