@@ -35,6 +35,21 @@ Collections use plural nouns. A few paths name one thing that is not a collectio
 
 `/api/auth/` belongs to django-allauth and keeps its names.
 
+### `language` on `/api/me/`
+
+`GET /api/me/` returns the signed-in user's language as `language`, while the model field is `User.preferred_language`. The serializer maps one to the other with `source="preferred_language"` ([accounts/api/serializers.py](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/accounts/api/serializers.py#L14-L18)).
+
+This is an exception to the Fields convention (same name in the API and the database). The API name is the one in the [API design](https://github.com/B-A-D-R-SL/iris/blob/main/docs/03-design/api.md) ("id, name, role, store, and language") and in the frontend's generated types (`frontend/src/shared/api/generated.d.ts`); renaming either side would break the other. In the database, `preferred_language` separates the user's saved choice from the language of a single request. The field is read-only in the API.
+
+### `shared.status.*` translation keys
+
+Status labels use four segments, `shared.status.<record>.<status>`, for example `shared.status.household.review_required`. Two things differ from the Translation keys convention:
+
+- They have four segments but are not one of the four option groups listed in the [glossary](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/glossary.md#translation-keys).
+- The last segment is snake_case, not camelCase.
+
+The reason: the last segment is the status value exactly as the API sends it (for example `review_required`), and `<record>` is the kind of record (`household`, `category` and so on). [StatusBadge.tsx](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/shared/ui/StatusBadge.tsx#L38) builds the key from those two values, so no separate table maps server values to label keys; an unknown status is shown as is and logged. All status wording lives in this one catalogue in `common.json`. [i18n.test.ts](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/test/i18n.test.ts#L110-L135) allows exactly this pattern: four segments and a snake_case last segment only under `shared.status`.
+
 ### Exception names
 
 Python exceptions are named for the condition they report, such as `HolderTooYoung`, `ReservationRefused` or `PickupRefused`. The `Error` suffix is optional: PEP 8 asks for it only when the exception is an error, and many of ours are refusals the caller expects. Ruff's N818 rule, which requires the suffix, is turned off for this reason in [`backend/pyproject.toml`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/pyproject.toml).

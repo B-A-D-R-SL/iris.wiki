@@ -1,113 +1,67 @@
-# ✅ Definition of Done (DoD)
+The team's working agreements. What GitHub enforces is on [[Pull Request & Code Review Process]] and [[Continuous Integration]]; where this page and the ruleset differ, the ruleset wins.
 
-A task is considered **Done** when:
-* 🎯 All acceptance criteria are fully met  
-* 🌿 Developer worked on the right branch following our branching strategy  
-* 🛠️ Required functionality is implemented  
-* 🧪 Unit tests have been written and executed for the task  
-* 📊 Unit test code coverage is 80% or higher unless justified  
-* ✅ All tests pass successfully  
-* Team members are responsible for putting their tasks to "In Progress" and "closed" when it's done
-* 🗂️ Board columns: Backlog → Ready → In Progress → In Review → Done ([how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md))
+Reviewed: November 17, 2026.
 
----
+## Definition of Done
 
-# 🔁 PR Rules:
+A story is done when every item below is true. It is the same checklist as on [[Acceptance Criteria]] and at the end of each `[US-xx]` issue.
 
-* 👨‍💻 Developers must open a PR when they finish their task and there’s another person assigned to the same user story  
-* 👥 Only the people assigned to that user story are reviewers (unless they decide additional input is needed)  
-* 🧪 SonarQube comments must be considered and addressed  
-* 🐞 Bugs and refactoring tasks should emerge from PRs and be documented
-* 📦 Big PR: when merging from a US branch to an ES branch, everyone must be assigned as reviewers  
-* ⏱️ Big PRs: After 24h with no response from a reviewer, the PR may be merged without their approval  
-* PR summary should be big enough to reflect all the tasks that were worked on
+- Every acceptance criterion is met.
+- The unit-tests task and every build task are closed.
+- Screens are in French and English.
+- CI is green (this includes backend coverage of at least 70%), CodeRabbit's comments are answered, and one teammate has given a substantive review.
+- Pull requests and tests are linked in the issue, and B.A.D.R.'s sign-off is recorded with the `signed-off` label. `signed-off` means B.A.D.R. confirmed the story works.
 
----
+Task issues are done when their code is merged with its tests. Team members move their own issues to "In Progress" and close them when done. Board columns: Backlog → Ready → In Progress → In Review → Done ([how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md)).
+
+## Pull request rules
+
+- Open a pull request for every change; nothing is pushed to `main` directly.
+- **At least one teammate approves before merge.** This is required by the `main` ruleset; nobody can merge without it, and there is no time-out after which a pull request may be merged without approval. The reviewer is usually the other person on the story's pair; ask more teammates for large or cross-module changes.
+- CodeRabbit's approval does not replace the teammate's review.
+- The reviewer leaves technical evidence: what they checked, a question or a requested change. A requested change is made, or answered with a technical reason, before merge.
+- The four required checks pass and every conversation is resolved. Merge with a merge commit only.
+- SonarQube Cloud findings are read and addressed, or explained in the pull request.
+- Bugs and refactoring work found in a review become issues (templates below).
+- The pull request description covers every task it includes.
+
 ## SonarQube
 
-- All team members must install and use the SonarQube plugin in their IDE before pushing code.
-- Before each push, developers should:
-  - Review SonarQube feedback
-  - Minimize code duplication where possible
-- SonarQube findings should be considered and addressed when feasible.
-- Due to time constraints, not all reported issues may be resolved before pushing, but efforts should be made to improve overall code quality.
+- Install the SonarQube for IDE plugin and review its feedback before pushing.
+- Reduce duplication where you can.
+- SonarQube Cloud scans every pull request and `main`, and its quality gate must pass ([[Code Quality]]).
 
----
-# Unit Testing Standards
+## Unit testing standards
 
-## Purpose
+### Responsibility
 
-This document defines the **unit testing standards** for our project. The goal is to ensure **high code quality, reliability, maintainability, and team accountability**. Unit tests help us detect bugs early, prevent regressions, and enable confident refactoring.
+- You test the code you write. No feature or fix is complete without tests.
+- If you change existing code, update or add its tests.
 
+### Test files and names
 
-## Core Principles
+- Backend: pytest files named `test_*.py`, in the module's `tests/` folder (for example `backend/modules/listings/tests/test_post_listing_api.py`) or in `backend/tests/` for cross-module tests.
+- Frontend: Vitest files named `*.test.ts` or `*.test.tsx`, next to the file they test (for example `frontend/src/app/App.test.tsx`).
+- Test names state the rule or behaviour they check.
 
-### 1. Developer Responsibility
+### What to test
 
-- **You are fully responsible for testing the code you write.**
-- No feature or bug fix is considered **complete** until it includes appropriate unit tests.
-- If you modify existing code, you are responsible for **updating or adding tests** accordingly.
+- Business logic, validation, utility functions, conditional branches.
+- For each feature: the expected behaviour, at least one boundary case, and at least one failure case (invalid input, refused permission, outside service failing).
+- Each acceptance criterion gets at least one test.
+- Where components interact (API and database, outside services, sign-in), add integration tests; see [[Testing Plan]].
 
+### Coverage
 
-### 2. Mandatory Test File Creation
+- Backend: at least 70% total coverage; CI fails below it (`fail_under = 70` in [backend/pyproject.toml](https://github.com/B-A-D-R-SL/iris/blob/main/backend/pyproject.toml)).
+- Frontend: coverage is measured and sent to SonarQube Cloud, but [vite.config.ts](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/vite.config.ts) sets no minimum.
 
-- Whenever you create a **new source file**, you **must create a corresponding test file**.
+### Structure
 
-**Naming Convention:**
-{file_name}-Test
-
-**Examples:**
-- UserService.ts → UserService-Test.ts
-- authController.js → authController-Test.js
-- bookingUtils.py → bookingUtils-Test.py
-
-
-This ensures:
-- Easy test discovery
-- Consistent project structure
-- Clear ownership and traceability
-
-
-## What Should Be Unit Tested?
-
-Unit tests should focus on **small, isolated pieces of logic**, including:
-
-- Utility functions  
-- Business logic  
-- Data validation  
-- Edge cases  
-- Error handling  
-- Conditional branches  
-
-Avoid:
-- UI rendering tests  
-- Database integration  
-- API integration  
-
-These belong to **integration or end-to-end testing**, not unit testing.
-
-
-## Test Coverage Expectations
-
-Each test file should include:
-
-- ✅ **Happy path tests** – expected correct behavior  
-- ⚠️ **Edge case tests** – boundary inputs  
-- ❌ **Failure case tests** – invalid inputs, exceptions, and error handling  
-
-Minimum expectation:
-> Every public function or method must have **at least one unit test**.
-
-
-## Test Structure Guidelines
-
-Each unit test should follow the **AAA Pattern**:
-Arrange → Act → Assert
-
-Example:
+Each test follows Arrange → Act → Assert:
 
 ```js
-it("should return true for valid email", () => {
+it("returns true for a valid email", () => {
   // Arrange
   const email = "test@example.com";
 
@@ -119,39 +73,28 @@ it("should return true for valid email", () => {
 });
 ```
 
+## Bug template
 
+**Bug:** one-line summary.
 
----
-# Bug template
+**Location:** screen, page or module where it happens.
 
-## 🐛 Bug
-One-line summary of the bug.
+**Current behaviour:** what happens now.
 
-## 📍 Location
-Screen, page or module where it happens.
+**Expected behaviour:** what should happen.
 
-## ❌ Current Behavior
-What happens now.
+**Notes:** anything that helps reproduce or fix it.
 
-## ✅ Expected Behavior
-What should happen.
+**Reference:** where it was found, for example a pull request comment.
 
-## 📝 Notes
-Anything that helps reproduce or fix it.
+When the bug is fixed, comment the commit or pull request on the bug issue.
 
-## 🔗 Reference
-Where it was found, for example a pull request comment.
-
-when the bug is fixed and committed. Please comment the commit number on the bug issue itself
-
----
-
-# 🔧 Refactoring Task
+## Refactoring task template
 
 | Field | Description |
-|------|-------------|
-| **Refactoring Type** | (e.g., Extract Method, Remove Duplicate Code, Replace Magic Number with Constant, Cleanup Dead Code) |
-| **Reason** | Why this refactor is needed (SonarQube warning, code review feedback, maintainability, readability, etc.) |
+| --- | --- |
+| **Refactoring type** | For example Extract Method, Remove Duplicate Code, Replace Magic Number with Constant, Clean Up Dead Code |
+| **Reason** | Why it's needed (SonarQube finding, review comment, maintainability, readability) |
 | **Related PR** | # |
-| **Commit** | commit hash |
-| **Affected Area** | File/module/user story (optional) |
+| **Commit** | Commit hash |
+| **Affected area** | File, module or user story (optional) |

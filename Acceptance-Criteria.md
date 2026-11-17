@@ -1,4 +1,4 @@
-Every [[user story|User Stories]] lists its acceptance criteria: the conditions it must meet to be done. They're the checklist under **Acceptance criteria** in each `[US-xx]` issue.
+Every user story ([[User Stories]]) lists its acceptance criteria: the conditions it must meet to be done. They're the checklist under **Acceptance criteria** in each `[US-xx]` issue.
 
 ## How we write them
 
@@ -14,13 +14,15 @@ Every [[user story|User Stories]] lists its acceptance criteria: the conditions 
 
 ## Definition of done
 
-Each story issue ends with this checklist (see also [[Rules]]):
+Each story issue ends with this checklist. [[Rules]] repeats the same list.
 
 - Every acceptance criterion is met
 - The unit-tests task and every build task are closed
 - Screens in French and English
-- CI green, CodeRabbit comments answered, one teammate's substantive review
+- CI green (this includes backend coverage of at least 70%), CodeRabbit comments answered, one teammate's substantive review
 - Pull requests and tests linked in the issue; B.A.D.R.'s sign-off recorded with the `signed-off` label
+
+`signed-off` means B.A.D.R. confirmed the story works. CodeRabbit's approval does not count as the teammate's review.
 
 ## Example
 

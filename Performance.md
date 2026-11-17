@@ -1,13 +1,13 @@
 The overall performance targets are NFR-04 on [[Non-Functional Requirements]]: 95% of data requests answered in under 500 ms at 100 requests per second, household search under 1 second with 5,000 households, and the first page load under 3 seconds on a mid-range phone with 4G.
 
-Status on November 15, 2026. Code and test links point to `main`. The audit indexes, the query-count tests and the audit timing test come from [FIX-19 (#645)](https://github.com/B-A-D-R-SL/iris/issues/645).
+Status on November 17, 2026. Code and test links point to `main`. The audit indexes, the query-count tests and the audit timing test come from [FIX-19 (#645)](https://github.com/B-A-D-R-SL/iris/issues/645).
 
 ## Story targets
 
 | Story | Target |
 | --- | --- |
 | [US-22 AI reads the notice of assessment](https://github.com/B-A-D-R-SL/iris/issues/474) | Result within 60 seconds; if it fails, the notice is left for manual entry |
-| [US-33 Post a listing](https://github.com/B-A-D-R-SL/iris/issues/491) | Median time to post 60 seconds or less with three test users |
+| [US-33 Post a listing](https://github.com/B-A-D-R-SL/iris/issues/491) | Median time to post 60 seconds or less with three test users (not measured yet; see [Not measured yet](#not-measured-yet)) |
 | [US-63 Find a household](https://github.com/B-A-D-R-SL/iris/issues/551) | Results in under 1 second with 5,000 households |
 
 ## Expected bottlenecks and our approach
@@ -27,7 +27,7 @@ Status on November 15, 2026. Code and test links point to `main`. The audit inde
 
 [audit/tests/test_search_performance.py](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/audit/tests/test_search_performance.py) seeds a year of fictional events: 274 a day, over 5,000 households and 20 staff members. It runs six searches three times each through the API. It fails if the 95th percentile reaches 500 ms or any search reaches 1 second. With `EXPLAIN`, it also checks that household, date-range and first-page searches read the audit table through an index. It runs in CI on every pull request.
 
-Measured on a developer laptop (Windows 11, PostgreSQL 17 in Docker) on November 15, 2026. "Before" is the same test run without the FIX-19 indexes and date filter.
+Measured on a developer laptop (Windows 11, PostgreSQL 17 in Docker) on November 15, 2026. "Before" is the same test run without the FIX-19 indexes and date filter. The timings below come from that local run; its raw output is not committed. In CI the test enforces only the limits (95th percentile under 500 ms, every search under 1 second).
 
 | Search | Before | After |
 | --- | --- | --- |
@@ -59,7 +59,8 @@ From US-63 (Iteration 3), in CI on every pull request: [test_search_performance.
 
 ## Not measured yet
 
-- Load on staging: [SET-26](https://github.com/B-A-D-R-SL/iris/issues/417), with Locust. 200 users, one popular listing, browsing and reserving, and 95% of reads under 500 ms at 100 requests per second.
+- Time to post a listing (US-33): the target "median 60 seconds or less with three test users" has never been measured. The study protocol and timing scripts exist ([time-to-post.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/usability/time-to-post.md), [frontend/scripts/usability](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/scripts/usability)), but the planned sessions were not run and its results section is empty. It is now part of the [[Pilot Usability Testing]] plan.
+- Load on staging: [SET-26](https://github.com/B-A-D-R-SL/iris/issues/417), with Locust. Staging has not been deployed yet ([[Deployment Plan]]), and SET-26 is not scheduled to an iteration. 200 users, one popular listing, browsing and reserving, and 95% of reads under 500 ms at 100 requests per second.
 - First page load under 3 seconds on a mid-range phone with 4G.
 - Notice reading time, once [US-22](https://github.com/B-A-D-R-SL/iris/issues/474) is built.
 
