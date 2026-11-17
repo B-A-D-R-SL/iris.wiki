@@ -72,19 +72,20 @@ SET-17 merged the deployment workflow and infrastructure code, but staging is no
 | [FIX-31 Clear the last SonarCloud issues and Dependabot alerts](https://github.com/B-A-D-R-SL/iris/issues/717) | 2 | @MassPaol | [#721](https://github.com/B-A-D-R-SL/iris/pull/721) |
 | [FIX-32 Bring the repository documents in line with the code for Release 1](https://github.com/B-A-D-R-SL/iris/issues/739) | 3 | @MassPaol | [#742](https://github.com/B-A-D-R-SL/iris/pull/742) |
 | [FIX-33 List the AI tools in AI_USAGE.md](https://github.com/B-A-D-R-SL/iris/issues/740) | 1 | @MassPaol | [#741](https://github.com/B-A-D-R-SL/iris/pull/741) |
-| **Fixes** | **69** | | |
+| [FIX-34 Describe the admin merge bypass and the AI_USAGE.md tools list in the contributor docs](https://github.com/B-A-D-R-SL/iris/issues/743) | 1 | @MassPaol | [#744](https://github.com/B-A-D-R-SL/iris/pull/744) |
+| **Fixes** | **70** | | |
 
-**Total closed: 48 items, 134 points.**
+**Total closed: 49 items, 135 points.**
 
-Still open in the milestone on November 17, 2026: [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) (2 points) and [FIX-34](https://github.com/B-A-D-R-SL/iris/issues/743) (1 point, contributor docs, pull request [#744](https://github.com/B-A-D-R-SL/iris/pull/744) in review). The `[LLL]` learning issues in the milestone carry no points. FIX-27 and FIX-28 are planned for Iteration 5 ([[Iteration 5 – Plan]]).
+Still open in the milestone on November 17, 2026: [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) (2 points). The `[LLL]` learning issues in the milestone carry no points. FIX-27 and FIX-28 are planned for Iteration 5 ([[Iteration 5 – Plan]]).
 
 ## In numbers
 
-- 53 pull requests merged between November 4 and 17, 2026. Two of them, [#622](https://github.com/B-A-D-R-SL/iris/pull/622) and [#649](https://github.com/B-A-D-R-SL/iris/pull/649), closed Iteration 3 items on November 4; the other 51 belong to this iteration.
-- 134 of 137 planned points closed (98%). All 11 user stories closed with code on `main` (43 of 43 story points).
+- 54 pull requests merged between November 4 and 17, 2026. Two of them, [#622](https://github.com/B-A-D-R-SL/iris/pull/622) and [#649](https://github.com/B-A-D-R-SL/iris/pull/649), closed Iteration 3 items on November 4; the other 52 belong to this iteration.
+- 135 of 137 planned points closed (99%). All 11 user stories closed with code on `main` (43 of 43 story points).
 - 4,405 automated tests passing in [CI run 43783513530](https://github.com/B-A-D-R-SL/iris/actions/runs/43783513530) on `main` (commit [`c13fc04`](https://github.com/B-A-D-R-SL/iris/commit/c13fc0482d48aa13e17c4f97455cf3207e09b905), November 16, 2026, 00:58 UTC): 3,415 backend, 981 frontend and 9 API generation ([[Iteration 4 – Unit Testing]]).
 - Coverage in that run: backend 96.71% (minimum 70%), frontend statements 94.93% ([[Iteration 4 – Test Code Coverage]] has the November 15 snapshot and SonarQube figures).
-- Velocity: 36 points in Iteration 2, 49 in Iteration 3, 134 in Iteration 4. Most of the increase is the 31 small FIX tasks (69 points).
+- Velocity: 36 points in Iteration 2, 49 in Iteration 3, 135 in Iteration 4. Most of the increase is the 32 small FIX tasks (70 points).
 
 ## Release 1 status
 

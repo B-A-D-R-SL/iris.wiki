@@ -52,7 +52,7 @@ longer record are collapsed under each entry.
 | [FIX-31 Clear the last SonarCloud issues and Dependabot alerts](#fix-31-clear-the-last-sonarcloud-issues-and-dependabot-alerts) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#721](https://github.com/B-A-D-R-SL/iris/pull/721) (merged Nov 15) |
 | [FIX-32 Bring the repository documents in line with the code for Release 1](#fix-32-bring-the-repository-documents-in-line-with-the-code-for-release-1) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#742](https://github.com/B-A-D-R-SL/iris/pull/742) (merged Nov 17) |
 | [FIX-33 List the AI tools in AI_USAGE.md](#fix-33-list-the-ai-tools-in-ai_usagemd) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#741](https://github.com/B-A-D-R-SL/iris/pull/741) (merged Nov 17) |
-| [FIX-34 Describe the admin merge bypass and the AI_USAGE.md tools list in the contributor docs](#fix-34-describe-the-admin-merge-bypass-and-the-ai_usagemd-tools-list-in-the-contributor-docs) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#744](https://github.com/B-A-D-R-SL/iris/pull/744) |
+| [FIX-34 Describe the admin merge bypass and the AI_USAGE.md tools list in the contributor docs](#fix-34-describe-the-admin-merge-bypass-and-the-ai_usagemd-tools-list-in-the-contributor-docs) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#744](https://github.com/B-A-D-R-SL/iris/pull/744) (merged Nov 17) |
 
 ## User stories
 
@@ -2891,7 +2891,7 @@ AI-assisted files for this entry:
 **How we verified it**
 
 - The ruleset settings described (4 required checks, 1 approval after the last push, resolved threads, admin bypass for pull requests only) were read back from ruleset 25370900 with `gh api`.
-- @RyanCheung03's approving review checked `CONTRIBUTING.md` against the PR template and the `commit-msg` hook, the ruleset settings it describes, and the new links ([review](https://github.com/B-A-D-R-SL/iris/pull/744)).
+- @RyanCheung03's approving review checked `CONTRIBUTING.md` against the PR template and the `commit-msg` hook, the ruleset settings it describes, and the new links, and re-approved after `a53ba97` ([review](https://github.com/B-A-D-R-SL/iris/pull/744)). CodeRabbit approved after the fix.
 
 **Problems found and corrections**
 
