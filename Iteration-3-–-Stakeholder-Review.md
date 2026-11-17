@@ -32,3 +32,7 @@ B.A.D.R. gave the team $1,000 in gift cards, $100 for each team member, to help 
 | Action | Owner | Due |
 | --- | --- | --- |
 | Official review with Nadia Misraoui and the whole team: go over the application now that the flows are set, and get her sign-off | Ammar Ranko | Week of November 9, 2026 |
+
+## Sign-off
+
+The 8 Iteration 3 user stories were approved by B.A.D.R., recorded by the team on November 17, 2026: [[Iteration 3 – Sign-Off]]. The follow-up meeting took place on November 11 ([[Iteration 4 – Stakeholder Review]]).

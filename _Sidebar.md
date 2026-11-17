@@ -131,55 +131,21 @@
 - [[Iteration 4 – Unit Testing]]
 - [[Iteration 4 – Test Code Coverage]]
 - [[Iteration 4 – AI Usage]]
-- [[Pilot Usability Testing]]
 
 ---
 
 ## Release 2
-- [[Release 2 Overview]]
+- [[Release 2 Overview]]: planned pages and due dates for Iterations 5 to 8
 
 ### Iteration 5
-- [[Iteration 5 – Summary]]
-- [[Iteration 5 – Stakeholder Review]]
-- [[Iteration 5 – Sign-Off]]
-- [[Iteration 5 – Retrospective]]
-- [[Iteration 5 – Bug Report]]
-- [[Iteration 5 – Refactoring Report]]
-- [[Iteration 5 – Code Review Report]]
-- [[Iteration 5 – Unit Testing]]
-- [[Iteration 5 – Test Code Coverage]]
+- [[Iteration 5 – Plan]]
+- [[Pilot Usability Testing]]
 - [[Iteration 5 – AI Usage]]
-
-### Iteration 6
-- [[Iteration 6 – Summary]]
-- [[Iteration 6 – Stakeholder Review]]
-- [[Iteration 6 – Sign-Off]]
-- [[Iteration 6 – Retrospective]]
-- [[Iteration 6 – Bug Report]]
-- [[Iteration 6 – Refactoring Report]]
-- [[Iteration 6 – Code Review Report]]
-- [[Iteration 6 – Unit Testing]]
-- [[Iteration 6 – Test Code Coverage]]
-
-### Iteration 7
-
-### Iteration 8
 
 ---
 
 ## Release 3
-- [[Release 3 Overview]]
-- [[Usability Testing]]
-
-### Iteration 9
-
-### Iteration 10
-
-### Iteration 11
-
-### Iteration 12
-
-### Iteration 13
+- [[Release 3 Overview]]: planned pages and due dates for Iterations 9 to 13
 
 ---
 

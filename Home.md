@@ -27,3 +27,11 @@ Iris is a phone-first, bilingual web app for **B.A.D.R.**, a Montréal nonprofit
 - [[Rules]]: how the team works
 - [Docs in the repository](https://github.com/B-A-D-R-SL/iris/tree/main/docs): the design, the rules, and the guides in the code repository
 - [Project board](https://github.com/orgs/B-A-D-R-SL/projects/1): the stories, who they are assigned to, and which iteration they are in
+
+## Current status
+
+As of November 17, 2026:
+
+- **Release 1** (due November 17, 2026): 20 user stories delivered and approved by B.A.D.R. See [[Release 1 Overview]], [[Iteration 4 – Summary]] and [[Iteration 4 – Sign-Off]].
+- **Not yet done:** staging is not deployed (Azure subscription activation is pending), and households can't browse and reserve in a running instance until their accounts are linked to their files (US-93). Both are on [[Iteration 5 – Plan]].
+- **Next:** Iteration 5, November 18 to December 1, 2026, the first iteration of Release 2 ([[Release 2 Overview]]). All iterations and their pages are in the sidebar under Iterations & Releases; who did what is on [[Contributions]].
