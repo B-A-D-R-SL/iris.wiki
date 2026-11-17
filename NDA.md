@@ -7,7 +7,7 @@ The records don't agree, so this page reports each one as written.
 | Record | What it says |
 | --- | --- |
 | [Meeting minutes, October 5, 2026](Meeting-Minutes#october-5-2026) | Under next steps: "Determine whether an NDA is required." No later minutes come back to it. |
-| [Kickoff issue #591](https://github.com/B-A-D-R-SL/iris/issues/591) (written on October 8, 2026, after the fact, and declared 50% or more AI-generated) | "Prepared and finalized NDAs and other required project agreements" and "Signed NDAs and project agreements in place". |
+| [Kickoff issue #591](https://github.com/B-A-D-R-SL/iris/issues/591) (written on October 8, 2026, after the fact) | "Prepared and finalized NDAs and other required project agreements" and "Signed NDAs and project agreements in place". |
 | [[Stakeholder]] and [[Iteration 1 – Summary]] | The signed documents are the **Stakeholder Responsibilities and Liability Limitation** form and the **Sponsorship Acknowledgement** form, submitted privately to the instructor. No NDA is listed. |
 
 No signed NDA is on file with the team's records. The two forms that were signed set responsibilities, including the team's duty to protect sensitive information and use synthetic data ([[Stakeholder Responsibilities]]). Issue #591's mention of NDAs is not backed by any other record; unless a signed copy is found, that line of #591 should be corrected.
