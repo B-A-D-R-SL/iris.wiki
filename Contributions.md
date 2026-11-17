@@ -27,6 +27,27 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 - Opened follow-up issues for the security alerts and SonarCloud findings: [#613](https://github.com/B-A-D-R-SL/iris/issues/613), [#614](https://github.com/B-A-D-R-SL/iris/issues/614), [#615](https://github.com/B-A-D-R-SL/iris/issues/615) and [#616](https://github.com/B-A-D-R-SL/iris/issues/616).
 - Reviewed PRs [#610](https://github.com/B-A-D-R-SL/iris/pull/610) and [#622](https://github.com/B-A-D-R-SL/iris/pull/622).
 
+#### Iteration 4
+
+- US-18 Walk-in registration: notices and approval ([#466](https://github.com/B-A-D-R-SL/iris/issues/466)), with @VladShteren and @ammarranko:
+  - Notice upload and storage ([#467](https://github.com/B-A-D-R-SL/iris/issues/467), [#468](https://github.com/B-A-D-R-SL/iris/issues/468), merged PR [#661](https://github.com/B-A-D-R-SL/iris/pull/661)): the file-store adapter (private Azure Blob container, in-memory fake for tests), the `IncomeNotice` model and the endpoint that records each adult's notice of assessment or a "did not file" reason. Staff open a stored notice only through a link signed for them that expires after 5 minutes.
+  - Tests: `test_notice_rules.py`, `test_record_notice.py`, `test_income_notice_model.py`, `test_file_link_api.py`, `test_walk_in_notices.py` and `test_file_store.py`.
+- FIX-26 Enforce the pull request format ([#648](https://github.com/B-A-D-R-SL/iris/issues/648), merged PR [#650](https://github.com/B-A-D-R-SL/iris/pull/650)): a check on every pull request (`.github/scripts/pr_policy.py`) for the title format, the `Closes #N` line, the AI contribution section and file headers, and a test change. Tests in `test_pr_policy.py`.
+- FIX-21 Split the mock notice page-drawing functions ([#647](https://github.com/B-A-D-R-SL/iris/issues/647), merged PR [#667](https://github.com/B-A-D-R-SL/iris/pull/667)) and FIX-22 Update Pillow in the mock notice generator ([#613](https://github.com/B-A-D-R-SL/iris/issues/613), merged PR [#672](https://github.com/B-A-D-R-SL/iris/pull/672)): the page layout is tested in `tools/mock_notices/tests/test_layout.py`, and the 50 committed notices stay byte-identical; the Pillow update clears 41 Dependabot alerts.
+- FIX-29 Audit the walk-in notice and decision summary screens ([#713](https://github.com/B-A-D-R-SL/iris/issues/713), merged PR [#715](https://github.com/B-A-D-R-SL/iris/pull/715)) and FIX-30 Require consent before recording a walk-in notice ([#714](https://github.com/B-A-D-R-SL/iris/issues/714), merged PR [#716](https://github.com/B-A-D-R-SL/iris/pull/716)): two gaps found while documenting security and privacy status. Tests in `test_walk_in_audit.py` and `test_record_notice.py`.
+- FIX-19 Performance and naming pages; naming and complexity in Ruff ([#645](https://github.com/B-A-D-R-SL/iris/issues/645), merged PR [#720](https://github.com/B-A-D-R-SL/iris/pull/720)): Ruff naming and complexity (15) rules, two indexes and a date-range filter for the audit search, and the [[Performance]] and [[Naming Conventions]] wiki pages. Tests in `test_search_performance.py` (timed audit search) and `test_lint_rules.py`.
+- FIX-31 Clear the last SonarCloud issues and Dependabot alerts ([#717](https://github.com/B-A-D-R-SL/iris/issues/717), merged PR [#721](https://github.com/B-A-D-R-SL/iris/pull/721)) and SET-36 Move the AI usage record to the wiki ([#718](https://github.com/B-A-D-R-SL/iris/issues/718), merged PR [#719](https://github.com/B-A-D-R-SL/iris/pull/719)): the second added a pull request check that refuses AI usage files in the repository, tested in `test_pr_policy.py`.
+- FIX-18 Bring the wiki architecture, ER and component diagrams in line with the code ([#644](https://github.com/B-A-D-R-SL/iris/issues/644)) and FIX-20 Security and privacy pages: status, release and code link for every requirement ([#646](https://github.com/B-A-D-R-SL/iris/issues/646)): edited directly on the wiki on November 15 and 16, 2026 (see the wiki page history).
+- Reviewed teammates' PRs, with changes requested on all but the first:
+  - [#657](https://github.com/B-A-D-R-SL/iris/pull/657): approved after checking the fixes for the review points raised earlier.
+  - [#658](https://github.com/B-A-D-R-SL/iris/pull/658): the AI declarations in the PR body, `AI_USAGE.md` and the file headers disagreed, and files had no declaration line; approved after the fixes.
+  - [#660](https://github.com/B-A-D-R-SL/iris/pull/660): story and task links in the PR, and code changes inline; approved after they were made.
+  - [#663](https://github.com/B-A-D-R-SL/iris/pull/663): changes to the original code, the missing seed exception in the component diagram and the AI file list; approved after the fixes.
+  - [#673](https://github.com/B-A-D-R-SL/iris/pull/673): inline code comments, links to the PR and test file in [#633](https://github.com/B-A-D-R-SL/iris/issues/633) and unresolved CodeRabbit threads; approved after the fixes.
+  - [#693](https://github.com/B-A-D-R-SL/iris/pull/693): a pointer from `contributing.md` that [#692](https://github.com/B-A-D-R-SL/iris/issues/692) asks for was missing, plus other small cleanups.
+  - [#698](https://github.com/B-A-D-R-SL/iris/pull/698): CodeRabbit's size and complexity finding on `Notices.tsx` and disagreeing AI declarations; approved after the fixes.
+  - [#701](https://github.com/B-A-D-R-SL/iris/pull/701): unaddressed CodeRabbit findings and AI declarations that disagreed; approved after the fixes.
+
 
 
 ### @markantoun0
@@ -64,7 +85,8 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - [#607](https://github.com/B-A-D-R-SL/iris/pull/607): requested a fix for the failing dependency audit, then approved after it was resolved.
   - [#608](https://github.com/B-A-D-R-SL/iris/pull/608): reviewed the module architecture and Categories reference implementation.
 
-Iteration 4
+#### Iteration 4
+
 - US-63 Find a household ([#551](https://github.com/B-A-D-R-SL/iris/issues/551), merged PR [#662](https://github.com/B-A-D-R-SL/iris/pull/662)):
   - Built the search API ([#553](https://github.com/B-A-D-R-SL/iris/issues/553)) and French/English search screen ([#554](https://github.com/B-A-D-R-SL/iris/issues/554)).
   - Staff can search by name, email, phone, member number or address.
@@ -89,6 +111,10 @@ Iteration 4
   - [#689](https://github.com/B-A-D-R-SL/iris/pull/689): requested fixes for missing posting errors and incorrect logging, then approved.
 
 ### @Lemonada10
+
+#### Iteration 1
+
+- No repository activity is recorded for this iteration: the first commit is dated October 12, 2026. Assigned to the kickoff and planning issue ([#591](https://github.com/B-A-D-R-SL/iris/issues/591)). The team's planning work is on [[Iteration 1 – Summary]]; the October 5 minutes in [[Meeting Minutes]] don't list attendees.
 
 #### Iteration 2
 
@@ -144,7 +170,7 @@ Iteration 4
 
 #### Iteration 3
 
-- US-01 Sign in and sign out ([#422](https://github.com/B-A-D-R-SL/iris/issues/422), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610), in review):
+- US-01 Sign in and sign out ([#422](https://github.com/B-A-D-R-SL/iris/issues/422), merged PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)):
   - Added authentication, lockout, role, and sign-out tests ([#423](https://github.com/B-A-D-R-SL/iris/issues/423)).
   - Built the French and English sign-in screen, role redirects, and sign-out controls ([#425](https://github.com/B-A-D-R-SL/iris/issues/425)).
   - Addressed review findings on admin lockout, cache SQL, profile retry, test data, and API language types.
@@ -214,15 +240,36 @@ Iteration 4
   - Implemented append-only audit behavior to prevent modification or deletion of audit records.
   - Added unit tests covering audit logging and data integrity.
 
+#### Iteration 4
+
+- US-25 Catch duplicate households ([#477](https://github.com/B-A-D-R-SL/iris/issues/477), [#478](https://github.com/B-A-D-R-SL/iris/issues/478), [#479](https://github.com/B-A-D-R-SL/iris/issues/479), merged PR [#660](https://github.com/B-A-D-R-SL/iris/pull/660)): the duplicate search (suspended files count as possible duplicates, expired ones don't), the submission service with advisory locks, the staff API and a migration. Tests in `test_duplicates.py`, `test_api.py`, `test_locked_duplicate_check.py`, `test_duplicate_lock_timeout.py` and `test_migrations.py`.
+- US-32 Suspend or reactivate a file ([#487](https://github.com/B-A-D-R-SL/iris/issues/487), [#488](https://github.com/B-A-D-R-SL/iris/issues/488), [#489](https://github.com/B-A-D-R-SL/iris/issues/489), merged PR [#669](https://github.com/B-A-D-R-SL/iris/pull/669)): admin-only suspend and reactivate endpoints, cancellation of reserved reservations with stock release in one transaction, audit actions with reasons, the holder email after commit and the staff household actions screen. Tests in `test_suspension_api.py`, `test_tasks.py`, `test_audit.py` and `Household.test.tsx`.
+- US-18 Walk-in registration: notices and approval ([#466](https://github.com/B-A-D-R-SL/iris/issues/466), with @MassPaol and @ammarranko): the approve service ([#469](https://github.com/B-A-D-R-SL/iris/issues/469), commits [`c787737`](https://github.com/B-A-D-R-SL/iris/commit/c787737) and [`2202415`](https://github.com/B-A-D-R-SL/iris/commit/2202415), merged in [#698](https://github.com/B-A-D-R-SL/iris/pull/698)). It checks every adult's notice against the household member, calls the eligibility decision and sends the set-password invitation. Tests in `test_walk_in_approval.py`.
+- FIX-10 Split the translation files under 500 lines ([#636](https://github.com/B-A-D-R-SL/iris/issues/636), merged PR [#679](https://github.com/B-A-D-R-SL/iris/pull/679)), FIX-11 One source for role groups and sign-in and sign-out logging ([#637](https://github.com/B-A-D-R-SL/iris/issues/637), merged PR [#681](https://github.com/B-A-D-R-SL/iris/pull/681)) and FIX-23 Update undici and @fastify/busboy in frontend dev dependencies ([#614](https://github.com/B-A-D-R-SL/iris/issues/614), merged PR [#680](https://github.com/B-A-D-R-SL/iris/pull/680)). Tests in `i18n.test.ts`, `test_auth_events.py`, `test_role_groups.py`, `test_headless_routes.py` and `test_observability.py`.
+- Reviewed teammates' PRs:
+  - [#661](https://github.com/B-A-D-R-SL/iris/pull/661): asked before merge whether the notice protection for other members should also apply when the holder's name or date of birth changes, and for a regression test.
+  - [#675](https://github.com/B-A-D-R-SL/iris/pull/675): asked before merge that approval be disabled while a notice is being edited or saved, and that current notices load when the page opens; approved.
+
 ### @RyanCheung03
+
+#### Iteration 1
+
+- No repository activity is recorded for this iteration. Assigned to the kickoff and planning issue ([#591](https://github.com/B-A-D-R-SL/iris/issues/591)). The team's planning work is on [[Iteration 1 – Summary]]; the October 5 minutes in [[Meeting Minutes]] don't list attendees.
+
+#### Iteration 2
+
+- SET-12 Listing categories and safety lists ([#403](https://github.com/B-A-D-R-SL/iris/issues/403), merged PR [#600](https://github.com/B-A-D-R-SL/iris/pull/600)):
+  - Published the 16 listing categories (10 food, 6 non-food) and the 8 prohibited items in [`business-rules.md`](https://github.com/B-A-D-R-SL/iris/blob/main/docs/02-requirements/business-rules.md), with the seed file [`categories.yaml`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/categories/data/categories.yaml) that the categories module loads.
+  - Removed `sort_order` from the seed to match the SET-05 schema ([#384](https://github.com/B-A-D-R-SL/iris/issues/384)), after the column names turned out to conflict with the ones in [#599](https://github.com/B-A-D-R-SL/iris/pull/599).
+- Reviewed PR [#599](https://github.com/B-A-D-R-SL/iris/pull/599) (SET-05 and SET-06): requested changes on the database column names, which conflicted with the ones used for SET-12, and approved on October 18 after the fix.
 
 #### Iteration 3
 
-- US-12 Business applies to become a partner ([#443], PR [#618]):
-  - Built the `PartnerApplication` model and migration, with database rules for one open application per email, consent, at least one category and a reason on rejection, plus the `Store.application` link for US-13 ([#445]).
-  - Added the public `POST /api/partner-applications/` endpoint, limited to 5 requests per hour per IP, with French and English field errors, a confirmation email sent after the save, and a read-only Django admin list ([#445]).
-  - Added model, service, API and admin tests for each acceptance criterion, including a concurrent duplicate-submission test ([#444]).
-- US-34 Listing safety checks ([#497](https://github.com/B-A-D-R-SL/iris/issues/497), PR [#624](https://github.com/B-A-D-R-SL/iris/pull/624), in review):
+- US-12 Business applies to become a partner ([#443](https://github.com/B-A-D-R-SL/iris/issues/443), merged PR [#618](https://github.com/B-A-D-R-SL/iris/pull/618)):
+  - Built the `PartnerApplication` model and migration, with database rules for one open application per email, consent, at least one category and a reason on rejection, plus the `Store.application` link for US-13 ([#445](https://github.com/B-A-D-R-SL/iris/issues/445)).
+  - Added the public `POST /api/partner-applications/` endpoint, limited to 5 requests per hour per IP, with French and English field errors, a confirmation email sent after the save, and a read-only Django admin list ([#445](https://github.com/B-A-D-R-SL/iris/issues/445)).
+  - Added model, service, API and admin tests for each acceptance criterion, including a concurrent duplicate-submission test ([#444](https://github.com/B-A-D-R-SL/iris/issues/444)).
+- US-34 Listing safety checks ([#497](https://github.com/B-A-D-R-SL/iris/issues/497), merged PR [#624](https://github.com/B-A-D-R-SL/iris/pull/624)):
   - Built the safety rule in `listings/domain/safety.py`: a listing is refused when the "safe and allowed" box is not ticked, when its category is on the prohibited list, or when a food item has no best-before date or one before the end of pickup plus the margin from the `listing_safety` rule settings ([#499](https://github.com/B-A-D-R-SL/iris/issues/499)).
   - Connected the rule to posting with French and English error messages under each field. If the safety settings are missing or damaged, posting is blocked with "Listing safety rules need configuration." instead of letting the listing through ([#499](https://github.com/B-A-D-R-SL/iris/issues/499)).
   - Added `GET /api/store/listings/categories/` for store staff and managers, so the form only offers categories that are not prohibited ([#499](https://github.com/B-A-D-R-SL/iris/issues/499)).
@@ -230,14 +277,14 @@ Iteration 4
 
 #### Iteration 4
 
-- US-14 Admin edits or deactivates a store ([#452](https://github.com/B-A-D-R-SL/iris/issues/452), PR [#710](https://github.com/B-A-D-R-SL/iris/pull/710), in review):
+- US-14 Admin edits or deactivates a store ([#452](https://github.com/B-A-D-R-SL/iris/issues/452), merged PR [#710](https://github.com/B-A-D-R-SL/iris/pull/710)):
   - Added admin-only endpoints to list, search and filter stores, edit a store's details, and deactivate or reactivate it with a required reason. The B.A.D.R. store can't be deactivated, and repeating an action is refused ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
   - Deactivation runs in one transaction: the store can no longer post, its listings whose pickup hasn't ended are cancelled, and their reservations become "cancelled by store" with no strike. Each household gets an email naming the quantity, listing and store. Ended pickups are left for the no-show process (US-45) ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
   - Added the `update` and `deactivate` audit actions, plus store reactivation, so every edit, deactivation and reactivation is recorded with only the changed field names, the reason and the cancelled counts ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
   - Built the Stores list and edit screens from Figma W7 in French and English: a weekly opening-hours grid typed in 24-hour time, "*" markers and a notice for changes not yet saved, and confirmation dialogs that show what will be cancelled ([#454](https://github.com/B-A-D-R-SL/iris/issues/454)).
   - Added service, API, role and database tests for each acceptance criterion, including that a deactivated store can't post, plus frontend tests for both screens and dialogs ([#453](https://github.com/B-A-D-R-SL/iris/issues/453)).
 
-- FIX-06 Remove TODO-only scaffolding and unused code ([#632](https://github.com/B-A-D-R-SL/iris/issues/632), PR [#712](https://github.com/B-A-D-R-SL/iris/pull/712), in review):
+- FIX-06 Remove TODO-only scaffolding and unused code ([#632](https://github.com/B-A-D-R-SL/iris/issues/632), merged PR [#712](https://github.com/B-A-D-R-SL/iris/pull/712)):
   - Deleted 47 backend files that held only a TODO docstring, and the empty `api/`, `domain/` and `tests/` packages they left behind. Each module keeps `__init__.py`, `apps.py` and a README listing the stories that will add its files.
   - Removed unused code: the frontend health client, the unattributed create-vite icon sprite, the `@emotion/react` dependency, and two categories helpers that only tests called.
   - Split `CategoriesPage` into a hook, a table and a confirmation dialog so no function is over 50 lines, and fixed a bug where one category's reactivation finishing closed another category's open deactivation confirmation.
@@ -270,15 +317,25 @@ Iteration 4
   - Built administrator-only search by household UUID, staff UUID, and date range, with pagination.
   - Added the French/English audit screen, filter validation, loading/error/empty states, backend search tests, frontend tests, and API documentation ([commit 03ec1a0](https://github.com/B-A-D-R-SL/iris/commit/03ec1a0)).
   - Addressed integration and review findings, including store-role tests and audit migration/test-cleanup behavior. The audit model and recording service were shared work; Vladimir's contribution is documented separately.
-- **US-12 Become a partner page** ([#446](https://github.com/B-A-D-R-SL/iris/issues/446), open PR [#618](https://github.com/B-A-D-R-SL/iris/pull/618), status checked November 3, 2026):
+- **US-12 Become a partner page** ([#446](https://github.com/B-A-D-R-SL/iris/issues/446), merged PR [#618](https://github.com/B-A-D-R-SL/iris/pull/618)):
   - Built the public French/English partner application form, client validation, server-error handling, and thank-you screen, integrating with Ryan's backend.
   - Added frontend tests and addressed review feedback; documented partner application rule IDs `BR-PARTNER-01/02` ([commit 61c5f76](https://github.com/B-A-D-R-SL/iris/commit/61c5f76), [commit 3a39f72](https://github.com/B-A-D-R-SL/iris/commit/3a39f72), [commit 5c5175c](https://github.com/B-A-D-R-SL/iris/commit/5c5175c)).
 - **SET-31 Professional and project context documentation** ([#590](https://github.com/B-A-D-R-SL/iris/issues/590), open PR [#620](https://github.com/B-A-D-R-SL/iris/pull/620), status checked November 3, 2026):
   - Prepared five wiki-ready drafts covering risks and mitigations, societal impact, equity and diversity, economics, and legal/ethical issues.
   - Added a review/publishing guide and documented outstanding teammate reviews and stakeholder confirmations. These are drafts submitted for review; the PR does not itself publish the wiki pages.
 
+#### Iteration 4
+
+- US-13 Admin reviews partner applications ([#447](https://github.com/B-A-D-R-SL/iris/issues/447), [#448](https://github.com/B-A-D-R-SL/iris/issues/448), [#449](https://github.com/B-A-D-R-SL/iris/issues/449), [#451](https://github.com/B-A-D-R-SL/iris/issues/451), merged PR [#665](https://github.com/B-A-D-R-SL/iris/pull/665)), with the applications API ([#450](https://github.com/B-A-D-R-SL/iris/issues/450)) from @ammarranko's [#674](https://github.com/B-A-D-R-SL/iris/pull/674): the approval and rejection services (locked decisions, store and invitation creation, audit records, emails after commit), the review screen and a command that reissues invitation links. Tests in `test_application_decisions.py`, `test_application_recovery.py`, `test_staff_application_api.py`, `test_smtp_timeout.py` and `PartnerApplications.test.tsx`.
+- FIX-09 Split the LICO loader and the Audit page; audit rule publishing ([#635](https://github.com/B-A-D-R-SL/iris/issues/635), merged PR [#658](https://github.com/B-A-D-R-SL/iris/pull/658)): an append-only `rule_published` audit record written with each rule publication. Tests in `test_rule_publication.py`, `test_seed_rules.py`, `test_audit.py` and `Audit.test.tsx`. Documented the audit log and rule publication on the wiki on November 10, 2026.
+- SET-34 Apply the colour palette in the app ([#652](https://github.com/B-A-D-R-SL/iris/issues/652), [#653](https://github.com/B-A-D-R-SL/iris/issues/653), [#654](https://github.com/B-A-D-R-SL/iris/issues/654), merged PR [#671](https://github.com/B-A-D-R-SL/iris/pull/671)): colour tokens, shared status badges and contrast checks. Tests in `contrast.test.ts`, `theme.test.tsx` and `StatusBadge.test.tsx`.
+- Reviewed teammates' PRs:
+  - [#669](https://github.com/B-A-D-R-SL/iris/pull/669): requested changes with two inline comments (sort the listing IDs before releasing units so two concurrent suspensions can't lock rows in opposite orders; whether French words are filtered like the English ones).
+  - [#657](https://github.com/B-A-D-R-SL/iris/pull/657) and [#674](https://github.com/B-A-D-R-SL/iris/pull/674): reviewed, no technical comment recorded.
 
 ### @Anthony4044
+
+Some of Anthony's commits are authored as "Anthony Monaco" with a mistyped email address (a comma instead of the dot before "com"), so GitHub does not link them to his account. They are his; [search the repository's commits by author name](https://github.com/search?q=repo%3AB-A-D-R-SL%2Firis+author-name%3A%22Anthony+Monaco%22&type=commits) to see them.
 
 #### Iteration 1
 
@@ -446,7 +503,7 @@ Iteration 4
   - Added the data-processing consent, stored with its time and text version.
   - Resolved the households migration conflict with the SET-18 seed data, as agreed on [#461](https://github.com/B-A-D-R-SL/iris/issues/461) with @DaniK1001 and @Lemonada10, and fixed a PostgreSQL error the migration test found.
   - Updated the schema, ERD, API and architecture documentation.
-- **US-35 Admin manages categories** ([#501](https://github.com/B-A-D-R-SL/iris/issues/501), PR [#649](https://github.com/B-A-D-R-SL/iris/pull/649), in review):
+- **US-35 Admin manages categories** ([#501](https://github.com/B-A-D-R-SL/iris/issues/501), merged PR [#649](https://github.com/B-A-D-R-SL/iris/pull/649)):
   - Built the admin category API and the management screen ([#503](https://github.com/B-A-D-R-SL/iris/issues/503)): add, rename, change the food flag and default value, deactivate and reactivate, with no delete so listings keep their history.
   - Wrote the tests ([#502](https://github.com/B-A-D-R-SL/iris/issues/502)), taken over from Ryan: 37 API tests, 3 listing tests and 31 frontend tests.
   - Fixed the four issues found by CodeRabbit, each with a regression test, and added the category rule IDs BR-CAT-001 to BR-CAT-003 to the business rules.
@@ -460,3 +517,18 @@ Iteration 4
   - Opened [#649](https://github.com/B-A-D-R-SL/iris/pull/649) (US-35), checked each CodeRabbit finding against the code, fixed the four that were valid, and asked for a new review.
   - Reviewed [#621](https://github.com/B-A-D-R-SL/iris/pull/621) (US-16 eligibility engine, @DaniK1001): requested a change to the test data so it matches the new walk-in channel value from US-17, then approved.
   - Reviewed [#612](https://github.com/B-A-D-R-SL/iris/pull/612) (SET-19 AI reading spike, @MassPaol): approved, and suggested keeping ADR 0005 as Proposed until B.A.D.R.'s privacy officer answers the open Law 25 questions.
+
+#### Iteration 4
+
+- US-18 Walk-in registration: notices and approval ([#466](https://github.com/B-A-D-R-SL/iris/issues/466), [#470](https://github.com/B-A-D-R-SL/iris/issues/470), merged PRs [#675](https://github.com/B-A-D-R-SL/iris/pull/675) and [#698](https://github.com/B-A-D-R-SL/iris/pull/698)), with @MassPaol and @VladShteren: the Notices screen and the approve endpoint, then the merge into `main` with submission before approval. Tests in `Notices.test.tsx`, `noticeForm.test.ts` and `test_walk_in_approve_api.py`.
+- US-13 Admin reviews partner applications: the applications API ([#450](https://github.com/B-A-D-R-SL/iris/issues/450), merged PR [#674](https://github.com/B-A-D-R-SL/iris/pull/674)). Tests in `test_staff_application_api.py`.
+- FIX-07 Test that every endpoint denies access by default ([#633](https://github.com/B-A-D-R-SL/iris/issues/633), merged PR [#673](https://github.com/B-A-D-R-SL/iris/pull/673)): `backend/tests/test_endpoint_access.py` walks the URL resolver and checks anonymous and per-role access.
+- FIX-17 CI security gates: deploy check, secret scanning and a ZAP baseline ([#643](https://github.com/B-A-D-R-SL/iris/issues/643), merged PR [#676](https://github.com/B-A-D-R-SL/iris/pull/676)). Tests in `test_zap_gate.py` and `test_ci_scan_settings.py`.
+- FIX-25 Keep dependency alerts from piling up: Dependabot and audits for every project ([#616](https://github.com/B-A-D-R-SL/iris/issues/616), merged PR [#724](https://github.com/B-A-D-R-SL/iris/pull/724)). Test in `test_dependency_coverage.py`.
+- SET-17 Azure staging environment and deploy workflow ([#408](https://github.com/B-A-D-R-SL/iris/issues/408), merged PR [#700](https://github.com/B-A-D-R-SL/iris/pull/700), authored by @DaniK1001): posted the Azure activation status on the PR and approved it once the documentation matched.
+- Reviewed teammates' PRs:
+  - [#671](https://github.com/B-A-D-R-SL/iris/pull/671): hover states broken in places, a list of the screens the global theme touches, and the household status labels now duplicated; approved after the fixes.
+  - [#697](https://github.com/B-A-D-R-SL/iris/pull/697): three inline comments (transaction rollback, household reason, allauth templates) and a check of the email templates and mail settings; approved after the fixes.
+  - [#712](https://github.com/B-A-D-R-SL/iris/pull/712): checked against the Code Quality Rubric: ran vulture with and without the ignore list (20 findings against 0), confirmed the guard test and the TODO search; approved after the changes.
+  - [#659](https://github.com/B-A-D-R-SL/iris/pull/659): approved after checking the access controls, filtering, pagination and tests.
+  - [#650](https://github.com/B-A-D-R-SL/iris/pull/650), [#660](https://github.com/B-A-D-R-SL/iris/pull/660), [#700](https://github.com/B-A-D-R-SL/iris/pull/700), [#715](https://github.com/B-A-D-R-SL/iris/pull/715) and [#716](https://github.com/B-A-D-R-SL/iris/pull/716): also reviewed.

@@ -8,7 +8,7 @@ Each feature area is an epic in GitHub. The story counts link to its user storie
 | --- | --- | --- |
 | [ES-01 Accounts & access](https://github.com/B-A-D-R-SL/iris/issues/421) | Sign-in, household accounts, staff and store invitations, roles, two-factor sign-in, language | [10](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+accounts%22): 8 Must, 2 Should |
 | [ES-02 Partner stores](https://github.com/B-A-D-R-SL/iris/issues/438) | B.A.D.R. as a store, businesses applying to become partners, admin approval, store management | [5](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+partner-stores%22): 4 Must, 1 Should |
-| [ES-03 Household registration & verification](https://github.com/B-A-D-R-SL/iris/issues/456) | Walk-in and online registration, notices of assessment, AI reading, eligibility, automatic approval, duplicates | [11](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+registration%22): 11 Must |
+| [ES-03 Household registration & verification](https://github.com/B-A-D-R-SL/iris/issues/456) | Walk-in and online registration, notices of assessment, AI reading, eligibility, automatic approval, duplicates | [12](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+registration%22): 12 Must |
 | [ES-04 Household file lifecycle](https://github.com/B-A-D-R-SL/iris/issues/481) | Status, expiry, reminders, renewal, changes, suspension | [6](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+file-lifecycle%22): 5 Must, 1 Should |
 | [ES-05 Surplus listings](https://github.com/B-A-D-R-SL/iris/issues/490) | Posting, safety checks, categories, browsing, editing, store pickup list | [8](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+listings%22): 5 Must, 3 Should |
 | [ES-06 Reservations & pickup](https://github.com/B-A-D-R-SL/iris/issues/512) | Reserving, pickup codes, cancelling, confirming pickups, no-shows, history | [9](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+reservations%22): 8 Must, 1 Should |
@@ -20,7 +20,7 @@ Each feature area is an epic in GitHub. The story counts link to its user storie
 | [ES-12 Needs & matching](https://github.com/B-A-D-R-SL/iris/issues/574) | Households declare needs and get matching listings | [3](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+needs%22): 3 Should |
 | [ES-13 Community resource assistant](https://github.com/B-A-D-R-SL/iris/issues/578) | Answers about local resources from approved sources | [5](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+assistant%22): 5 Should |
 | [ES-14 Furniture](https://github.com/B-A-D-R-SL/iris/issues/584) | Donors offer furniture through B.A.D.R. | [4](https://github.com/B-A-D-R-SL/iris/issues?q=is%3Aissue+label%3Auser-story+label%3A%22feature%3A+furniture%22): 4 Could |
-| **Total** | | **92**: 67 Must, 21 Should, 4 Could |
+| **Total** | | **93**: 68 Must, 21 Should, 4 Could |
 
 ## Scope
 

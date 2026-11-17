@@ -9,21 +9,23 @@ AI usage record for the course rubric ("Responsible use of AI-generated code"); 
 | 1 | Ended Oct 6 | 0 (planning only) | Not applicable | Claude (Anthropic) | [[Iteration 1 – AI Usage]] |
 | 2 | Oct 7 to 20 | 10 | 50% or more: 10 | ChatGPT: 7; Claude Code: 3; OpenAI Codex: 2 | [[Iteration 2 – AI Usage]] |
 | 3 | Oct 21 to Nov 3 | 12 | 50% or more: 12 | Claude Code: 8; ChatGPT: 6; OpenAI Codex: 2 | [[Iteration 3 – AI Usage]] |
-| 4 | Nov 4 to 17 | 40 (4 with an open pull request) | 50% or more: 40 | Claude Code: 23; OpenAI Codex: 14; ChatGPT: 5 | [[Iteration 4 – AI Usage]] |
+| 4 | Nov 4 to 17 | 42 (1 with an open pull request, [#620](https://github.com/B-A-D-R-SL/iris/pull/620)) | 50% or more: 42 | Claude Code: 25; OpenAI Codex: 14; ChatGPT: 5 | [[Iteration 4 – AI Usage]] |
 | 5 | Nov 18 to Dec 1 | Starts November 18 | | | [[Iteration 5 – AI Usage]] |
-| **Release 1** | | **62** | | | |
+| **Release 1** | | **64** | 50% or more: 64 | Claude Code: 36; ChatGPT: 18; OpenAI Codex: 18 | |
 
 ## Tools we use
 
 | Tool | Used for | Entries | Directed by |
 | --- | --- | --- | --- |
 | Claude (Anthropic) | Drafting the first planning material: requirements, backlog structure, diagrams and documentation drafts. | Iteration 1 planning | Owners of the planning documents |
-| Claude Code (Anthropic) | Writing code, tests and documents in the repository for an assigned issue, under the owner's direction. | 34 | @ammarranko, @Anthony4044, @DaniK1001, @Lemonada10, @markantoun0, @MassPaol, @Reuven01, @RyanCheung03, @VladShteren |
+| Claude Code (Anthropic) | Writing code, tests and documents in the repository for an assigned issue, under the owner's direction. | 36 | @ammarranko, @Anthony4044, @DaniK1001, @Lemonada10, @markantoun0, @MassPaol, @Reuven01, @RyanCheung03, @VladShteren |
 | ChatGPT (OpenAI) | Writing code, tests, configuration and documentation for an assigned issue; debugging; French/English terminology. | 18 | @ammarranko, @DaniK1001, @leonlolleonlol, @markantoun0, @Reuven01, @RyanCheung03, @VladShteren |
 | OpenAI Codex | Writing code, tests and documentation in the repository for an assigned issue, under the owner's direction. | 18 | @Anthony4044, @DaniK1001, @Lemonada10, @leonlolleonlol, @markantoun0, @Reuven01, @VladShteren |
 
-CodeRabbit also comments on every pull request. It reviews code but does not write it, and it does not
-replace a teammate's review.
+Two review bots also comment on pull requests. Neither replaces a teammate's review.
+
+- **CodeRabbit** (`coderabbitai[bot]`) reviews every pull request. It is not directed by a team member and has no entry on the iteration pages. It authored 2 commits, both on October 21, 2026, pushed to pull request branches when a suggestion was applied: [`9d45b64`](https://github.com/B-A-D-R-SL/iris/commit/9d45b64) on [#606](https://github.com/B-A-D-R-SL/iris/pull/606) (a one-line change to `backend/modules/stores/tests/test_admin.py` so the test asserts the translated B.A.D.R. label) and [`552c8dc`](https://github.com/B-A-D-R-SL/iris/commit/552c8dc) on [#604](https://github.com/B-A-D-R-SL/iris/pull/604) (a one-line change to `AI_USAGE.md`). Its other work is review comments only.
+- **GitHub Copilot** (`copilot-pull-request-reviewer[bot]`) reviewed 19 pull requests between October 10 and November 15, 2026, for example [#715](https://github.com/B-A-D-R-SL/iris/pull/715). It reviews code and does not write it.
 
 ## Our rules
 
