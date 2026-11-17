@@ -1,6 +1,6 @@
 How the Iris team uses generative AI, and every feature and fix it helped build. This is the team's
 AI usage record for the course rubric ("Responsible use of AI-generated code"); the repository's
-[AI_USAGE.md](https://github.com/B-A-D-R-SL/iris/blob/main/AI_USAGE.md) points here.
+[AI_USAGE.md](https://github.com/B-A-D-R-SL/iris/blob/main/AI_USAGE.md) lists the same tools and points here; it holds no entries.
 
 ## At a glance
 

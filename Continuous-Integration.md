@@ -49,7 +49,7 @@ Job `pr-policy` runs [pr_policy.py](https://github.com/B-A-D-R-SL/iris/blob/main
 - The AI contribution section, its level, and the list of AI-assisted files.
 - The AI contribution line near the top of each changed source file.
 - Test changes, or a `No tests:` explanation, when code changes.
-- That `AI_USAGE.md` is not changed and no other AI usage file is added.
+- That `AI_USAGE.md` is not changed and no other AI usage file is added. A change to the tools list in `AI_USAGE.md` fails this on purpose and is merged by an admin after a teammate's review, as [#741](https://github.com/B-A-D-R-SL/iris/pull/741) was.
 
 Both policy workflows read the checker from the base commit and never run pull request code. Dependabot, Renovate and GitHub Actions bot pull requests are exempt from the PR policy.
 
@@ -61,7 +61,8 @@ The active `main` ruleset ([25370900](https://github.com/B-A-D-R-SL/iris/rules/2
 - One approving review, including approval of the latest push; new commits dismiss earlier approvals.
 - All review conversations resolved.
 - Merge commits only (no squash or rebase).
-- No deletion of `main` and no force pushes. The ruleset has no bypass actors.
+- No deletion of `main` and no force pushes.
+- Repository admins ([[Repository Access]]) can bypass the ruleset, only when merging a pull request (added November 17, 2026 for [#741](https://github.com/B-A-D-R-SL/iris/pull/741)). It may be used only for a check that fails by design or for a cause outside the pull request, never to skip the teammate's review, and the reason is posted on the pull request before merging ([CONTRIBUTING.md](https://github.com/B-A-D-R-SL/iris/blob/main/CONTRIBUTING.md#review-and-merge)).
 
 The other CI jobs (`photo-expiry`, `containers`, `secret-scan`, `zap-baseline`, `release-image`, SonarQube Cloud) and the Dependency audit workflow are not required checks; a failure shows on the pull request. Staging deployment needs a successful CI run on `main`.
 

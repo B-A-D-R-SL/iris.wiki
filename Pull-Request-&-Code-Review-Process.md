@@ -28,7 +28,7 @@ Enable the hooks once in each clone with `git config --local core.hooksPath .git
 
 The `main` ruleset ([25370900](https://github.com/B-A-D-R-SL/iris/rules/25370900)) enforces:
 
-- Changes go through a pull request; deleting `main` and force pushes are blocked. Nobody can bypass the ruleset.
+- Changes go through a pull request; deleting `main` and force pushes are blocked. Repository admins ([[Repository Access]]) can bypass the ruleset, only when merging a pull request (added November 17, 2026 for [#741](https://github.com/B-A-D-R-SL/iris/pull/741)). It may be used only for a check that fails by design or for a cause outside the pull request, never to skip the teammate's review, and the reason is posted on the pull request before merging ([CONTRIBUTING.md](https://github.com/B-A-D-R-SL/iris/blob/main/CONTRIBUTING.md#review-and-merge)).
 - **One approving human review**, which must cover the latest push; a new push dismisses earlier approvals.
 - Every review conversation is resolved.
 - The four required checks pass: `backend`, `frontend`, `pr-policy` and `commit-policy`, on a branch that is up to date with `main`.

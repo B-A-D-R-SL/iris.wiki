@@ -6,7 +6,7 @@ From the GitHub API on November 17, 2026.
 
 | Access | Who | Can |
 | --- | --- | --- |
-| Admin | @ammarranko, @DaniK1001, @MassPaol | Change repository settings, the `main` ruleset, Actions secrets and variables |
+| Admin | @ammarranko, @DaniK1001, @MassPaol, @RyanCheung03 | Change repository settings, the `main` ruleset, Actions secrets and variables |
 | Write | @Anthony4044, @leonlolleonlol, @Reuven01, @VladShteren, @RyanCheung03, @markantoun0, @Lemonada10 | Push branches, open and review pull requests, manage issues |
 | Read | The instructor, @moar82 | View; same as the public, plus being listed as a collaborator |
 | Public | Everyone else | Read, fork, open issues and pull requests from a fork ([[External Developer Policy]]) |
@@ -25,7 +25,7 @@ Staging has never been deployed (`STAGING_DEPLOY_ENABLED` is unset); see [[Deplo
 
 ## Protected `main` branch
 
-The `main` ruleset applies to everyone; it has no bypass list, so admins can't skip it either.
+The `main` ruleset applies to everyone. Its only bypass is for the admin role, when merging a pull request (added November 17, 2026 for [#741](https://github.com/B-A-D-R-SL/iris/pull/741); @RyanCheung03 was made an admin the same day). It may be used only for a check that fails by design or for a cause outside the pull request, never to skip the teammate's review, and the reason is posted on the pull request before merging.
 
 - Changes reach `main` only through a pull request; force pushes and deleting `main` are blocked.
 - One approving review is required, the last push must be approved by someone other than its author, stale approvals are dismissed and every review thread must be resolved.

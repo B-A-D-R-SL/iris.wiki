@@ -17,7 +17,7 @@ Task issues are done when their code is merged with its tests. Team members move
 ## Pull request rules
 
 - Open a pull request for every change; nothing is pushed to `main` directly.
-- **At least one teammate approves before merge.** This is required by the `main` ruleset; nobody can merge without it, and there is no time-out after which a pull request may be merged without approval. The reviewer is usually the other person on the story's pair; ask more teammates for large or cross-module changes.
+- **At least one teammate approves before merge.** This is required by the `main` ruleset. The admin bypass is never used to skip it ([[Continuous Integration]]), and there is no time-out after which a pull request may be merged without approval. The reviewer is usually the other person on the story's pair; ask more teammates for large or cross-module changes.
 - CodeRabbit's approval does not replace the teammate's review.
 - The reviewer leaves technical evidence: what they checked, a question or a requested change. A requested change is made, or answered with a technical reason, before merge.
 - The four required checks pass and every conversation is resolved. Merge with a merge commit only.
