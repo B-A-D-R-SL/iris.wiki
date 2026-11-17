@@ -50,6 +50,9 @@ longer record are collapsed under each entry.
 | [FIX-29 Audit the walk-in notice and decision summary screens](#fix-29-audit-the-walk-in-notice-and-decision-summary-screens) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#715](https://github.com/B-A-D-R-SL/iris/pull/715) |
 | [FIX-30 Require consent before recording a walk-in notice](#fix-30-require-consent-before-recording-a-walk-in-notice) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#716](https://github.com/B-A-D-R-SL/iris/pull/716) |
 | [FIX-31 Clear the last SonarCloud issues and Dependabot alerts](#fix-31-clear-the-last-sonarcloud-issues-and-dependabot-alerts) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#721](https://github.com/B-A-D-R-SL/iris/pull/721) (merged Nov 15) |
+| [FIX-32 Bring the repository documents in line with the code for Release 1](#fix-32-bring-the-repository-documents-in-line-with-the-code-for-release-1) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#742](https://github.com/B-A-D-R-SL/iris/pull/742) (merged Nov 17) |
+| [FIX-33 List the AI tools in AI_USAGE.md](#fix-33-list-the-ai-tools-in-ai_usagemd) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#741](https://github.com/B-A-D-R-SL/iris/pull/741) (merged Nov 17) |
+| [FIX-34 Describe the admin merge bypass and the AI_USAGE.md tools list in the contributor docs](#fix-34-describe-the-admin-merge-bypass-and-the-ai_usagemd-tools-list-in-the-contributor-docs) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#744](https://github.com/B-A-D-R-SL/iris/pull/744) |
 
 ## User stories
 
@@ -2820,5 +2823,87 @@ AI-assisted files for this entry:
 - `backend/iris/management/commands/seed.py`, `backend/tests/{test_api.py,test_endpoint_access.py,test_seed.py}`
 - `backend/pyproject.toml`, `frontend/package.json`, `README.md`
 - Generated lockfiles (exempt): `frontend/pnpm-lock.yaml`, `tools/notice_reading_spike/uv.lock`
+
+</details>
+
+### FIX-32 Bring the repository documents in line with the code for Release 1
+
+**Story** [#739](https://github.com/B-A-D-R-SL/iris/issues/739) · **Pull request** [#742](https://github.com/B-A-D-R-SL/iris/pull/742) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** From Massimo's Release 1 audit, Claude Code found the documents that disagreed with the code and rewrote them: README, the architecture docs and ADR notes, the overview, glossary, business rules (including a new permission matrix built from the DRF permission classes and route guards), forms and guides. It also removed empty files and the leftover eligibility plan. Massimo chose the scope, checked the findings and split the commits.
+
+**How we verified it**
+
+- @RyanCheung03's approving review checked the README steps and required checks, two permission-matrix rows against the views' `permission_classes`, the workflow 6 consent and audit steps against `notice_services.py`, and that nothing linked to the deleted files ([review](https://github.com/B-A-D-R-SL/iris/pull/742)).
+- A script checked every relative link and anchor in the changed files: 0 broken. Required CI checks passed.
+
+**Problems found and corrections**
+
+- The AI's brief said households "can't sign in". Walk-in approval does create an account and email an invitation; it just isn't linked to the household (US-93). Massimo caught it and the wording was fixed everywhere before merge (`acb7440`).
+- The first commits put the file deletions into the README commit; they were redone so each commit holds only its own files.
+- While checking, the AI found that `business-rules.md` itself was wrong in four places (approval of `review_required` files, a nightly expiry job that doesn't exist, the unbuilt "today's pickups" fallback, a wrong file path); these were corrected against the code.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `README.md`
+- `backend/pyproject.toml`
+- `docs/01-project/glossary.md`, `docs/01-project/overview.md`
+- `docs/02-requirements/business-rules.md`, `docs/02-requirements/forms-and-fields.md`
+- `docs/03-design/verification/SET-34/affected-screens.md`
+- `docs/04-architecture/adr-set17-student-staging.md`, `architecture-initial-draft.md`, `architecture-workflows.md`, `architecture.md`, `workflow-diagrams.md`
+- `docs/05-process/how-we-work.md`, `docs/05-process/review-rules.md`
+- `docs/06-planning/iteration-2.md`, `docs/README.md`, `docs/adr/0001-tech-stack.md`
+- `docs/guides/api-generation.md`, `auth-routing.md`, `container-hardening.md`, `design-system.md`, `listing-photo-storage.md`, `listing-posting.md`
+- `docs/usability/time-to-post.md`
+
+</details>
+
+### FIX-33 List the AI tools in AI_USAGE.md
+
+**Story** [#740](https://github.com/B-A-D-R-SL/iris/issues/740) · **Pull request** [#741](https://github.com/B-A-D-R-SL/iris/pull/741) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code wrote the tools table in `AI_USAGE.md` (the rubric reads the tools from that file) from the wiki's AI Usage page, after checking CodeRabbit's two commits and Copilot's reviews in the history, and wrote the exception note in `AGENTS.md` and `AI_USAGE.md`. Massimo decided to keep entries in the wiki only and to merge past the by-design `pr-policy` failure.
+
+**How we verified it**
+
+- @RyanCheung03's approving review compared the table with the wiki's "Tools we use" table, checked that no entries were added, and opened the five iteration links ([review](https://github.com/B-A-D-R-SL/iris/pull/741)).
+- The bypass reason was posted on the pull request before merging.
+
+**Problems found and corrections**
+
+- CodeRabbit flagged that `AGENTS.md` said `AI_USAGE.md` "only points" to the wiki, so the table contradicted the team's policy. The exception was written into `AGENTS.md` and `AI_USAGE.md` (`180522c`) and the thread resolved.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `AI_USAGE.md`
+- `AGENTS.md`
+
+</details>
+
+### FIX-34 Describe the admin merge bypass and the AI_USAGE.md tools list in the contributor docs
+
+**Story** [#743](https://github.com/B-A-D-R-SL/iris/issues/743) · **Pull request** [#744](https://github.com/B-A-D-R-SL/iris/pull/744) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code expanded `CONTRIBUTING.md` into a short summary of the branch, commit, pull request, review and merge rules, and described when the new admin merge bypass may be used (only for a by-design or external check failure, never to skip review, reason posted on the pull request) in it, the README and `how-we-work.md`. Massimo set the bypass rule.
+
+**How we verified it**
+
+- The ruleset settings described (4 required checks, 1 approval after the last push, resolved threads, admin bypass for pull requests only) were read back from ruleset 25370900 with `gh api`.
+- @RyanCheung03's approving review checked `CONTRIBUTING.md` against the PR template and the `commit-msg` hook, the ruleset settings it describes, and the new links ([review](https://github.com/B-A-D-R-SL/iris/pull/744)).
+
+**Problems found and corrections**
+
+- CodeRabbit noted that the commit format didn't say the scope must start with a lowercase letter and hold only lowercase letters, digits and hyphens, which the hook enforces. Added in `a53ba97`.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `CONTRIBUTING.md`
+- `README.md`
+- `docs/05-process/how-we-work.md`
+- `docs/README.md`
+- `.claude/skills/create-pr/SKILL.md`
 
 </details>
