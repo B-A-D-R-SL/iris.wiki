@@ -1,10 +1,10 @@
-Reviewed: 15 November 2026.
+Reviewed: November 17, 2026.
 
 ## Release 1: staging
 
 Release 1 targets a fictional-data Azure staging environment. The deployment implementation was merged in [PR #700](https://github.com/B-A-D-R-SL/iris/pull/700), and [SET-17 #408](https://github.com/B-A-D-R-SL/iris/issues/408) is closed.
 
-Repository completion does not confirm a live deployment. The latest [owner activation update](https://github.com/B-A-D-R-SL/iris/pull/700#issuecomment-6887009431) reports unresolved subscription, region and PostgreSQL capacity constraints. Azure activation and live verification remain pending confirmation.
+**Staging was not deployed for Release 1.** The `STAGING_DEPLOY_ENABLED` variable is not set, every `deploy-staging` run so far was skipped, and GitHub records no deployment. Release 1 runs locally (Docker Compose) and in CI, where the release image is booted, migrated and smoke-tested on every pull request. The [owner activation update](https://github.com/B-A-D-R-SL/iris/pull/700#issuecomment-6887009431) explains why: the student subscription's region policies and PostgreSQL capacity left no region where the database could be created.
 
 ### Deployment architecture
 
@@ -19,11 +19,14 @@ The staging target uses one Linux Azure App Service instance running a single re
 
 The release image comes from the root `Dockerfile`. Local Docker Compose remains a separate development setup.
 
-### Hosting location
+### Hosting location and funding
 
-The staging hosting region and subscription are pending a team decision. Canada East remains the eventual production target; it is not a confirmed staging location.
+- **Subscription:** Azure for Students, owned by Ammar Ranko, with a 100 USD credit that must last six months (15 USD a month at most).
+- **Region:** pending. The subscription and Concordia policies together allow only West US 2 and West US. On November 14, 2026, PostgreSQL B1ms could not be created in either.
+- **Fallback:** the team asked Microsoft on November 14, 2026 to restore B.A.D.R.'s access to its USD 2,000 per year nonprofit credit. If that comes through, staging is recreated on B.A.D.R.'s subscription in Canada East, the production region.
+- The existing resource group and Key Vault are in West US 2. Database, storage and App Service wait for the decision and stay together in one region.
 
-The existing resource group and Key Vault are in West US 2. Database, storage and App Service provisioning should wait for the hosting decision and remain together in the selected region.
+Costs per service: [[Cloud Cost Estimation]]. Who pays: [[Budget]].
 
 See the [temporary staging ADR](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/adr-set17-student-staging.md).
 

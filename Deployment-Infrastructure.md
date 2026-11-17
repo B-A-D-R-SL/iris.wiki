@@ -1,14 +1,16 @@
 Where Iris is intended to run for Release 1.
 
-**Staging is the Release 1 deployment target, not a confirmed live deployment.** As of the 15 November 2026 architecture review, packaging and deployment workflow code are merged; Azure hosting activation and live verification remain pending.
+**Staging is the Release 1 deployment target, and it was not deployed.** Packaging and the deployment workflow are merged and [SET-17 #408](https://github.com/B-A-D-R-SL/iris/issues/408) is closed, but the database could not be created on the student subscription, so deployment stays disabled. On November 17, 2026 Release 1 runs locally and in CI only.
 
-Source: [Release 1 deployment architecture](https://github.com/B-A-D-R-SL/iris/blob/docs/SET-21-release-1-documentation-update/docs/04-architecture/architecture.md#5-release-1-deployment).
+Source: [Release 1 deployment architecture](https://github.com/B-A-D-R-SL/iris/blob/main/docs/04-architecture/architecture.md#5-release-1-deployment).
 
 ```mermaid
 flowchart LR
     Dev["Developer laptop<br/>Compose: backend, frontend, worker,<br/>PostgreSQL, Azurite and Mailpit"]
     Git["GitHub<br/>feature branch and pull request"]
-    CI["CI checks<br/>review and merge to main"]
+    CI["GitHub Actions<br/>CI checks, review and merge to main"]
+    GHCR[("GitHub Container Registry<br/>public release image, by digest")]
+    OIDC["GitHub OIDC token<br/>no stored Azure password"]
 
     subgraph Stage["iris-staging target — activation pending; fictional data only"]
         App["Azure App Service<br/>Iris release image: web application and worker"]
@@ -17,13 +19,18 @@ flowchart LR
         Mail["Communication Services email<br/>data in Canada"]
         Vault["Existing Key Vault<br/>West US 2"]
         Logs["Structured container logs<br/>no paid telemetry workspace for SET-17"]
+        DeployId["Deploy identity<br/>Website Contributor on the web app only"]
     end
 
     Users["Release 1 testers and users"]
 
     Dev --> Git
     Git --> CI
-    CI -->|"Opt-in deployment after current-main push CI; image digest"| App
+    CI -->|"Build and push release image"| GHCR
+    CI -->|"Requests token"| OIDC
+    OIDC -->|"Signs in as"| DeployId
+    DeployId -->|"Opt-in: set image digest and restart, after current-main push CI"| App
+    App -->|"Pulls image"| GHCR
     Users -->|"HTTPS"| App
     App --> DB
     App --> Blob
@@ -34,6 +41,8 @@ flowchart LR
 
 | Component | Responsibility |
 | --- | --- |
+| GitHub Container Registry | Holds the public release image `ghcr.io/b-a-d-r-sl/iris`; the app runs it by immutable digest. No Azure Container Registry. |
+| GitHub OIDC and deploy identity | The deploy job signs in to Azure with a short-lived GitHub OIDC token, scoped to the staging environment. The identity can only change the one web app (Website Contributor). The app itself reads secrets with its own managed identity. |
 | App Service | One release container running Django/Gunicorn, the built React application and a supervised Procrastinate worker. |
 | PostgreSQL Flexible Server | PostgreSQL 17 application data and background job queue. |
 | Private Blob Storage | Staff-uploaded notices and listing photos through separate storage adapters. |
@@ -45,7 +54,7 @@ flowchart LR
 
 The hosting region and subscription decision remain pending because of student-subscription region policies and PostgreSQL capacity restrictions.
 
-The resource group, Key Vault and ACS email resources have been provisioned. Database, storage, App Service, OIDC configuration and live verification remain owner activation steps.
+The subscription is Azure for Students (100 USD credit). The resource group, Key Vault and ACS email resources have been provisioned. Database, storage, App Service, OIDC configuration and live verification remain owner activation steps.
 
 Keep the database, storage and App Service together in the selected region. The existing resource group and Key Vault remain in West US 2. Canada East remains the eventual production target under SET-24.
 

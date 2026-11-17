@@ -2,12 +2,14 @@ Iris is a phone-first web app in French (default) and English. Its screens are d
 
 ## Four areas
 
+The table shows the designed screens. Screens not built yet are marked with the release they are planned for; "not scheduled" means the story has no release yet.
+
 | Area | For | Main screens |
 | --- | --- | --- |
 | Public | Anyone | Become a partner |
-| Household | Households | Register online, find and reserve, pick up with a code, cancel a reservation |
-| Store | Partner store staff and managers | Post, edit, cancel and repost listings; confirm pickups |
-| Staff | B.A.D.R. intake workers and admins | Find a household, register in person, review flagged and partner applications |
+| Household | Households | Find and reserve (built; households can't use it until US-93 links their account, Release 2); register online (Release 2, tentative); pick up with a QR code (US-42, not scheduled); cancel a reservation (US-43, not scheduled) |
+| Store | Partner store staff and managers | Post listings and confirm pickups by typed or scanned code (built); edit, cancel and repost listings (US-37, US-39, not scheduled) |
+| Staff | B.A.D.R. intake workers and admins | Find a household, register in person, partner applications (built); review queue for flagged files (US-66, Release 2, tentative) |
 
 The screen decides nothing that matters: eligibility, ownership and stock are always decided by the backend (review rule 8).
 
@@ -15,7 +17,7 @@ The screen decides nothing that matters: eligibility, ownership and stock are al
 
 Release 1 uses a light-theme palette taken from the B.A.D.R. logo: green for actions and success, navy for text, cream for raised surfaces, and orange / red / blue for warning, danger and info. Screens use semantic tokens (`primary`, `text`, `surface`, status strong/light), not shade numbers. Colour is never the only signal: every status keeps an icon and a plain-language label, and links stay underlined.
 
-Full token table, contrast checks and colour-vision notes: [Foundations · Iris colour](https://www.figma.com/design/mxXyzEOGl4nuDVdYeoRNPA/Wireframes?node-id=249-2). Coloured screens: [[Mockups]]. Applying the palette in code is SET-34.
+Full token table, contrast checks and colour-vision notes: [Foundations · Iris colour](https://www.figma.com/design/mxXyzEOGl4nuDVdYeoRNPA/Wireframes?node-id=249-2). Coloured screens: [[Mockups]]. The palette is applied in the running app: SET-34 ([#652](https://github.com/B-A-D-R-SL/iris/issues/652), [PR #671](https://github.com/B-A-D-R-SL/iris/pull/671), merged November 11, 2026) put it in the Mantine theme ([`theme.ts`](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/app/theme.ts), [`tokens.ts`](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/app/tokens.ts)).
 
 ## Forms
 
@@ -38,11 +40,11 @@ Every visible text comes from a translation key with French and English entries 
 | --- | --- |
 | Public | Welcome, sign in, page not found, accept an invitation, become a partner |
 | Household | Browse listings, listing detail and reserve |
-| Store | Post a listing, confirm a pickup |
+| Store | Post a listing, confirm a pickup (typed code or camera QR scan) |
 | Staff | Find a household, household page (suspend/reactivate), walk-in registration, notices and decision, partner applications, stores, categories, audit log |
 
 Wireframes for later releases (edit/cancel/repost listing, pick up with the code, cancel a reservation, online registration, review queue) stay on [[Mockups]] under “Wireframes for later releases”.
 
 ## Design decision (SET-33)
 
-The SET-10 / SET-11 wireframes were grayscale on purpose: layout and content only. SET-16 kept those greys as the app theme (`primaryColor: "gray"`), so the running app still has no colour design. SET-33 adds the Release 1 colour prototypes and the Foundations tokens; SET-34 will copy them into the Mantine theme. Layout, type scale, button sizes and icons stay the same — only colour and the missing Release 1 screens were added.
+The SET-10 / SET-11 wireframes were grayscale on purpose: layout and content only. SET-16 first kept those greys as the app theme (`primaryColor: "gray"`). SET-33 added the Release 1 colour prototypes and the Foundations tokens, and SET-34 ([PR #671](https://github.com/B-A-D-R-SL/iris/pull/671), November 11, 2026) copied them into the Mantine theme, so the running app now uses the colour design (`primaryColor: "iris"`). Layout, type scale, button sizes and icons stayed the same — only colour and the missing Release 1 screens were added. B.A.D.R. commented on the colours at the November 11, 2026 meeting ([[Meeting Minutes]]).

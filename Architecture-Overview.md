@@ -15,6 +15,8 @@ From [ADR 0001](https://github.com/B-A-D-R-SL/iris/blob/main/docs/adr/0001-tech-
 | Data in Quebec, low cost | Azure Canada East, one container |
 | Simple handover | One application to run |
 
+Canada East is the production region. Staging could not be created there: the student subscription allows only West US 2 and West US, and the staging region is still pending ([[Deployment Plan]]).
+
 | Alternative considered | Better at | Why not |
 | --- | --- | --- |
 | Microservices | Isolation, scaling one part | Cost, complexity, harder reservations, hard handover |
@@ -25,7 +27,7 @@ From [ADR 0001](https://github.com/B-A-D-R-SL/iris/blob/main/docs/adr/0001-tech-
 
 ## System context
 
-Households show their Revenu Québec notices of assessment to staff at the walk-in counter. Intake workers and admins upload those files and enter the notice values in Iris; households don't upload notices themselves in Release 1. The notice and threshold arrows are supplied documents and reference data, not live connections to government systems.
+Households show their Revenu Québec notices of assessment to staff at the walk-in counter. Intake workers and admins upload those files and enter the notice values in Iris; households don't upload notices themselves in Release 1. The household arrow to Iris is dashed: the browse and reserve API is built and tested, but nothing yet links a household to a user account, so no household can sign in until US-93 ([#704](https://github.com/B-A-D-R-SL/iris/issues/704), Release 2). The notice and threshold arrows are supplied documents and reference data, not live connections to government systems.
 
 ```mermaid
 flowchart LR
@@ -38,7 +40,7 @@ flowchart LR
     SC["Statistics Canada<br/>income-threshold reference table"]
     AZ["Azure staging target — activation pending<br/>private files; email data in Canada"]
 
-    HH -->|"Sign in, browse and reserve"| I
+    HH -.->|"Browse and reserve: API built;<br/>account not linked to the household until US-93 (Release 2)"| I
     HH -->|"Show notices at the counter"| IW
     ST -->|"Post goods and confirm pickup"| I
     IW -->|"Register households; upload notices;<br/>enter values, decide, search and audit"| I
@@ -93,7 +95,40 @@ flowchart TB
 
 ## API
 
-React talks to Django through REST and JSON under `/api/`. drf-spectacular generates the OpenAPI schema at `/api/schema/` (browsable docs at `/api/docs/`), and the frontend's TypeScript types are generated from it; CI fails when they're out of date. Conventions and the status of every endpoint: [api.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/03-design/api.md). Implemented: the endpoints behind every screen under "Built so far" below, including sign-in and the current account, invitations, partner applications, listing posting and pickup for stores, browsing and reserving for households, and the staff endpoints for households, walk-ins, notices, decisions, partners, stores, categories and the audit log.
+React talks to Django through REST and JSON under `/api/`. drf-spectacular generates the OpenAPI schema at `/api/schema/` (browsable docs at `/api/docs/`), and the frontend's TypeScript types are generated from it; CI fails when they're out of date. Conventions and the status of every endpoint: [api.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/03-design/api.md). Implemented: the endpoints behind every screen under "Built so far" below, including sign-in and the current account, invitations, partner applications, listing posting and pickup for stores, browsing and reserving for households (built and tested at API level; households can't sign in until US-93), and the staff endpoints for households, walk-ins, notices, decisions, partners, stores, categories and the audit log.
+
+## Where the architecture lives in the repository
+
+| Folder | What it holds |
+| --- | --- |
+| [`backend/iris`](https://github.com/B-A-D-R-SL/iris/tree/main/backend/iris) | The Django project: settings per environment, URLs, the API error handler, logging (`observability.py`), throttling, the staging readiness check and the release supervisor (`release.py`) |
+| [`backend/modules/*`](https://github.com/B-A-D-R-SL/iris/tree/main/backend/modules) | One Django app per business module. Inside each: `api/` (views and serializers), `services.py` (writes), `queries.py` (reads), `domain/` (pure rules), `models.py`, `migrations/`, `tests/` |
+| [`backend/adapters`](https://github.com/B-A-D-R-SL/iris/tree/main/backend/adapters) | Outside services behind interfaces: file storage, listing photos and email, each with a fake for tests |
+| [`frontend/src/app`](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/src/app) | App shell: providers, theme, routes per area, role guards, navigation |
+| [`frontend/src/areas`](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/src/areas) | Screens per user area: `public`, `household`, `store`, `staff` |
+| [`frontend/src/features`](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/src/features) | Data hooks and components per business module, shared between areas |
+| [`frontend/src/shared`](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/src/shared) | API client and generated types, auth, form fields and validators, translations, UI parts, the logger |
+| [`tools/`](https://github.com/B-A-D-R-SL/iris/tree/main/tools) | Not part of the app: the mock notice generator, the SET-19 notice-reading spike and the container smoke test |
+
+The module layers and allowed dependencies are on [[Component Diagram]]; import-linter enforces them in CI (contracts in [`backend/pyproject.toml`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/pyproject.toml)).
+
+## Non-CRUD flows in the code
+
+The flows with real business logic, beyond saving and showing records:
+
+| Flow | What it does | Code |
+| --- | --- | --- |
+| Eligibility engine | Compares household size and adult incomes with the versioned low-income thresholds (LICO) and returns the decision with the income, threshold and family size it used | [`eligibility/domain/eligibility.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/eligibility/domain/eligibility.py) `decide`; [`eligibility/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/eligibility/services.py) `decide_for_household` |
+| Walk-in approval with notices | Refuses a notice until consent is recorded and audits each notice; approval re-checks the file under a lock, sets its validity and queues a set-password invitation (the account is not yet linked to the household: US-93) | [`households/notice_services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/notice_services.py) `record_walk_in_notice`; [`households/approval_services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/approval_services.py) `approve_walk_in`; [`households/_approval.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/_approval.py) |
+| Duplicate detection | Finds open files that share a person or an address, rechecked under a lock so two intake workers can't submit the same one at once | [`households/queries.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/queries.py) `find_possible_duplicates`; [`households/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/services.py) `locked_duplicate_check` |
+| Suspension and reactivation | Changes the file status with a reason, cancels open reservations, writes an audit event and queues an email | [`households/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/services.py) `change_suspension` |
+| Reservation with concurrency | Checks the household is approved and under its limits, then takes stock with one conditional update so two households never get the last unit | [`reservations/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/reservations/services.py) `reserve`; [`listings/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/listings/services.py) `take_units` |
+| Pickup confirmation | Store staff scan or type the code; the pickup window is checked and the reservation is locked while it is confirmed | [`reservations/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/reservations/services.py) `confirm_pickup`; [`reservations/domain/pickup.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/reservations/domain/pickup.py); [`PickupScanner.tsx`](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/areas/store/components/PickupScanner.tsx) |
+| Listing posting | Checks the limits and the safety lists, processes the photo and stores it privately | [`listings/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/listings/services.py) `post_listing`; [`listings/domain/safety.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/listings/domain/safety.py); [`adapters/photos.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/adapters/photos.py) |
+| Partner onboarding and store deactivation | Application, decision and manager invitation; deactivating a store cancels its listings and their reservations | [`stores/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/stores/services.py) `approve_application`, `deactivate_store`; [`accounts/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/accounts/services.py) `create_invitation` |
+| Email delivery with retries | Emails are queued after the transaction commits; the worker sends them, retries temporary failures and cleans up old jobs | [`notifications/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/notifications/services.py) `send`; [`notifications/tasks.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/notifications/tasks.py) `EmailRetryStrategy`, `cleanup_email_jobs` |
+| Audit log | Validates each event's metadata before saving it, and records which staff member viewed which household | [`audit/services.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/audit/services.py) `record`, `record_household_views` |
+| Staff household search | Case- and accent-insensitive search matching the PostgreSQL indexes, limited to what the staff role may see | [`households/queries.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/queries.py) `search_for_staff`; [`households/search_expressions.py`](https://github.com/B-A-D-R-SL/iris/blob/main/backend/modules/households/search_expressions.py) |
 
 ## Key flows
 
@@ -128,4 +163,5 @@ Pickup-code lookup, partner-form storage and worker deployment are now decided a
 
 | Date | Change | Why |
 | --- | --- | --- |
+| 2026-11-17 | Household arrow dashed (no household can browse or reserve until US-93 #704 links its account); production and staging regions; added the repository map and the non-CRUD flows with code links | Release 1 audit: the page implied households could browse and reserve, and the rubric asks for code links |
 | 2026-11-16 | System context: staff upload the notices households show at the counter, and Azure is a staging target. Containers: the worker is built (email, cleanup, stalled-job recovery) and the browser reads photos through short-lived links; staging is a target, not yet active. API, open decisions and "Built so far" brought up to date; linked the new [[Class Diagram]] | [FIX-18 (#644)](https://github.com/B-A-D-R-SL/iris/issues/644): the page still described the state of early October (two modules built, health check only) |

@@ -14,13 +14,15 @@ The backend has 15 business modules in `backend/modules/`, each a Django app.
 | rules | RuleSetVersion | Versioned thresholds, limits and timing settings | Built |
 | categories | Category | Bilingual goods categories, food flag and default value | Built |
 | listings | Listing | Store offers, quantities, pickup windows, photos and safety checks | Built |
-| reservations | Reservation | Reserving, pickup confirmation and cancellation | Built |
+| reservations | Reservation | Reserving, pickup confirmation, and cancellation when a file is suspended or a store deactivated (a household can't cancel yet: US-43) | Built |
 | audit | AuditEvent | Action records without personal data, and the audit search | Built |
 | notifications | EmailLog | Queued email delivery and its outcomes | Built |
 | privacy | None | Shared check for sensitive details in free-text reasons; privacy-rights workflows later | Started |
 | priority | None | Household tiers, early access and strikes (US-50 to US-56) | Planned |
 | review | None | Staff review of files that automatic approval didn't settle (US-64 to US-68) | Planned |
 | reporting | None | Staff dashboards and exports (US-70 to US-72, US-83) | Planned |
+
+The three planned modules are registered in `INSTALLED_APPS` but contain only `apps.py` and a README: no models, services or endpoints.
 
 `backend/modules/common` isn't a business module: it holds the postal-code and phone-number clean-up that stores and households share. It has no tables and isn't registered as a Django app.
 
@@ -145,7 +147,7 @@ flowchart TB
     TASK --> ADP
 ```
 
-Only `notifications` has a `tasks.py` so far. A module adds the files it needs when its first story starts; the empty placeholders were removed in FIX-06.
+Only `notifications` has a `tasks.py` so far. A module adds the files it needs when its first story starts; the empty placeholder files inside built modules were removed in FIX-06.
 
 ## Adapters
 

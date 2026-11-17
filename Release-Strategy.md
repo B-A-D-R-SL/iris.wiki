@@ -1,8 +1,20 @@
 Iris reaches B.A.D.R. in stages, one per release. Release 2 and Release 3 dates and scope remain tentative.
 
-Reviewed: 15 November 2026.
+Reviewed: November 17, 2026.
+
+**Where Release 1 got to:** local development and CI only. The staging environment was designed and its deployment workflow merged, but staging was **not deployed** because the database could not be created on the student subscription ([[Deployment Plan]]). No stakeholder, alpha or beta deployment has happened yet.
 
 The dates below are delivery targets, not confirmed deployment dates.
+
+## Stages in the course's terms
+
+| Rubric stage | Iris stage | Where | Who | Reached? |
+| --- | --- | --- | --- | --- |
+| Test | Development and CI | Laptops with Docker Compose; GitHub Actions boots, migrates and smoke-tests the release image on every pull request | The team | Yes, since Iteration 1 |
+| Stakeholder demo | Staging | Azure staging, fictional data | The team showing B.A.D.R. | Not on staging. The team showed B.A.D.R. the application as it stood on November 2 and November 11, 2026 ([[Iteration 3 – Stakeholder Review]], [[Meeting Minutes]]), not a hosted build. Planned once staging can be created. |
+| Alpha | Staging used by B.A.D.R. staff | Azure staging, fictional data | B.A.D.R. intake workers and partner-store staff trying the workflows | Not yet; to happen on staging before the Release 2 pilot (no date set) |
+| Beta | Production pilot | Azure production, Canada East | B.A.D.R. and a small group of pilot households, after the privacy impact assessment is signed | Not yet; Release 2 target (February 5, 2027) |
+| Production | Acceptance and handover | Azure production, Canada East | B.A.D.R. on its own | Not yet; Release 3 target (April 13, 2027) |
 
 | Stage | Release / target date | Where | Who uses it | Data |
 | --- | --- | --- | --- | --- |
@@ -22,13 +34,13 @@ Release 1 focuses on:
 
 Households present their notices to staff; authorized staff upload the files and enter the values. Online household uploads, AI notice reading and automatic approval are future work.
 
-Browsing and reserving require an already linked, approved and unexpired household account. Linking newly invited walk-in accounts to their household files remains Release 2 work.
+Browsing and reserving require an already linked, approved and unexpired household account. Walk-in approval emails the household a set-password invitation, but nothing outside the tests links that account to the household yet, and the seed data creates no household accounts, so in a running instance no household can browse or reserve. Linking is US-93 ([#704](https://github.com/B-A-D-R-SL/iris/issues/704)), Release 2. There is no "my reservations" view and no cancel yet.
 
 Priority tiers, strikes, the full review queue, privacy-rights workflows and reporting are outside the active Release 1 workflows.
 
 ### Deployment status
 
-The release image and deployment workflow are implemented and merged. Live Azure activation and verification remain pending in the reviewed [SET-17 activation status](https://github.com/B-A-D-R-SL/iris/pull/700#issuecomment-6887009431).
+The release image and deployment workflow are implemented and merged. Staging was not deployed: no deployment run has executed and GitHub records no deployment. The reason is in the [SET-17 activation status](https://github.com/B-A-D-R-SL/iris/pull/700#issuecomment-6887009431).
 
 Staging uses one release container containing Django/Gunicorn, the built React application and a supervised Procrastinate worker. Deployment is disabled by default and requires explicit activation, successful CI for current `main`, and the configured Azure environment.
 
@@ -67,6 +79,6 @@ Release 3 tentatively adds reporting and, if time allows, needs matching, the re
 
 No real personal data enters Iris before B.A.D.R. signs the privacy impact assessment.
 
-Source: [project overview](https://github.com/B-A-D-R-SL/iris/blob/docs/SET-21-release-1-documentation-update/docs/01-project/overview.md#releases).
+Source: [project overview](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md#releases).
 
 How each deployment happens: [[Deployment Plan]].

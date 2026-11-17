@@ -5,19 +5,23 @@ Where Iris runs and the tooling around it. Frameworks and libraries are on [[Ext
 | Environment | Where | Status |
 | --- | --- | --- |
 | Local | Docker Compose on each laptop: backend, frontend, PostgreSQL 17, Azurite (file storage emulator) and Mailpit (email catcher) | In use ([README](https://github.com/B-A-D-R-SL/iris#getting-started-windowsmacoslinux)) |
-| Staging | Azure, Canada East | Release 1; not set up yet ([SET-17](https://github.com/B-A-D-R-SL/iris/issues/408)) |
-| Production | Azure, Canada East | A later release |
+| CI | GitHub Actions runners | In use: tests, lint, type checks, audits and a boot test of the release image on every pull request and push to `main` ([[Continuous Integration]]) |
+| Staging | Azure for Students subscription; region pending (only West US 2 and West US are allowed, and neither could create the database on November 14, 2026) | Code merged and [SET-17 #408](https://github.com/B-A-D-R-SL/iris/issues/408) closed; **not deployed** for Release 1. Deployment stays disabled until the database can be created ([[Deployment Plan]]) |
+| Production | Azure, Canada East, on B.A.D.R.'s subscription | Release 2 target (SET-24, [#415](https://github.com/B-A-D-R-SL/iris/issues/415)) |
 
-Hosting details: [[Deployment Infrastructure]].
+Hosting details: [[Deployment Infrastructure]]. Costs: [[Cloud Cost Estimation]].
 
 ## Outside services
 
 Reached only through adapters ([[Component Diagram]]):
 
-| Need | Staging | Locally and in tests |
+| Need | Staging (designed) | Locally and in tests |
 | --- | --- | --- |
 | File storage | Private Azure Blob Storage | Azurite, test fake |
-| Email | Azure Communication Services | Mailpit, test fake |
+| Email | Azure Communication Services, data stored in Canada | Mailpit, test fake |
+| Secrets | Azure Key Vault (exists, West US 2) | Git-ignored `backend/.env` |
+| Release image | GitHub Container Registry, `ghcr.io/b-a-d-r-sl/iris` | Built locally with Docker |
+| Deploy sign-in | GitHub OIDC to an Azure identity scoped to the web app | Not used |
 
 ## Logging
 
