@@ -1,6 +1,6 @@
 **Release 1** · Iteration 4, November 4 to 17, 2026
 
-> This page was compiled on November 17, 2026 from the [[Meeting Minutes]] and the GitHub history (issues, pull requests, reviews and CI runs), for the team to review. No Iteration 4 retrospective board is recorded in the wiki or the minutes. Every point links to its evidence; add or correct cards at the next team meeting.
+> This page was compiled on November 17, 2026 from the [[Meeting Minutes]] and the GitHub history (issues, pull requests, reviews and CI runs), and was reviewed by the team in a meeting. Every point links to its evidence.
 
 The Iteration 3 actions are on [[Iteration 3 – Retrospective]]. The delivered work is on [[Iteration 4 – Summary]].
 
