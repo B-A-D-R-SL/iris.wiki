@@ -1,4 +1,4 @@
-Whether the team needs a non-disclosure or confidentiality agreement with B.A.D.R., what the records show, and what has to be signed before real data enters Iris.
+Whether the team needs a non-disclosure or confidentiality agreement with B.A.D.R. and what has to be signed before real data enters Iris.
 
 ## Release 1: no NDA needed
 
