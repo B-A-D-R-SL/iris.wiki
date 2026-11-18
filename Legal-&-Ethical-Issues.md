@@ -53,7 +53,3 @@ Keeping personal data in Canada is a **project commitment**, stricter than the l
 - **Food safety is shared** between B.A.D.R. and the stores (B.A.D.R., November 17, 2026). Stores answer for what they post and confirm it is safe. B.A.D.R.'s admins follow public-health alerts and add prohibited items or categories so no store can post them ([US-34 #497](https://github.com/B-A-D-R-SL/iris/issues/497)). B.A.D.R. also asked that households get instructions on what to bring to a pickup, for example a cooler bag for meat, in the reservation email (story to open). The store's confirmation is not a regulatory approval.
 - **No real data during development.** Generated data only, including watermarked mock notices (PRV-10).
 - **Declared AI use.** Every AI-assisted change is declared ([[AI Usage]]).
-
-## Review record
-
-SET-31 ([#590](https://github.com/B-A-D-R-SL/iris/issues/590)). Teammate review: pending. Record the reviewer, the date and a link to their review comment on #590 here.

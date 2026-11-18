@@ -36,7 +36,3 @@ Iris holds the income documents of low-income households and decides who gets he
 ## How we review this page
 
 The team reviews the register at each iteration planning meeting. A risk goes down only with linked tests, a signed-off story or an approved B.A.D.R. decision; it goes up when new evidence shows more exposure.
-
-## Review record
-
-SET-31 ([#590](https://github.com/B-A-D-R-SL/iris/issues/590)). Teammate review: pending. Record the reviewer, the date and a link to their review comment on #590 here.

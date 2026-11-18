@@ -33,7 +33,3 @@ Feedback is collected through B.A.D.R., voluntarily, from people with different 
 ## In the team
 
 The team of ten works across modules in pairs, documents decisions in issues and ADRs, and reviews every pull request, so no part of Iris depends on one person ([[Rules]], [[Pull Request & Code Review Process]]). Examples and personas are reviewed for stereotypes. A reported barrier becomes an issue with an owner, not a one-off fix.
-
-## Review record
-
-SET-31 ([#590](https://github.com/B-A-D-R-SL/iris/issues/590)). Teammate review: pending. Record the reviewer, the date and a link to their review comment on #590 here.

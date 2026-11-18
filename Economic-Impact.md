@@ -75,7 +75,3 @@ The nonprofit credit covers hosting even at the larger size. Azure budget alerts
 - **Maintenance after April 2027 is B.A.D.R.'s decision.** B.A.D.R. is considering hiring a company to maintain and secure Iris once it is deployed; the discussion is ongoing (B.A.D.R., November 17, 2026). The credit pays for hosting, not for that work.
 - **The grant is not in question, only Microsoft's validation.** B.A.D.R. qualifies, but Microsoft refused its nonprofit validation four times without a reason. B.A.D.R., with @ammarranko's help, opened a second support case on November 14, 2026; it has been escalated and an answer is expected soon ([[Deployment Plan]]).
 - **Still to confirm once the grant is active:** its renewal date, who at B.A.D.R. receives the Azure billing alerts, and what happens if the grant ends.
-
-## Review record
-
-SET-31 ([#590](https://github.com/B-A-D-R-SL/iris/issues/590)). Teammate review: pending. Record the reviewer, the date and a link to their review comment on #590 here.

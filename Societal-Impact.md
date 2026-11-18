@@ -43,7 +43,3 @@ To agree with B.A.D.R. before the Release 2 pilot. Only totals are reported; no 
 | Can people challenge a decision? | Number of review requests and corrections after [US-77 #570](https://github.com/B-A-D-R-SL/iris/issues/570) |
 | Is staff work lighter? | Intake time before and after, from staff |
 | What was redistributed? | Units picked up and their estimated value ([[Economic Impact]]) |
-
-## Review record
-
-SET-31 ([#590](https://github.com/B-A-D-R-SL/iris/issues/590)). Teammate review: pending. Record the reviewer, the date and a link to their review comment on #590 here.
