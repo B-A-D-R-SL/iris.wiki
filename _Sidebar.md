@@ -30,6 +30,7 @@
 - [[User Consent]]
 - [[End-User License Agreement]]
 - [[Legal & Ethical Issues]]
+- [[Societal Impact]]
 - [[Diversity Statement]]
 - [[Accessibility]]
 - [[Privacy & Data Protection]]
