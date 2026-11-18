@@ -2,8 +2,7 @@
 
 **Goal:** a light iteration. Link walk-in households to their accounts so they can browse and reserve (US-93), fix one small walk-in issue (FIX-27), and close the loose ends left from Release 1. The larger Release 2 work (testing, security, online registration and the usability pilot) is planned for Iteration 7, December 16, 2026 to January 19, 2027, the longest iteration of the release ([Iteration 5 milestone](https://github.com/B-A-D-R-SL/iris/milestone/35)).
 
-This plan was written on November 17, 2026 from the milestone, the open issues, [[Iteration 4 – Retrospective]] and [[Iteration 4 – Stakeholder Review]]. The team confirms it and assigns owners at the Iteration 5 planning meeting.
-
+This plan was written on November 17, 2026 from the milestone, the open issues, [[Iteration 4 – Retrospective]] and [[Iteration 4 – Stakeholder Review]]. 
 ## In the milestone
 
 Points, priority, risk and suggested owner come from each issue.
