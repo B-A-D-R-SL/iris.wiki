@@ -35,4 +35,4 @@ B.A.D.R. gave the team $1,000 in gift cards, $100 for each team member, to help 
 
 ## Sign-off
 
-The 8 Iteration 3 user stories were approved by B.A.D.R., recorded by the team on November 17, 2026: [[Iteration 3 – Sign-Off]]. The follow-up meeting took place on November 11 ([[Iteration 4 – Stakeholder Review]]).
+The 8 Iteration 3 user stories were approved verbally by B.A.D.R. at the November 11, 2026 meeting: [[Iteration 3 – Sign-Off]]. The follow-up meeting took place on November 11 ([[Iteration 4 – Stakeholder Review]]).

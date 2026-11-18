@@ -13,4 +13,4 @@ No meeting with B.A.D.R. is recorded in this window. The team's minutes for Octo
 
 ## Sign-off
 
-US-11 and the Iteration 2 setup work were approved by B.A.D.R., recorded by the team on November 17, 2026: [[Iteration 2 – Sign-Off]].
+US-11 and the Iteration 2 setup work were approved verbally by B.A.D.R. at the November 11, 2026 meeting: [[Iteration 2 – Sign-Off]].

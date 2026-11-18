@@ -9,7 +9,7 @@ AI usage record for the course rubric ("Responsible use of AI-generated code"); 
 | 1 | Ended Oct 6 | 0 (planning only) | Not applicable | Claude (Anthropic) | [[Iteration 1 – AI Usage]] |
 | 2 | Oct 7 to 20 | 10 | 50% or more: 10 | ChatGPT: 7; Claude Code: 3; OpenAI Codex: 2 | [[Iteration 2 – AI Usage]] |
 | 3 | Oct 21 to Nov 3 | 12 | 50% or more: 12 | Claude Code: 8; ChatGPT: 6; OpenAI Codex: 2 | [[Iteration 3 – AI Usage]] |
-| 4 | Nov 4 to 17 | 45 (1 with an open pull request, [#620](https://github.com/B-A-D-R-SL/iris/pull/620)) | 50% or more: 45 | Claude Code: 28; OpenAI Codex: 14; ChatGPT: 5 | [[Iteration 4 – AI Usage]] |
+| 4 | Nov 4 to 17 | 45 (1 whose pull request, [#620](https://github.com/B-A-D-R-SL/iris/pull/620), was closed; its pages are in the wiki) | 50% or more: 45 | Claude Code: 28; OpenAI Codex: 14; ChatGPT: 5 | [[Iteration 4 – AI Usage]] |
 | 5 | Nov 18 to Dec 1 | Starts November 18 | | | [[Iteration 5 – AI Usage]] |
 | **Release 1** | | **67** | 50% or more: 67 | Claude Code: 39; ChatGPT: 18; OpenAI Codex: 18 | |
 

@@ -37,7 +37,7 @@ The team estimates every story and setup/fix task with an "Ideal time" in the is
 | Code review, wiki and reports not in issues | | 109.3 | Assumption: 20% of tracked work |
 | **Total** | | **767.8, rounded to 768** | |
 
-Three Release 1 issues still open on November 17 (FIX-32 #739, FIX-33 #740, SET-31 #590, 14 hours together) are left out. "Ideal time" is uninterrupted time, so real effort was probably higher; the 20% allowance covers only part of that.
+Three Release 1 issues that closed late on November 17 (FIX-32 #739, FIX-33 #740, SET-31 #590, 14 hours together) are left out: the hours were counted before they closed. "Ideal time" is uninterrupted time, so real effort was probably higher; the 20% allowance covers only part of that.
 
 ### Rates
 

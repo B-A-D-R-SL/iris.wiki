@@ -1,6 +1,6 @@
 **Release 1** · Iteration 1, ended October 6, 2026
 
-The Iteration 1 planning deliverables were approved by B.A.D.R., recorded by the team on November 17, 2026. This page is the record of the approval. What B.A.D.R. took part in during Iteration 1 is on [[Iteration 1 – Stakeholder Review]].
+The Iteration 1 planning deliverables were approved verbally by B.A.D.R. at the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026), where the team went through all the user stories. There is no written sign-off; this page, written on November 17, 2026, is the record of the approval. What B.A.D.R. took part in during Iteration 1 is on [[Iteration 1 – Stakeholder Review]].
 
 Iteration 1 delivered no code and no user stories, so there is no `signed-off` label to add.
 

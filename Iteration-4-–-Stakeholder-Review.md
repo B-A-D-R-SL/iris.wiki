@@ -23,7 +23,7 @@ The minutes record these points as discussed. The status column says what is bui
 | Stores can change reservations | Stores confirm pickups ([US-44](https://github.com/B-A-D-R-SL/iris/issues/520)); there is no screen for a store to change a reservation |
 | Staff review files, see creation and update dates, validate statuses | Built for walk-in files ([US-17](https://github.com/B-A-D-R-SL/iris/issues/461), [US-18](https://github.com/B-A-D-R-SL/iris/issues/466), [US-32](https://github.com/B-A-D-R-SL/iris/issues/487), [US-63](https://github.com/B-A-D-R-SL/iris/issues/551)) |
 | Automated annual renewal reminder emails | The email system ([US-57](https://github.com/B-A-D-R-SL/iris/issues/538)) has an expiry reminder template; reminders on a schedule are later work |
-| Automated SMS notifications | Not built. SMS is listed as "Won't" on [[Functional Requirements]] |
+| Automated SMS notifications | Not built. Opened as [US-94 #747](https://github.com/B-A-D-R-SL/iris/issues/747), not scheduled yet |
 | Advanced rules, automated messages and final visuals targeted for February | Matches the Release 2 date, February 5, 2027 ([[Release 2 Overview]]) |
 
 The SMS line in the minutes describes something that does not exist yet; the table above is the accurate status.
@@ -32,10 +32,10 @@ The SMS line in the minutes describes something that does not exist yet; the tab
 
 | Request | Issue | Decision |
 | --- | --- | --- |
-| SMS notifications | None yet | SMS stays out of scope for Release 1 and is "Won't" on [[Functional Requirements]]. The team will open an issue, weigh the cost of an SMS provider against email, and record the decision at the Iteration 5 planning meeting ([[Iteration 5 – Plan]]). |
-| City of Montréal and City of Saint-Léonard acknowledgement, partner logos | None yet | Ammar said in the meeting that a partners and sponsors section can show these logos and the participating stores. The team will open an issue in Iteration 5 ([[Iteration 5 – Plan]]); the logos and permission to use them have to come from B.A.D.R. |
+| SMS notifications | [US-94 #747](https://github.com/B-A-D-R-SL/iris/issues/747) | Not in Release 1. Opened on November 17, 2026 as a "Could" story; its acceptance criteria cover consent, the provider and its cost. Not scheduled yet. |
+| City of Montréal and City of Saint-Léonard acknowledgement, partner logos | [US-95 #748](https://github.com/B-A-D-R-SL/iris/issues/748) | Ammar said in the meeting that a partners and sponsors section can show these logos and the participating stores. Opened on November 17, 2026 as a "Should" story; not scheduled yet. The logos and permission to use them come from B.A.D.R. ([[Copyright & IP]]). |
 | Follow-up meeting when more is ready | None | Iteration 5 review by December 1, 2026 ([[Iteration 5 – Plan]]); the Release 2 rules, messages and visuals are reviewed in February 2027. |
 
 ## Sign-off
 
-The 11 Iteration 4 user stories were approved by B.A.D.R., recorded by the team on November 17, 2026. The table of stories, pull requests and labels is on [[Iteration 4 – Sign-Off]]. Earlier iterations: [[Iteration 3 – Sign-Off]], [[Iteration 2 – Sign-Off]], [[Iteration 1 – Sign-Off]].
+The 11 Iteration 4 user stories were approved verbally by B.A.D.R. at the November 11, 2026 meeting, where the team went through all the user stories. The table of stories, pull requests and labels is on [[Iteration 4 – Sign-Off]]. Earlier iterations: [[Iteration 3 – Sign-Off]], [[Iteration 2 – Sign-Off]], [[Iteration 1 – Sign-Off]].

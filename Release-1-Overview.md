@@ -43,7 +43,7 @@ Later releases: online registration with AI reading and automatic approval, prio
 
 ## Stories
 
-Release 1 delivered 20 user stories: 1 in Iteration 2, 8 in Iteration 3 and 11 in Iteration 4. All 20 are closed with code on `main`, were approved by B.A.D.R. (recorded by the team on November 17, 2026), and carry the `signed-off` label. The full backlog is on [[User Stories]].
+Release 1 delivered 20 user stories: 1 in Iteration 2, 8 in Iteration 3 and 11 in Iteration 4. All 20 are closed with code on `main`, were approved verbally by B.A.D.R. at the November 11, 2026 meeting, where the team went through all the user stories, and carry the `signed-off` label. The full backlog is on [[User Stories]].
 
 ## Known limitations
 

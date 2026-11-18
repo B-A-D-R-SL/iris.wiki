@@ -1,6 +1,6 @@
 **Release 1** · Iteration 2, October 7 to 20, 2026
 
-The Iteration 2 deliverables were approved by B.A.D.R., recorded by the team on November 17, 2026. No B.A.D.R. review of this iteration is recorded at the time ([[Iteration 2 – Stakeholder Review]]); this page is the record of the approval.
+The Iteration 2 deliverables were approved verbally by B.A.D.R. at the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026), where the team went through all the user stories. No B.A.D.R. review of this iteration is recorded at the time ([[Iteration 2 – Stakeholder Review]]). There is no written sign-off; this page, written on November 17, 2026, is the record of the approval.
 
 ## User story
 

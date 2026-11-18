@@ -1,6 +1,6 @@
 **Release 1** · Iteration 3, October 21 to November 3, 2026
 
-The 8 user stories of Iteration 3 were approved by B.A.D.R., recorded by the team on November 17, 2026. The November 2 check-in ([[Iteration 3 – Stakeholder Review]]) was informal and gave no sign-off; this page is the record of the approval.
+The 8 user stories of Iteration 3 were approved verbally by B.A.D.R. at the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026), where the team went through all the user stories. The November 2 check-in ([[Iteration 3 – Stakeholder Review]]) was informal and gave no sign-off. There is no written sign-off; this page, written on November 17, 2026, is the record of the approval.
 
 How sign-off works is described on [[Acceptance Criteria]].
 

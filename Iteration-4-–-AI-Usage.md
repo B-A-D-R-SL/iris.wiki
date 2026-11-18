@@ -20,7 +20,7 @@ longer record are collapsed under each entry.
 | [US-57 Email system and core emails](#us-57-email-system-and-core-emails) | @leonlolleonlol | OpenAI Codex | 50% or more | [#697](https://github.com/B-A-D-R-SL/iris/pull/697) |
 | [US-63 Find a household](#us-63-find-a-household) | @markantoun0 | ChatGPT (OpenAI) | 50% or more | [#662](https://github.com/B-A-D-R-SL/iris/pull/662) |
 | [SET-17 Azure staging environment and deploy workflow](#set-17-azure-staging-environment-and-deploy-workflow) | @DaniK1001 | OpenAI Codex | 50% or more | [#700](https://github.com/B-A-D-R-SL/iris/pull/700) |
-| [SET-31 Project wiki: professional and context pages](#set-31-project-wiki-professional-and-context-pages) | @Reuven01 | ChatGPT (OpenAI), OpenAI Codex | 50% or more | [#620](https://github.com/B-A-D-R-SL/iris/pull/620) (open) |
+| [SET-31 Project wiki: professional and context pages](#set-31-project-wiki-professional-and-context-pages) | @Reuven01 | ChatGPT (OpenAI), OpenAI Codex | 50% or more | [#620](https://github.com/B-A-D-R-SL/iris/pull/620) (closed without merging; the pages were published in the wiki on November 17, 2026) |
 | [SET-33 Colour prototypes for every Release 1 screen](#set-33-colour-prototypes-for-every-release-1-screen) | @Lemonada10 | Claude Code (Anthropic) | 50% or more | [#668](https://github.com/B-A-D-R-SL/iris/pull/668) |
 | [SET-34 Apply the colour palette in the app](#set-34-apply-the-colour-palette-in-the-app) | @Reuven01 | OpenAI Codex | 50% or more | [#671](https://github.com/B-A-D-R-SL/iris/pull/671) |
 | [SET-35 create-pr skill for opening pull requests](#set-35-create-pr-skill-for-opening-pull-requests) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#693](https://github.com/B-A-D-R-SL/iris/pull/693) |
@@ -1286,9 +1286,9 @@ longer record are collapsed under each entry.
 
 ### SET-31 Project wiki: professional and context pages
 
-**Story** [#590](https://github.com/B-A-D-R-SL/iris/issues/590) · **Pull request** [#620](https://github.com/B-A-D-R-SL/iris/pull/620) (open) · **Directed by** @Reuven01 · **AI tool** ChatGPT (OpenAI), OpenAI Codex · **Level** 50% or more AI-generated
+**Story** [#590](https://github.com/B-A-D-R-SL/iris/issues/590) · **Pull request** [#620](https://github.com/B-A-D-R-SL/iris/pull/620) (closed without merging; the pages were published in the wiki on November 17, 2026) · **Directed by** @Reuven01 · **AI tool** ChatGPT (OpenAI), OpenAI Codex · **Level** 50% or more AI-generated
 
-**What AI helped with.** Proposed and still in progress: pull request [#620](https://github.com/B-A-D-R-SL/iris/pull/620) is open. Reuven selected [#590](https://github.com/B-A-D-R-SL/iris/issues/590) and directed the work around the team's existing requirements, documentation and wiki. ChatGPT (OpenAI) and OpenAI Codex organized, expanded and polished that material across five wiki page drafts, drafted new prose, and proposed an illustrative consultant-cost model and risk follow-ups for review. The project ideas, scope, privacy commitments and policy decisions came from the team.
+**What AI helped with.** Pull request [#620](https://github.com/B-A-D-R-SL/iris/pull/620) was closed without merging on November 17, 2026; @ammarranko published the pages directly in the wiki (commits `8b71daa`, `f81bc88`). This entry covers the drafts made in #620. Reuven selected [#590](https://github.com/B-A-D-R-SL/iris/issues/590) and directed the work around the team's existing requirements, documentation and wiki. ChatGPT (OpenAI) and OpenAI Codex organized, expanded and polished that material across five wiki page drafts, drafted new prose, and proposed an illustrative consultant-cost model and risk follow-ups for review. The project ideas, scope, privacy commitments and policy decisions came from the team.
 
 **How we verified it**
 

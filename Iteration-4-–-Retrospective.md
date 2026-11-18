@@ -28,7 +28,7 @@ The Iteration 3 actions are on [[Iteration 3 – Retrospective]]. The delivered 
 | Sign-off was recorded late. The November 10 minutes planned a document of all user stories for the sponsor to sign. Ten `signed-off` labels were added on November 14 with no record behind them; the B.A.D.R. approval and the other ten labels were recorded on November 17. | [[Iteration 4 – Sign-Off]] |
 | Meeting records are thin. The minutes have no attendee lists, and there are no minutes between November 3 and November 10, although weekly meetings were agreed on October 5. | [[Meeting Minutes]] |
 | The time-to-post usability check was not run. Its task (#496) was closed on October 30 when the protocol was ready, but the results section of `docs/usability/time-to-post.md` is still empty. | [[Pilot Usability Testing]] |
-| B.A.D.R.'s November 11 requests (SMS notifications, a partner and funder logo section) were recorded in the minutes but not turned into issues during the iteration. | [[Iteration 4 – Stakeholder Review]] |
+| B.A.D.R.'s November 11 requests (SMS notifications, a partner and funder logo section) were recorded in the minutes but not turned into issues during the iteration; they were opened on November 17 as [US-94 #747](https://github.com/B-A-D-R-SL/iris/issues/747) and [US-95 #748](https://github.com/B-A-D-R-SL/iris/issues/748). | [[Iteration 4 – Stakeholder Review]] |
 
 ## Actions for Iteration 5
 

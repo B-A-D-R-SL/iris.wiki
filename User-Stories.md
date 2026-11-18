@@ -15,9 +15,9 @@ Each story is one issue titled `[US-xx]`, with:
 
 ## Numbers
 
-93 stories: 68 Must, 21 Should and 4 Could. The breakdown by feature area is on [[Functional Requirements]].
+95 stories: 68 Must, 22 Should and 5 Could. The breakdown by feature area is on [[Functional Requirements]].
 
-20 are planned for Release 1 (due November 17, 2026): 1 in Iteration 2, 8 in Iteration 3 and 11 in Iteration 4. Of the other 73, one is scheduled so far ([US-93](https://github.com/B-A-D-R-SL/iris/issues/704), Iteration 5, Release 2); we plan the rest at each iteration planning meeting.
+20 are planned for Release 1 (due November 17, 2026): 1 in Iteration 2, 8 in Iteration 3 and 11 in Iteration 4. Of the other 75, one is scheduled so far ([US-93](https://github.com/B-A-D-R-SL/iris/issues/704), Iteration 5, Release 2); we plan the rest at each iteration planning meeting.
 
 ## Example
 

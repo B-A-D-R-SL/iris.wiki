@@ -1,6 +1,6 @@
 **Release 1** · Iteration 4, November 4 to 17, 2026
 
-The 11 user stories of Iteration 4 were approved by B.A.D.R., recorded by the team on November 17, 2026. B.A.D.R. saw the application at the November 11 meeting ([[Iteration 4 – Stakeholder Review]]); this page is the record of the approval.
+The 11 user stories of Iteration 4 were approved verbally by B.A.D.R. at the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026), where the team showed the application and went through all the user stories ([[Iteration 4 – Stakeholder Review]]). There is no written sign-off; this page, written on November 17, 2026, is the record of the approval.
 
 How sign-off works is described on [[Acceptance Criteria]]: each story's acceptance criteria are listed in its issue, and the approval is recorded with the `signed-off` label.
 

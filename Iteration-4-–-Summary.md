@@ -29,11 +29,12 @@ Points come from each issue. Owners are the issue's assignees. Sub-tasks (`T-xx`
 | --- | --- | --- | --- |
 | [SET-17 Azure staging environment and deploy workflow](https://github.com/B-A-D-R-SL/iris/issues/408) | 5 | @ammarranko, @DaniK1001 | [#700](https://github.com/B-A-D-R-SL/iris/pull/700) |
 | [SET-21 Release 1 documentation update](https://github.com/B-A-D-R-SL/iris/issues/412) | 2 | @markantoun0 | [#722](https://github.com/B-A-D-R-SL/iris/pull/722) |
+| [SET-31 Project wiki: professional and context pages](https://github.com/B-A-D-R-SL/iris/issues/590) | 2 | @Reuven01, @ammarranko | Wiki only (revisions `8b71daa`, `f81bc88`; #620 closed without merging) |
 | [SET-33 Colour prototypes for every Release 1 screen](https://github.com/B-A-D-R-SL/iris/issues/651) | 8 | @Anthony4044, @Lemonada10 | [#668](https://github.com/B-A-D-R-SL/iris/pull/668) |
 | [SET-34 Apply the colour palette in the app](https://github.com/B-A-D-R-SL/iris/issues/652) | 3 | @Reuven01 | [#671](https://github.com/B-A-D-R-SL/iris/pull/671) |
 | [SET-35 create-pr skill for opening pull requests](https://github.com/B-A-D-R-SL/iris/issues/692) | 2 | @MassPaol, @RyanCheung03 | [#693](https://github.com/B-A-D-R-SL/iris/pull/693) |
 | [SET-36 Move the AI usage record to the wiki](https://github.com/B-A-D-R-SL/iris/issues/718) | 2 | @MassPaol | [#719](https://github.com/B-A-D-R-SL/iris/pull/719) |
-| **Setup** | **22** | | |
+| **Setup** | **24** | | |
 
 SET-17 merged the deployment workflow and infrastructure code, but staging is not deployed: the Azure subscription could not create the database in an allowed region. See [[Deployment Plan]].
 
@@ -75,14 +76,14 @@ SET-17 merged the deployment workflow and infrastructure code, but staging is no
 | [FIX-34 Describe the admin merge bypass and the AI_USAGE.md tools list in the contributor docs](https://github.com/B-A-D-R-SL/iris/issues/743) | 1 | @MassPaol | [#744](https://github.com/B-A-D-R-SL/iris/pull/744) |
 | **Fixes** | **70** | | |
 
-**Total closed: 49 items, 135 points.**
+**Total closed: 50 items, 137 points.**
 
-Still open in the milestone on November 17, 2026: [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) (2 points). The `[LLL]` learning issues in the milestone carry no points. FIX-27 is planned for Iteration 5 and FIX-28 for Iteration 7 ([[Iteration 5 – Plan]]).
+Every item with points in the milestone is closed. The `[LLL]` learning issues in the milestone carry no points. FIX-27 is planned for Iteration 5 and FIX-28 for Iteration 7 ([[Iteration 5 – Plan]]).
 
 ## In numbers
 
 - 54 pull requests merged between November 4 and 17, 2026. Two of them, [#622](https://github.com/B-A-D-R-SL/iris/pull/622) and [#649](https://github.com/B-A-D-R-SL/iris/pull/649), closed Iteration 3 items on November 4; the other 52 belong to this iteration.
-- 135 of 137 planned points closed (99%). All 11 user stories closed with code on `main` (43 of 43 story points).
+- 137 of 137 planned points closed (100%). All 11 user stories closed with code on `main` (43 of 43 story points).
 - 4,405 automated tests passing in [CI run 43783513530](https://github.com/B-A-D-R-SL/iris/actions/runs/43783513530) on `main` (commit [`c13fc04`](https://github.com/B-A-D-R-SL/iris/commit/c13fc0482d48aa13e17c4f97455cf3207e09b905), November 16, 2026, 00:58 UTC): 3,415 backend, 981 frontend and 9 API generation ([[Iteration 4 – Unit Testing]]).
 - Coverage in that run: backend 96.71% (minimum 70%), frontend statements 94.93% ([[Iteration 4 – Test Code Coverage]] has the November 15 snapshot and SonarQube figures).
 - Velocity: 36 points in Iteration 2, 49 in Iteration 3, 135 in Iteration 4. Most of the increase is the 32 small FIX tasks (70 points).
