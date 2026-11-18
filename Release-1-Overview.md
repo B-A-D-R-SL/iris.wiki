@@ -1,5 +1,7 @@
 **Due:** November 17, 2026 (end of Iteration 4)
 
+**Released:** November 17, 2026: tag `Release1` on commit [`96ecb2e`](https://github.com/B-A-D-R-SL/iris/commit/96ecb2ea67d5b98e628062fd6df56bd5ac0777b4) ([release notes](https://github.com/B-A-D-R-SL/iris/releases/tag/Release1)). Not deployed: see [[Deployment Records]].
+
 ## What B.A.D.R. gets
 
 Partners apply and admins review them; admins edit or deactivate stores; staff register walk-in households, record their notices of assessment and approve them, with duplicate checks, suspension and household search; stores post listings and confirm pickups by scan or code; the platform sends email and keeps an audit log.

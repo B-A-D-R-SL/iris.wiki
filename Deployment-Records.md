@@ -25,3 +25,11 @@ A merged pull request, a closed issue or a delivery date does not count as a dep
 | Date | Environment | Version | Run | By | Outcome | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
 | None yet | | | | | | |
+
+## Releases
+
+Each tagged release and whether it was deployed. The full record is in the release notes.
+
+| Release | Tag and commit | Date | Environment | Outcome |
+| --- | --- | --- | --- | --- |
+| [Release 1](https://github.com/B-A-D-R-SL/iris/releases/tag/Release1) | `Release1`, [`96ecb2e`](https://github.com/B-A-D-R-SL/iris/commit/96ecb2ea67d5b98e628062fd6df56bd5ac0777b4) | November 17, 2026 | Azure staging | Not deployed: the deployment workflow is not enabled, so its run for this commit was skipped ([run 44182631323](https://github.com/B-A-D-R-SL/iris/actions/runs/44182631323)). The release image was built and booted in CI ([run 44180239445](https://github.com/B-A-D-R-SL/iris/actions/runs/44180239445)), and the stack runs locally with Docker Compose. |
