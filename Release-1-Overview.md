@@ -8,14 +8,14 @@ Households browsing and reserving (US-36, US-41) is implemented and tested throu
 
 ## Where it runs
 
-Staging is **not deployed** for Release 1. The deployment workflow and the infrastructure code are merged ([SET-17](https://github.com/B-A-D-R-SL/iris/issues/408), [#700](https://github.com/B-A-D-R-SL/iris/pull/700)), but the Azure student subscription could not create the PostgreSQL server in any region both Azure policies allow, so deployment stays switched off. The team has asked Microsoft for access to a nonprofit Azure credit instead ([[Deployment Plan]]).
+Staging is **not deployed** for Release 1. The deployment workflow and the infrastructure code are merged ([SET-17](https://github.com/B-A-D-R-SL/iris/issues/408), [#700](https://github.com/B-A-D-R-SL/iris/pull/700)), but the Azure student subscription could not create the PostgreSQL server in any region both Azure policies allow, so deployment stays switched off. B.A.D.R., with the help of @ammarranko, has opened a case with Microsoft to receive its nonprofit Azure grant, so that staging can run on B.A.D.R.'s own subscription; on November 17, 2026 Microsoft had not replied ([[Deployment Plan]]).
 
 What was exercised instead:
 
 - **Release image in CI.** On every pull request and every push to `main`, CI builds the root `Dockerfile`, boots it against an isolated PostgreSQL, runs the migrations and the seed, and checks `/api/ready/` ([release-image.yml](https://github.com/B-A-D-R-SL/iris/blob/main/.github/workflows/release-image.yml)).
 - **Local Docker Compose.** The full stack (backend, worker, frontend, PostgreSQL, Azurite and Mailpit) runs locally; CI also boots the Compose images and runs smoke tests in them.
 
-In Iteration 5 the team follows up on the Azure subscription; staging is deployed as soon as it is active ([[Iteration 5 – Plan]]). Deployments will be recorded on [[Deployment Records]].
+In Iteration 5 the team follows up on the Microsoft case, and an answer is expected very soon. Only if the grant is delayed much longer does the team discuss a worst-case fallback on the student subscription ([[Iteration 5 – Plan]]). Deployments will be recorded on [[Deployment Records]].
 
 ## In scope
 

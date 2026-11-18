@@ -6,7 +6,7 @@ Where Iris runs and the tooling around it. Frameworks and libraries are on [[Ext
 | --- | --- | --- |
 | Local | Docker Compose on each laptop: backend, frontend, PostgreSQL 17, Azurite (file storage emulator) and Mailpit (email catcher) | In use ([README](https://github.com/B-A-D-R-SL/iris#getting-started-windowsmacoslinux)) |
 | CI | GitHub Actions runners | In use: tests, lint, type checks, audits and a boot test of the release image on every pull request and push to `main` ([[Continuous Integration]]) |
-| Staging | Azure for Students subscription; region pending (only West US 2 and West US are allowed, and neither could create the database on November 14, 2026) | Code merged and [SET-17 #408](https://github.com/B-A-D-R-SL/iris/issues/408) closed; **not deployed** for Release 1. Deployment stays disabled until the database can be created ([[Deployment Plan]]) |
+| Staging | Goal: B.A.D.R.'s subscription in Canada East, once its Microsoft grant comes through. Azure for Students is blocked; the worst-case fallback, to be discussed, is a larger paid database on it; region pending (the student subscription allows only West US 2 and West US, and neither could create the database on November 14, 2026) | Code merged and [SET-17 #408](https://github.com/B-A-D-R-SL/iris/issues/408) closed; **not deployed** for Release 1. Deployment stays disabled until the database can be created ([[Deployment Plan]]) |
 | Production | Azure, Canada East, on B.A.D.R.'s subscription | Release 2 target (SET-24, [#415](https://github.com/B-A-D-R-SL/iris/issues/415)) |
 
 Hosting details: [[Deployment Infrastructure]]. Costs: [[Cloud Cost Estimation]].

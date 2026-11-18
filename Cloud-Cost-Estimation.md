@@ -41,7 +41,7 @@ Not in the staging design, so not priced for staging: Azure Container Registry, 
 
 ## Staging
 
-**Region:** pending. The student subscription allows only West US 2 and West US, and on November 14, 2026 neither could create the B1ms database ([staging setup](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/azure-staging.md#subscription-and-region)). Both West US 2 and Canada East (where staging would be rebuilt on B.A.D.R.'s subscription) are shown. West US has no separate column; its prices were not checked.
+**Region:** pending. The student subscription allows only West US 2 and West US, and on November 14, 2026 neither could create the B1ms database ([staging setup](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/azure-staging.md#subscription-and-region)). Both West US 2 and Canada East (where staging goes on B.A.D.R.'s subscription once its Microsoft grant comes through) are shown. West US has no separate column; its prices were not checked.
 
 Volume assumptions: 5 GB of files, 10,000 writes and 100,000 reads a month; 1,000 emails of about 50 KB; 100,000 Key Vault reads.
 
