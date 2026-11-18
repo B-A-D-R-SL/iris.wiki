@@ -1,4 +1,4 @@
-**Status: not run in Release 1.** The protocol and the timing tools are ready, but no session has taken place and no results exist. The pilot is planned for Iteration 5, by December 1, 2026 ([[Iteration 5 – Plan]]).
+**Status: not run in Release 1.** The protocol and the timing tools are ready, but no session has taken place and no results exist. The pilot is planned for Iteration 7 (December 16, 2026 to January 19, 2027), by January 19, 2027 ([[Iteration 5 – Plan]] lists it under the work moved to later iterations).
 
 The full protocol is in the repository: [`docs/usability/time-to-post.md`](https://github.com/B-A-D-R-SL/iris/blob/main/docs/usability/time-to-post.md). This page summarises it.
 
@@ -36,10 +36,10 @@ The timing rules and the preview API have unit tests ([`frontend/scripts/usabili
 ## Limitations
 
 - A desktop browser's phone view, not a real phone: mouse and physical keyboard instead of a thumb and an on-screen keyboard. A real phone may be slower.
-- The protocol was written before sign-in existed, so it uses a preview API that answers instantly and saves nothing. Sign-in and posting are now on `main`; at the Iteration 5 planning meeting the team decides whether to keep the preview API or run the sessions against the local Docker Compose stack with a seeded store account.
+- The protocol was written before sign-in existed, so it uses a preview API that answers instantly and saves nothing. Sign-in and posting are now on `main`; at the Iteration 7 planning meeting the team decides whether to keep the preview API or run the sessions against the local Docker Compose stack with a seeded store account.
 - Three people who are not store staff: enough for the acceptance criterion, not for statistics.
 
 ## History
 
 - October 30, 2026: protocol and tools prepared; [T-05.33.5 #496](https://github.com/B-A-D-R-SL/iris/issues/496) closed. The sessions planned for October 30 to November 1 did not take place.
-- Iteration 5: sessions to run and results to fill in, here and in the repository document.
+- Iteration 7: sessions to run and results to fill in, here and in the repository document.

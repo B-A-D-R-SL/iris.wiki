@@ -34,12 +34,12 @@ The Iteration 3 actions are on [[Iteration 3 – Retrospective]]. The delivered 
 
 | Action | Owner | Due |
 | --- | --- | --- |
-| Get staging running (subscription, region and database decided), run the first deployment and record it on [[Deployment Records]] | @ammarranko, @DaniK1001 (SET-17 owners) | December 1, 2026 |
+| Follow up with Microsoft on the Azure subscription; once it is active, decide region and database, run the first staging deployment and record it on [[Deployment Records]] | @ammarranko, @DaniK1001 (SET-17 owners) | Follow-up by December 1, 2026; deployment once the subscription is active |
 | Link walk-in households to their accounts (US-93), then demonstrate browse, reserve and pickup end to end on `main` before closing the story | @MassPaol | December 1, 2026 |
 | Before closing any story, check the whole flow works on `main`, not only the pull request's tests | Whole team | Every story |
 | A teammate approves again after the last push; CodeRabbit's approval does not replace the human review | Whole team | From November 18, 2026 |
-| Run the time-to-post pilot with three participants and fill in the results | To assign at the Iteration 5 planning meeting | December 1, 2026 |
-| Schedule the end-to-end harness (SET-20 #411) and decide on the load test (SET-26 #417) | Iteration 5 planning meeting | November 2026 |
+| Run the time-to-post pilot with three participants and fill in the results | To assign at the Iteration 7 planning meeting | January 19, 2027 |
+| Build the end-to-end harness (SET-20 #411) and decide on the load test (SET-26 #417); both are planned for Iteration 7 on [[Iteration 5 – Plan]] | Owners chosen at the Iteration 7 planning meeting | January 19, 2027 |
 | Write minutes for every weekly meeting, with attendees | Note-taker of each meeting | Every meeting |
 | Open issues for B.A.D.R.'s November 11 requests and record the decision on each | Iteration 5 planning meeting | November 2026 |
 | Hold the Iteration 5 stakeholder review and record its sign-off on the day | @ammarranko (B.A.D.R. contact in Iteration 3) | December 1, 2026 |

@@ -15,7 +15,7 @@ What was exercised instead:
 - **Release image in CI.** On every pull request and every push to `main`, CI builds the root `Dockerfile`, boots it against an isolated PostgreSQL, runs the migrations and the seed, and checks `/api/ready/` ([release-image.yml](https://github.com/B-A-D-R-SL/iris/blob/main/.github/workflows/release-image.yml)).
 - **Local Docker Compose.** The full stack (backend, worker, frontend, PostgreSQL, Azurite and Mailpit) runs locally; CI also boots the Compose images and runs smoke tests in them.
 
-Getting staging running is the second priority of [[Iteration 5 – Plan]]. Deployments will be recorded on [[Deployment Records]].
+In Iteration 5 the team follows up on the Azure subscription; staging is deployed as soon as it is active ([[Iteration 5 – Plan]]). Deployments will be recorded on [[Deployment Records]].
 
 ## In scope
 

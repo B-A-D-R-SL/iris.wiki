@@ -77,7 +77,7 @@ SET-17 merged the deployment workflow and infrastructure code, but staging is no
 
 **Total closed: 49 items, 135 points.**
 
-Still open in the milestone on November 17, 2026: [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) (2 points). The `[LLL]` learning issues in the milestone carry no points. FIX-27 and FIX-28 are planned for Iteration 5 ([[Iteration 5 – Plan]]).
+Still open in the milestone on November 17, 2026: [SET-31](https://github.com/B-A-D-R-SL/iris/issues/590) (2 points). The `[LLL]` learning issues in the milestone carry no points. FIX-27 is planned for Iteration 5 and FIX-28 for Iteration 7 ([[Iteration 5 – Plan]]).
 
 ## In numbers
 

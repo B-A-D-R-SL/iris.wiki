@@ -139,8 +139,10 @@
 
 ### Iteration 5
 - [[Iteration 5 – Plan]]
-- [[Pilot Usability Testing]]
 - [[Iteration 5 – AI Usage]]
+
+### Iteration 7
+- [[Pilot Usability Testing]]
 
 ---
 

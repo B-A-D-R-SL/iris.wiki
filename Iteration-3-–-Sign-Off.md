@@ -19,7 +19,7 @@ The tests for each story are listed by area on [[Iteration 3 – Unit Testing]].
 
 ## Notes
 
-- **US-33 time to post.** One criterion asks for a median time to post of 60 seconds or less with three test users. The protocol is ready but the sessions have not been run; they are planned for Iteration 5 ([[Pilot Usability Testing]]).
+- **US-33 time to post.** One criterion asks for a median time to post of 60 seconds or less with three test users. The protocol is ready but the sessions have not been run; they are planned for Iteration 7 (December 16, 2026 to January 19, 2027) ([[Pilot Usability Testing]]).
 - **Issue checkboxes.** Most of these issues still have unticked acceptance-criteria boxes. This page is the approval record; the owners should tick the boxes to match it.
 - **Labels.** All 8 stories carry the `signed-off` label, added on November 17, 2026.
 

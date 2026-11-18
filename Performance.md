@@ -59,7 +59,7 @@ From US-63 (Iteration 3), in CI on every pull request: [test_search_performance.
 
 ## Not measured yet
 
-- Time to post a listing (US-33): the target "median 60 seconds or less with three test users" has never been measured. The study protocol and timing scripts exist ([time-to-post.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/usability/time-to-post.md), [frontend/scripts/usability](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/scripts/usability)), but the planned sessions were not run and its results section is empty. It is now part of the [[Pilot Usability Testing]] plan.
+- Time to post a listing (US-33): the target "median 60 seconds or less with three test users" has never been measured. The study protocol and timing scripts exist ([time-to-post.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/usability/time-to-post.md), [frontend/scripts/usability](https://github.com/B-A-D-R-SL/iris/tree/main/frontend/scripts/usability)), but the planned sessions were not run and its results section is empty. It is now part of the [[Pilot Usability Testing]] plan, scheduled for Iteration 7 (by January 19, 2027).
 - Load on staging: [SET-26](https://github.com/B-A-D-R-SL/iris/issues/417), with Locust. Staging has not been deployed yet ([[Deployment Plan]]), and SET-26 is not scheduled to an iteration. 200 users, one popular listing, browsing and reserving, and 95% of reads under 500 ms at 100 requests per second.
 - First page load under 3 seconds on a mid-range phone with 4G.
 - Notice reading time, once [US-22](https://github.com/B-A-D-R-SL/iris/issues/474) is built.

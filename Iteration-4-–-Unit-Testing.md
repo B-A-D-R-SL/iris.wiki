@@ -65,7 +65,7 @@ The largest `backend/tests` files: [`test_endpoint_access.py`](https://github.co
 
 ## Known gaps
 
-- **No end-to-end tests.** There is no browser test of a full flow across the frontend and the API. The harness is [SET-20 #411](https://github.com/B-A-D-R-SL/iris/issues/411), open and not yet scheduled ([[Iteration 5 – Plan]]).
+- **No end-to-end tests.** There is no browser test of a full flow across the frontend and the API. The harness is [SET-20 #411](https://github.com/B-A-D-R-SL/iris/issues/411), open and planned for Iteration 7 ([[Iteration 5 – Plan]]).
 - **No load test of the whole system.** Only household search has a paced load test. The general load test is [SET-26 #417](https://github.com/B-A-D-R-SL/iris/issues/417), open.
 - **Frontend and API are tested apart.** Frontend tests use a stubbed `fetch`; the contract between them is the generated TypeScript types, checked in CI by `pnpm gen:api --check` and the API generation tests.
 - **Two weak tests** were found in the Release 1 audit: `households/tests/test_search_load_server.py` has no assertion, and one test in `rules/tests/test_schemas.py` checks too little. Both are to be fixed in Iteration 5.
