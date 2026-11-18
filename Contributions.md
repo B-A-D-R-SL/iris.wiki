@@ -481,6 +481,16 @@ Some of Anthony's commits are authored as "Anthony Monaco" with a mistyped email
 
 ### @ammarranko
 
+#### Commits under another git identity
+
+Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @ammarranko. They are mine, made under an old git identity:
+
+| Where | Commit | Date | What it did |
+| --- | --- | --- | --- |
+| Repository | [`de778f9`](https://github.com/B-A-D-R-SL/iris/commit/de778f900b64cded6d335e6b4300302ee1326f4a) "initial setup" | October 7, 2026 | Created the first documentation structure: the project overview (`docs/01-project/overview.md`), how we work (`docs/05-process/how-we-work.md`) and the meeting notes template, with empty starting files for the contributing guide, the AI usage record and the pull request and issue templates |
+| Wiki | [`1bff9da`](https://github.com/B-A-D-R-SL/iris/wiki/Iteration-4-%E2%80%93-AI-Usage/1bff9da8b367a77df334dfa778d2084bfb814182) | November 15, 2026 | Added the FIX-25 entry to [[Iteration 4 – AI Usage]] |
+| Wiki | [`cde9e09`](https://github.com/B-A-D-R-SL/iris/wiki/Iteration-4-%E2%80%93-AI-Usage/cde9e09ee8597daf3f5206b3c8a26e4fa7c53fca) | November 15, 2026 | Added the CodeRabbit correction to the same FIX-25 entry |
+
 #### Iteration 1
 
 - **Stakeholder relationship with B.A.D.R.** ([kickoff #591](https://github.com/B-A-D-R-SL/iris/issues/591)):
@@ -490,7 +500,7 @@ Some of Anthony's commits are authored as "Anthony Monaco" with a mistyped email
   - Handled the paperwork: the Stakeholder Responsibilities and Liability Limitation form and the Sponsorship Acknowledgement form, signed and submitted to Dr. Morales, who approved the project on September 28, 2026.
 - **Team organization and planning:**
   - Ran the team meetings in which we discussed the requirements, the project structure and the project goals.
-  - Defined the team rules, the roles and the way of working with the team (see [[Rules]] and [how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md)).
+  - Defined the team rules, the roles and the way of working with the team (see [[Rules]] and [how we work](https://github.com/B-A-D-R-SL/iris/blob/main/docs/05-process/how-we-work.md)). The first version of how we work and the project overview is in commit [`de778f9`](https://github.com/B-A-D-R-SL/iris/commit/de778f900b64cded6d335e6b4300302ee1326f4a), authored as AIEM Kiosk (see [Commits under another git identity](#commits-under-another-git-identity)).
   - Planned the releases and iterations with the team (see [[Release Strategy]]).
 - **Project organization and setup:**
   - SET-03 Project board and repository settings ([#382](https://github.com/B-A-D-R-SL/iris/issues/382)): set up the [Project Iris board](https://github.com/orgs/B-A-D-R-SL/projects/1), the epic, user-story and task labels, and one milestone per iteration.
@@ -548,7 +558,7 @@ Some of Anthony's commits are authored as "Anthony Monaco" with a mistyped email
 - US-13 Admin reviews partner applications: the applications API ([#450](https://github.com/B-A-D-R-SL/iris/issues/450), merged PR [#674](https://github.com/B-A-D-R-SL/iris/pull/674)). Tests in `test_staff_application_api.py`.
 - FIX-07 Test that every endpoint denies access by default ([#633](https://github.com/B-A-D-R-SL/iris/issues/633), merged PR [#673](https://github.com/B-A-D-R-SL/iris/pull/673)): `backend/tests/test_endpoint_access.py` walks the URL resolver and checks anonymous and per-role access.
 - FIX-17 CI security gates: deploy check, secret scanning and a ZAP baseline ([#643](https://github.com/B-A-D-R-SL/iris/issues/643), merged PR [#676](https://github.com/B-A-D-R-SL/iris/pull/676)). Tests in `test_zap_gate.py` and `test_ci_scan_settings.py`.
-- FIX-25 Keep dependency alerts from piling up: Dependabot and audits for every project ([#616](https://github.com/B-A-D-R-SL/iris/issues/616), merged PR [#724](https://github.com/B-A-D-R-SL/iris/pull/724)). Test in `test_dependency_coverage.py`.
+- FIX-25 Keep dependency alerts from piling up: Dependabot and audits for every project ([#616](https://github.com/B-A-D-R-SL/iris/issues/616), merged PR [#724](https://github.com/B-A-D-R-SL/iris/pull/724)). Test in `test_dependency_coverage.py`. Wrote its entry in [[Iteration 4 – AI Usage]] in wiki commits [`1bff9da`](https://github.com/B-A-D-R-SL/iris/wiki/Iteration-4-%E2%80%93-AI-Usage/1bff9da8b367a77df334dfa778d2084bfb814182) and [`cde9e09`](https://github.com/B-A-D-R-SL/iris/wiki/Iteration-4-%E2%80%93-AI-Usage/cde9e09ee8597daf3f5206b3c8a26e4fa7c53fca), authored as AIEM Kiosk (see [Commits under another git identity](#commits-under-another-git-identity)).
 - **SET-17 Azure staging environment and deploy workflow** ([#408](https://github.com/B-A-D-R-SL/iris/issues/408), merged PR [#700](https://github.com/B-A-D-R-SL/iris/pull/700), with @DaniK1001, who wrote the deploy workflow):
   - Set up the staging subscription (Azure for Students, as owner): the `iris-staging` resource group, the Key Vault (RBAC model) holding the email connection string, the email service with its data in Canada and a verified Azure-managed domain, and a 60 USD monthly budget with alerts at 50, 80 and 100%.
   - Gave @DaniK1001 and @leonlolleonlol least-privilege access (Contributor on the resource group, read-only on secrets).
