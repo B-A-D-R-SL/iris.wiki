@@ -37,7 +37,7 @@ The stakeholder arrangement, including Nadia Misraoui's role as Product Owner, w
 
 ## Stakeholder Involvement
 
-B.A.D.R. will remain involved throughout the development lifecycle. The team will meet with the Product Owner regularly and provide updates at the end of each iteration to:
+B.A.D.R. is involved throughout development. The team reviews its work with the Product Owner at stakeholder meetings and iteration reviews ([[Initial Stakeholder Meetings]], [[Iteration 4 – Stakeholder Review]]) to:
 
 - Demonstrate completed functionality
 - Review current requirements

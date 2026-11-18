@@ -23,13 +23,13 @@ The release image comes from the root `Dockerfile`. Local Docker Compose remains
 
 **The end goal is to run staging on the sponsor's account:** B.A.D.R.'s own Azure subscription, in Canada East, the production region, funded by B.A.D.R.'s Microsoft nonprofit grant (USD 2,000 a year of Azure credit).
 
-**The grant itself is not in question.** B.A.D.R. qualifies for it. What holds it up is a validation issue on Microsoft's side, outside B.A.D.R.'s control. Microsoft refused B.A.D.R.'s nonprofit validation four times without giving a reason. On November 14, 2026, B.A.D.R., with the help of @ammarranko, opened a second case with Microsoft nonprofit support (enrollment) to resolve it. Microsoft rated the case severity C, its lowest level, and has not replied yet. The issue has been escalated, the team is confident the grant will come through, and an answer from Microsoft is expected very soon.
+**The grant itself is not in question.** B.A.D.R. qualifies for it. What holds it up is a validation issue on Microsoft's side, outside B.A.D.R.'s control. Microsoft refused B.A.D.R.'s nonprofit validation four times without giving a reason. On November 14, 2026, B.A.D.R., with the help of @ammarranko, opened a second case with Microsoft nonprofit support (enrollment) to resolve it. Microsoft rated the case severity C, its lowest level, and has not replied yet. The case has been escalated.
 
 | Route | Status on November 17, 2026 |
 | --- | --- |
 | **B.A.D.R.'s subscription with the nonprofit grant** (the goal) | Waiting for Microsoft to resolve the validation case. |
 | **Azure for Students**, owned by @ammarranko, on its free 100 USD credit | Still blocked. The student offer and Concordia's policy together allow only West US 2 and West US, and PostgreSQL B1ms could not be created in either on November 14, 2026, nor since. |
-| **Worst case: a larger database on Azure for Students** (the fallback) | Not needed, and to be discussed only if the grant is delayed much longer. The student plan was designed to make the 100 USD credit last six months by paying only for the minimum services staging needs, with the database on the free B1ms size. That size is not available, but a larger paid size (for example B2s) should be. It costs more, so the 100 USD credit would last much less than six months. Whether the larger size can be created is still to be confirmed. |
+| **Worst case: a larger database on Azure for Students** (the fallback) | Not needed unless there is still no answer by Iteration 6. The student plan was designed to make the 100 USD credit last six months by paying only for the minimum services staging needs, with the database on the free B1ms size. That size is not available, but a larger paid size (for example B2s) should be. It costs more, so the 100 USD credit would last much less than six months. The larger size has not been tried yet. |
 
 What happens next:
 

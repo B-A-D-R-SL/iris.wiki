@@ -14,7 +14,7 @@ Montréal stores throw away usable food and goods while households nearby can't 
 | --- | --- | --- | --- |
 | Households asking for help | A clear decision, free goods, fewer trips for nothing | A wrong decision denies help; handing over income documents can feel exposing or stigmatizing | Only line 199 of the notice is kept (PRV-01); decisions store their reasons; uncertain cases go to a person; files are private ([[Privacy & Data Protection]]) |
 | People without a smartphone, or with limited literacy or French/English | Can still be served | A digital-only service would exclude them | In-person registration with consent read aloud ([[User Consent]]); plain French and English; accessible forms ([[Accessibility]]) |
-| Households competing for scarce goods | Fair access when demand exceeds supply | Work hours, transport, disability or child care decide who gets there first; no-show penalties can hit the same people | Priority tiers and strikes are B.A.D.R.'s policy, approved before they are built ([ES-07](https://github.com/B-A-D-R-SL/iris/issues/529)); priority scores are never shown to households (PRV-03). Not built: priority and strikes are not coded yet (the [priority module](https://github.com/B-A-D-R-SL/iris/tree/main/backend/modules/priority) is an empty skeleton, and every approved household sees every listing). The team's proposals are in [US-50 #530](https://github.com/B-A-D-R-SL/iris/issues/530) and [US-54 #534](https://github.com/B-A-D-R-SL/iris/issues/534). The proposed priority rules and the warnings and penalties for missed pickups (strikes) are planned for Iteration 7 (December 16, 2026 to January 19, 2027, [[Iteration 5 – Plan]]). They have been shared with B.A.D.R. and are under its validation; this page will be updated once B.A.D.R. validates them |
+| Households competing for scarce goods | Fair access when demand exceeds supply | Work hours, transport, disability or child care decide who gets there first; no-show penalties can hit the same people | Priority tiers and strikes are B.A.D.R.'s policy, approved before they are built ([ES-07](https://github.com/B-A-D-R-SL/iris/issues/529)); priority scores are never shown to households (PRV-03). Not built: priority and strikes are not coded yet (the [priority module](https://github.com/B-A-D-R-SL/iris/tree/main/backend/modules/priority) is an empty skeleton, and every approved household sees every listing). The team's proposals are in [US-50 #530](https://github.com/B-A-D-R-SL/iris/issues/530) and [US-54 #534](https://github.com/B-A-D-R-SL/iris/issues/534). The proposed priority rules and the warnings and penalties for missed pickups (strikes) are planned for Iteration 7 (December 16, 2026 to January 19, 2027, [[Iteration 5 – Plan]]). They have been sent to B.A.D.R., which has not approved them yet |
 | Partner stores | Donating surplus is quick: post, then confirm pickup by code | Wrong quantities waste a household's trip; unsafe goods could reach people | Validated quantities and pickup windows; B.A.D.R.'s forbidden categories are refused at posting ([US-34 #497](https://github.com/B-A-D-R-SL/iris/issues/497)); store confirms each pickup ([US-44 #520](https://github.com/B-A-D-R-SL/iris/issues/520)); households will be told what to bring, such as a cooler bag for meat (requested by B.A.D.R.) |
 | B.A.D.R. staff and volunteers | Less paperwork, one shared file, an audit trail | Automation can hide a mistake; an outage stops intake | Staff see the reasons before approving; every action is audited; B.A.D.R. works without Iris during an outage (below) |
 
@@ -24,7 +24,7 @@ Iris does not replace anyone (B.A.D.R., November 17, 2026). Intake workers still
 
 ## If Iris is down
 
-B.A.D.R.'s initial response (B.A.D.R., November 17, 2026), which is how it works today: households register at the counter, staff check their documents and scan them to B.A.D.R.'s own server, and people get immediate help from B.A.D.R.'s food bank. When demand is high, B.A.D.R. staff and the stores coordinate by email. A full continuity plan is still to be written; documents scanned to B.A.D.R.'s server should follow the same retention rules ([[Privacy & Data Protection]]).
+B.A.D.R.'s initial response (B.A.D.R., November 17, 2026), which is how it works today: households register at the counter, staff check their documents and scan them to B.A.D.R.'s own server, and people get immediate help from B.A.D.R.'s food bank. When demand is high, B.A.D.R. staff and the stores coordinate by email. B.A.D.R. has no written continuity plan for Iris yet; documents scanned to B.A.D.R.'s server should follow the same retention rules ([[Privacy & Data Protection]]).
 
 ## Environment
 
@@ -34,7 +34,7 @@ B.A.D.R.'s initial response (B.A.D.R., November 17, 2026), which is how it works
 
 ## How we will measure it in the pilot
 
-To agree with B.A.D.R. before the Release 2 pilot. Only totals are reported; no new personal data is collected just for this.
+B.A.D.R. approves these measures before the Release 2 pilot. Only totals are reported; no new personal data is collected just for this.
 
 | Question | Evidence |
 | --- | --- |

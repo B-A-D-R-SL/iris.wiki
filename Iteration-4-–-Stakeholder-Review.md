@@ -34,7 +34,7 @@ The SMS line in the minutes describes something that does not exist yet; the tab
 | --- | --- | --- |
 | SMS notifications | None yet | SMS stays out of scope for Release 1 and is "Won't" on [[Functional Requirements]]. The team will open an issue, weigh the cost of an SMS provider against email, and record the decision at the Iteration 5 planning meeting ([[Iteration 5 – Plan]]). |
 | City of Montréal and City of Saint-Léonard acknowledgement, partner logos | None yet | Ammar said in the meeting that a partners and sponsors section can show these logos and the participating stores. The team will open an issue in Iteration 5 ([[Iteration 5 – Plan]]); the logos and permission to use them have to come from B.A.D.R. |
-| Follow-up meeting when more is ready | None | Planned at the end of Iteration 5, and in February for the Release 2 rules, messages and visuals. |
+| Follow-up meeting when more is ready | None | Iteration 5 review by December 1, 2026 ([[Iteration 5 – Plan]]); the Release 2 rules, messages and visuals are reviewed in February 2027. |
 
 ## Sign-off
 

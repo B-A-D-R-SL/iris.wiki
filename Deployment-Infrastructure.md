@@ -52,7 +52,7 @@ flowchart LR
 
 ## Hosting region and activation
 
-The hosting subscription and region are pending. The end goal is staging on B.A.D.R.'s own subscription in Canada East, which waits on Microsoft resolving a validation case for B.A.D.R.'s nonprofit grant. Azure for Students still cannot create the database in either region its policies allow. If the grant is delayed much longer, the worst-case fallback, to be discussed, is a larger paid database on the student subscription ([[Deployment Plan]]).
+The hosting subscription and region are pending. The end goal is staging on B.A.D.R.'s own subscription in Canada East, which waits on Microsoft resolving a validation case for B.A.D.R.'s nonprofit grant. Azure for Students still cannot create the database in either region its policies allow. If there is still no answer by Iteration 6, the fallback is a larger paid database on the student subscription ([[Deployment Plan]]).
 
 On the student subscription, Azure for Students (100 USD credit), the resource group, Key Vault and ACS email resources have been provisioned. Database, storage, App Service, OIDC configuration and live verification remain owner activation steps.
 

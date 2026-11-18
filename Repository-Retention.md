@@ -1,6 +1,6 @@
 What happens to the repository, the wiki, the issues, container images, CI logs and any data when the course ends on April 13, 2027. Release 3 includes user acceptance testing with B.A.D.R. followed by handover ([[Release Strategy]]).
 
-This plan was approved by B.A.D.R., recorded by the team on November 17, 2026. The exact handover date and who at B.A.D.R. receives admin rights are still to be set with B.A.D.R. before Release 3.
+This plan was approved by B.A.D.R., recorded by the team on November 17, 2026. Handover is at Release 3 (April 13, 2027); B.A.D.R. names the person who receives admin rights before then.
 
 ## Handover to B.A.D.R.
 

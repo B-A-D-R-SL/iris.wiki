@@ -2,7 +2,7 @@
 
 Because **Iris** combines nonprofit operations, eligibility rules, sensitive financial documents, AI-assisted processing, and a production web platform, the team identified several areas where additional knowledge was required beyond our previous coursework and development experience.
 
-This page records those knowledge gaps and how the team researches, validates, and applies what is learned. It will be updated throughout the project as new technical and domain-specific challenges arise.
+This page records those knowledge gaps and how the team researches, validates, and applies what is learned.
 
 ## Knowledge Gaps and Learning
 

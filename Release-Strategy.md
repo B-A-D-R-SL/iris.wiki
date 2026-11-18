@@ -19,9 +19,9 @@ The dates below are delivery targets, not confirmed deployment dates.
 | Stage | Release / target date | Where | Who uses it | Data |
 | --- | --- | --- | --- | --- |
 | Development | Continuous | Developer laptops using Docker Compose, plus CI | The development team | Generated fictional data |
-| Staging | [Release 1](Release-1-Overview), November 17, 2026 | Azure staging target; hosting region, subscription and activation pending confirmation | Release 1 testers and users once staging is activated | Generated fictional data only |
+| Staging | [Release 1](Release-1-Overview), November 17, 2026 | Azure staging on B.A.D.R.'s subscription in Canada East, once Microsoft validates its nonprofit grant; not deployed for Release 1 ([[Deployment Plan]]) | Release 1 testers and users once staging is activated | Generated fictional data only |
 | Production and pilot | [Release 2](Release-2-Overview), February 5, 2027 — tentative | Azure production; Canada East remains the target | B.A.D.R. and pilot households, once the privacy impact assessment is signed | Real data only after privacy approval |
-| Acceptance and handover | [Release 3](Release-3-Overview), April 13, 2027 — tentative | Acceptance environment to be confirmed | B.A.D.R.: user acceptance testing, followed by handover and a French admin guide | Acceptance dataset to be agreed under the same privacy requirements |
+| Acceptance and handover | [Release 3](Release-3-Overview), April 13, 2027 — tentative | B.A.D.R.'s Azure subscription (staging or production) | B.A.D.R.: user acceptance testing, followed by handover and a French admin guide | Fictional data in staging; real data only in production, after privacy approval |
 
 ## Release 1: implementation and staging
 

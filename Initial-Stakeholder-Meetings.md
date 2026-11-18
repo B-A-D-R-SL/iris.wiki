@@ -53,10 +53,10 @@ On [November 10](Meeting-Minutes#november-10-2026), the team planned a document 
 | Forbidden list | B.A.D.R. can block products or categories (for example under Ministry of Health rules) so no store can list them | Already built: [SET-12 #403](https://github.com/B-A-D-R-SL/iris/issues/403), [US-34 #497](https://github.com/B-A-D-R-SL/iris/issues/497) |
 | Merchant controls | Merchants can modify reservations | Store-side pickup stories are in [ES-06 Reservations & pickup #512](https://github.com/B-A-D-R-SL/iris/issues/512) (for example [US-38 #509](https://github.com/B-A-D-R-SL/iris/issues/509), [US-45 #524](https://github.com/B-A-D-R-SL/iris/issues/524)); none lets a store edit a reservation yet, so this needs checking against the backlog |
 | Admin side | Reviewing files, statuses and annual renewal reminders | Planned: [US-29 Expiry reminders #484](https://github.com/B-A-D-R-SL/iris/issues/484), [US-30 Renew #485](https://github.com/B-A-D-R-SL/iris/issues/485) |
-| Phase 2 | Advanced rules, automated messages and final visuals targeted for February, with another meeting then | Matches Release 2 (February 5, 2027) on [[Release Strategy]] |
+| Phase 2 | Advanced rules, automated messages and final visuals targeted for February, with a B.A.D.R. review then | Matches Release 2 (February 5, 2027) on [[Release Strategy]] |
 | Municipal acknowledgments | B.A.D.R. asked for a mention or logo for the financial support of the City of Montréal and the City of Saint-Léonard; Ammar confirmed a partners and sponsors section can show them with participating stores | Not in the backlog yet. Needs a story; logo permissions on [[Copyright & IP]]. |
 
-Next step recorded: a follow-up meeting once more features or visuals are ready to validate.
+Next B.A.D.R. reviews: the Iteration 5 review by December 1, 2026 ([[Iteration 5 – Plan]]), and the Release 2 rules, messages and visuals in February 2027.
 
 ## Follow-ups not yet in GitHub
 

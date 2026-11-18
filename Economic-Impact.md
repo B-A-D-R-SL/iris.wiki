@@ -72,6 +72,6 @@ The nonprofit credit covers hosting even at the larger size. Azure budget alerts
 
 - B.A.D.R. owns the Azure subscription, the domain and every service account.
 - One container and one database keep maintenance small ([[Deployment Infrastructure]]); a French admin guide comes with the handover (Release 3).
-- **Maintenance after April 2027 is B.A.D.R.'s decision.** B.A.D.R. is considering hiring a company to maintain and secure Iris once it is deployed; the discussion is ongoing (B.A.D.R., November 17, 2026). The credit pays for hosting, not for that work.
-- **The grant is not in question, only Microsoft's validation.** B.A.D.R. qualifies, but Microsoft refused its nonprofit validation four times without a reason. B.A.D.R., with @ammarranko's help, opened a second support case on November 14, 2026; it has been escalated and an answer is expected soon ([[Deployment Plan]]).
-- **Still to confirm once the grant is active:** its renewal date, who at B.A.D.R. receives the Azure billing alerts, and what happens if the grant ends.
+- **Maintenance after April 2027 is B.A.D.R.'s decision.** B.A.D.R. may hire a company to maintain and secure Iris once it is deployed, and has not decided yet (B.A.D.R., November 17, 2026). The credit pays for hosting, not for that work.
+- **The grant is not in question, only Microsoft's validation.** B.A.D.R. qualifies, but Microsoft refused its nonprofit validation four times without a reason. B.A.D.R., with @ammarranko's help, opened a second support case on November 14, 2026; it has been escalated ([[Deployment Plan]]).
+- **When the grant is active,** B.A.D.R. names who receives the Azure billing alerts, and the team adds the grant's renewal date and end terms to this page.
