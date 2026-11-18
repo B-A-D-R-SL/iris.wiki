@@ -1,6 +1,6 @@
 Part of [[Notice Reading]].
 
-This page holds the evidence that spike SET-19 ([#410](https://github.com/B-A-D-R-SL/iris/issues/410)) gathered for B.A.D.R.'s privacy impact assessment, about two services that could read notices of assessment: Azure AI Document Intelligence and Gemini on Vertex AI in Montréal. It is not a legal opinion and not the assessment itself: B.A.D.R.'s privacy officer, [Nadia Mirsraoui](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md#people), makes the legal call. All sources were read on 2026-10-23, except the Azure region check and the Google documentation pages, read on 2026-10-30 (see [Sources](#sources)). The spike sends the mock notices and the public redacted sample (no personal data) to the services, and never a real notice.
+This page holds the evidence that spike SET-19 ([#410](https://github.com/B-A-D-R-SL/iris/issues/410)) gathered for B.A.D.R.'s privacy impact assessment, about two services that could read notices of assessment: Azure AI Document Intelligence and Gemini on Vertex AI in Montréal. It is not a legal opinion and not the assessment itself: B.A.D.R.'s privacy officer, [Nadia Misraoui](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md#people), makes the legal call. All sources were read on 2026-10-23, except the Azure region check and the Google documentation pages, read on 2026-10-30 (see [Sources](#sources)). The spike sends the mock notices and the public redacted sample (no personal data) to the services, and never a real notice.
 
 ## How to read this page
 
