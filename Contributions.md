@@ -206,6 +206,9 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 
 #### Iteration 1
 
+- **Project kickoff and planning** ([#591](https://github.com/B-A-D-R-SL/iris/issues/591)):
+  - Participated in the whole-team project kickoff, requirements discussion, backlog planning, release planning, and technology decisions.
+
 - **SET-13 Glossary and French/English terminology** ([#404](https://github.com/B-A-D-R-SL/iris/issues/404), PR [#594](https://github.com/B-A-D-R-SL/iris/pull/594)):
   - Established consistent French and English terminology for the application.
   - Created the bilingual glossary and added terminology validation tests.
@@ -218,6 +221,10 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
   - Added schema validation, API generation tests, and CI checks to detect outdated generated types.
   - Documented the API generation workflow.
 
+- **Independent learning — OpenAPI contract and TypeScript generation** ([#623](https://github.com/B-A-D-R-SL/iris/issues/623), completed through PR [#604](https://github.com/B-A-D-R-SL/iris/pull/604)):
+  - Studied OpenAPI, `drf-spectacular`, `openapi-typescript`, and GitHub Actions.
+  - Applied this learning to build and verify the automated API contract generation pipeline.
+
 - **SET-32 SonarQube Cloud quality gate** ([#595](https://github.com/B-A-D-R-SL/iris/issues/595), PR [#605](https://github.com/B-A-D-R-SL/iris/pull/605)):
   - Integrated SonarQube Cloud with GitHub Actions.
   - Configured backend and frontend test coverage reporting.
@@ -226,31 +233,65 @@ Add your work under your GitHub handle, grouped by release and iteration. Link t
 
 #### Iteration 3
 
-- **US-01 User model and sign-in API** ([#424](https://github.com/B-A-D-R-SL/iris/issues/424), PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)):
+- **US-01 User model and sign-in API** ([#422](https://github.com/B-A-D-R-SL/iris/issues/422), task [#424](https://github.com/B-A-D-R-SL/iris/issues/424), merged in PR [#610](https://github.com/B-A-D-R-SL/iris/pull/610)):
   - Implemented the custom `accounts.User` model and database migration.
   - Added session-based authentication and the `/api/me/` endpoint.
-  - Configured Argon2 password hashing and required dependencies.
+  - Configured Argon2 password hashing and the required dependencies.
 
-- **US-16 Eligibility engine** ([#457](https://github.com/B-A-D-R-SL/iris/issues/457), [#458](https://github.com/B-A-D-R-SL/iris/issues/458)):
+- **US-16 Eligibility engine** ([#457](https://github.com/B-A-D-R-SL/iris/issues/457), task [#458](https://github.com/B-A-D-R-SL/iris/issues/458), merged in PR [#621](https://github.com/B-A-D-R-SL/iris/pull/621)):
   - Implemented unit tests for household income calculations and eligibility decisions.
   - Tested income thresholds for different household sizes, including boundary conditions.
   - Verified eligibility rules and calculation consistency.
 
-- **US-62 Audit log** ([#547](https://github.com/B-A-D-R-SL/iris/issues/547), [#548](https://github.com/B-A-D-R-SL/iris/issues/548) and [#549](https://github.com/B-A-D-R-SL/iris/issues/549)):
+- **US-62 Audit log** ([#547](https://github.com/B-A-D-R-SL/iris/issues/547), tasks [#548](https://github.com/B-A-D-R-SL/iris/issues/548) and [#549](https://github.com/B-A-D-R-SL/iris/issues/549), merged in PR [#619](https://github.com/B-A-D-R-SL/iris/pull/619)):
   - Implemented the audit model and service for recording system actions.
   - Added audit records containing the actor, action, affected record, and timestamp.
-  - Implemented append-only audit behavior to prevent modification or deletion of audit records.
-  - Added unit tests covering audit logging and data integrity.
+  - Implemented append-only database protection to prevent audit records from being changed or deleted.
+  - Added tests covering audit logging, transactions, privacy, and data integrity.
+
+- **Reviewed the audit-log PR** ([#619](https://github.com/B-A-D-R-SL/iris/pull/619)):
+  - Found that the audit page could crash when the API returned an invalid `results` value.
+  - Requested an `Array.isArray()` guard and a regression test; the change was implemented before merge.
 
 #### Iteration 4
 
-- US-25 Catch duplicate households ([#477](https://github.com/B-A-D-R-SL/iris/issues/477), [#478](https://github.com/B-A-D-R-SL/iris/issues/478), [#479](https://github.com/B-A-D-R-SL/iris/issues/479), merged PR [#660](https://github.com/B-A-D-R-SL/iris/pull/660)): the duplicate search (suspended files count as possible duplicates, expired ones don't), the submission service with advisory locks, the staff API and a migration. Tests in `test_duplicates.py`, `test_api.py`, `test_locked_duplicate_check.py`, `test_duplicate_lock_timeout.py` and `test_migrations.py`.
-- US-32 Suspend or reactivate a file ([#487](https://github.com/B-A-D-R-SL/iris/issues/487), [#488](https://github.com/B-A-D-R-SL/iris/issues/488), [#489](https://github.com/B-A-D-R-SL/iris/issues/489), merged PR [#669](https://github.com/B-A-D-R-SL/iris/pull/669)): admin-only suspend and reactivate endpoints, cancellation of reserved reservations with stock release in one transaction, audit actions with reasons, the holder email after commit and the staff household actions screen. Tests in `test_suspension_api.py`, `test_tasks.py`, `test_audit.py` and `Household.test.tsx`.
-- US-18 Walk-in registration: notices and approval ([#466](https://github.com/B-A-D-R-SL/iris/issues/466), with @MassPaol and @ammarranko): the approve service ([#469](https://github.com/B-A-D-R-SL/iris/issues/469), commits [`c787737`](https://github.com/B-A-D-R-SL/iris/commit/c787737) and [`2202415`](https://github.com/B-A-D-R-SL/iris/commit/2202415), merged in [#698](https://github.com/B-A-D-R-SL/iris/pull/698)). It checks every adult's notice against the household member, calls the eligibility decision and sends the set-password invitation. Tests in `test_walk_in_approval.py`.
-- FIX-10 Split the translation files under 500 lines ([#636](https://github.com/B-A-D-R-SL/iris/issues/636), merged PR [#679](https://github.com/B-A-D-R-SL/iris/pull/679)), FIX-11 One source for role groups and sign-in and sign-out logging ([#637](https://github.com/B-A-D-R-SL/iris/issues/637), merged PR [#681](https://github.com/B-A-D-R-SL/iris/pull/681)) and FIX-23 Update undici and @fastify/busboy in frontend dev dependencies ([#614](https://github.com/B-A-D-R-SL/iris/issues/614), merged PR [#680](https://github.com/B-A-D-R-SL/iris/pull/680)). Tests in `i18n.test.ts`, `test_auth_events.py`, `test_role_groups.py`, `test_headless_routes.py` and `test_observability.py`.
-- Reviewed teammates' PRs:
-  - [#661](https://github.com/B-A-D-R-SL/iris/pull/661): asked before merge whether the notice protection for other members should also apply when the holder's name or date of birth changes, and for a regression test.
-  - [#675](https://github.com/B-A-D-R-SL/iris/pull/675): asked before merge that approval be disabled while a notice is being edited or saved, and that current notices load when the page opens; approved.
+- **US-25 Catch duplicate households** ([#477](https://github.com/B-A-D-R-SL/iris/issues/477), tasks [#478](https://github.com/B-A-D-R-SL/iris/issues/478) and [#479](https://github.com/B-A-D-R-SL/iris/issues/479), PR [#660](https://github.com/B-A-D-R-SL/iris/pull/660)):
+  - Implemented duplicate-household searching and the household submission service.
+  - Counted suspended files as possible duplicates while excluding expired files.
+  - Added ordered PostgreSQL advisory locks and a bounded lock timeout to prevent concurrent duplicate submissions.
+  - Added the staff API, database migration, concurrency tests, load tests, and query-plan tests.
+  - Added tests in `test_duplicates.py`, `test_api.py`, `test_locked_duplicate_check.py`, `test_duplicate_lock_timeout.py`, and `test_migrations.py`.
+
+- **US-32 Suspend or reactivate a file** ([#487](https://github.com/B-A-D-R-SL/iris/issues/487), tasks [#488](https://github.com/B-A-D-R-SL/iris/issues/488) and [#489](https://github.com/B-A-D-R-SL/iris/issues/489), PR [#669](https://github.com/B-A-D-R-SL/iris/pull/669)):
+  - Implemented administrator-only suspend and reactivate endpoints.
+  - Cancelled reserved reservations and released stock in one transaction when a household was suspended.
+  - Added audit actions with reasons and sent the household-holder email after the transaction committed.
+  - Added the staff household actions screen.
+  - Added tests in `test_suspension_api.py`, `test_tasks.py`, `test_audit.py`, and `Household.test.tsx`.
+
+- **US-18 Walk-in registration: notices and approval** ([#466](https://github.com/B-A-D-R-SL/iris/issues/466), task [#469](https://github.com/B-A-D-R-SL/iris/issues/469), commits [`c787737`](https://github.com/B-A-D-R-SL/iris/commit/c787737) and [`2202415`](https://github.com/B-A-D-R-SL/iris/commit/2202415), merged in PR [#698](https://github.com/B-A-D-R-SL/iris/pull/698)):
+  - Implemented the walk-in approval service and eligibility-decision integration.
+  - Checked each adult's notice against the current household-member information.
+  - Added calendar-month household expiry and the password-setup email sent after approval.
+  - Added approval outcome, side-effect, API, and email tests in `test_outcomes.py`, `test_side_effects.py`, `test_walk_in_approve_api.py`, and `test_set_password_email.py`.
+
+- **FIX-10 Split translation files** ([#636](https://github.com/B-A-D-R-SL/iris/issues/636), PR [#679](https://github.com/B-A-D-R-SL/iris/pull/679)):
+  - Split translation files to keep them below the 500-line limit.
+  - Updated translation loading and tests in `i18n.test.ts`.
+
+- **FIX-11 Shared role groups and authentication logging** ([#637](https://github.com/B-A-D-R-SL/iris/issues/637), PR [#681](https://github.com/B-A-D-R-SL/iris/pull/681)):
+  - Added one shared source for role groups.
+  - Added sign-in and sign-out audit logging.
+  - Restricted the authentication API to browser use.
+  - Added tests in `test_auth_events.py`, `test_role_groups.py`, `test_headless_routes.py`, and `test_observability.py`.
+
+- **FIX-23 Frontend dependency security updates** ([#614](https://github.com/B-A-D-R-SL/iris/issues/614), PR [#680](https://github.com/B-A-D-R-SL/iris/pull/680)):
+  - Updated `undici` and `@fastify/busboy` in the frontend development dependencies.
+  - Resolved the related dependency security alerts and verified the frontend checks.
+
+- **Reviewed teammates' PRs:**
+  - [#661](https://github.com/B-A-D-R-SL/iris/pull/661): asked whether notice protection should also apply when the household holder's name or date of birth changes and requested a regression test.
+  - [#675](https://github.com/B-A-D-R-SL/iris/pull/675): requested that approval be disabled while a notice was being edited or saved and that existing notices load when the page opens; approved after review.
 
 ### @RyanCheung03
 
