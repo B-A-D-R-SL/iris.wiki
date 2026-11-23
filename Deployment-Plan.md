@@ -1,4 +1,4 @@
-Reviewed: November 17, 2026.
+Reviewed: November 23, 2026.
 
 ## Release 1: staging
 
@@ -71,9 +71,17 @@ The current plan uses one App Service instance. Independent worker scaling is ou
 
 Staging uses generated fictional data only. Notices and photos remain private.
 
-## Later releases: production
+## Release 2: private staging (tentative)
 
-Production belongs to SET-24 and retains the Canada East target.
+Release 2 tentatively ends with Iris deployed on Azure staging, privately: fictional data only, accounts only for the team and B.A.D.R. staff, and access limited to them. The team confirms this with B.A.D.R. at the Iteration 5 stakeholder review, by December 1, 2026 ([[Release 2 – Plan]]).
+
+- December 2, 2026: choose the subscription (see Hosting above) and record the decision and its cost here.
+- Iteration 7 (target January 9, 2027): first deployment. Provision, limit access (App Service access restrictions or a sign-in in front of the site, decided then and recorded here), enable the workflow, run the live checks and add the first row to [[Deployment Records]].
+- Iteration 8: deploy the `Release2` commit, then run the load test and the [[Pilot Usability Testing]] sessions on it, and record the deployment in the GitHub Release and on [[Deployment Records]].
+
+## Release 3: production (tentative)
+
+Production belongs to SET-24, tentatively in Release 3 with the pilot with real households, and retains the Canada East target.
 
 Real personal data enters Iris only after B.A.D.R. signs the privacy impact assessment. Staging provisioning does not establish production readiness.
 

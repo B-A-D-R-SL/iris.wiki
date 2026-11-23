@@ -2,7 +2,7 @@ Every deployment of Iris to a hosted environment, newest first. How deployments 
 
 Reviewed: November 17, 2026.
 
-**No deployment has happened yet.** Release 1 ran locally (Docker Compose) and in CI only. The `STAGING_DEPLOY_ENABLED` variable is not set, every `deploy-staging` run was skipped, and GitHub records no deployment. Staging is waiting for an Azure subscription that can create its database. The goal is B.A.D.R.'s own subscription, which waits on Microsoft validating B.A.D.R. for its nonprofit grant; if there is still no answer by Iteration 6, the fallback is a larger paid database on the student subscription ([[Deployment Plan]]).
+**No deployment has happened yet.** Release 1 ran locally (Docker Compose) and in CI only. The `STAGING_DEPLOY_ENABLED` variable is not set, every `deploy-staging` run was skipped, and GitHub records no deployment. Staging is waiting for an Azure subscription that can create its database. The goal is B.A.D.R.'s own subscription, which waits on Microsoft validating B.A.D.R. for its nonprofit grant; if there is still no answer by Iteration 6, the fallback is a larger paid database on the student subscription ([[Deployment Plan]]). The first deployment is planned for Iteration 7, privately, with fictional data (tentative, [[Release 2 – Plan]]).
 
 ## What each record holds
 

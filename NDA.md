@@ -10,9 +10,9 @@ What the team still keeps confidential now:
 - **Anything B.A.D.R. shares that isn't meant to be public.** The minutes so far record product feedback, not internal procedures or beneficiary information ([November 11 meeting](Meeting-Minutes#november-11-2026)). If B.A.D.R. shares internal documents, they stay out of the repository and the wiki unless B.A.D.R. agrees.
 - **Secrets and staging credentials** ([[Repository Access]]).
 
-## Before the Release 2 pilot: confidentiality agreement required
+## Before the pilot with real households: confidentiality agreement required
 
-The pilot brings real household data into Iris once B.A.D.R. signs the privacy impact assessment (PRV-09, [SET-23 #414](https://github.com/B-A-D-R-SL/iris/issues/414)). Law 25 requires that only people who need personal information for their work can see it, and B.A.D.R. remains responsible for it. A written confidentiality agreement is therefore required first.
+The pilot, tentatively in Release 3, brings real household data into Iris once B.A.D.R. signs the privacy impact assessment (PRV-09, [SET-23 #414](https://github.com/B-A-D-R-SL/iris/issues/414)). Law 25 requires that only people who need personal information for their work can see it, and B.A.D.R. remains responsible for it. A written confidentiality agreement is therefore required first.
 
 | Item | Plan |
 | --- | --- |

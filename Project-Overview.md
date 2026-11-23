@@ -14,7 +14,7 @@ The platform supports several types of users:
 - **B.A.D.R. intake workers** – register and assist households in person
 - **B.A.D.R. administrators** – decide partner applications, manage stores and categories, suspend files and read the audit log (Release 1); the review queue, changing rule values and reporting are planned
 
-Iris is designed with **privacy, fairness, and accountability** as core requirements. Personal information is minimized, important actions are recorded in an audit log, and personal data will be hosted in Canada (Azure Canada East) in accordance with **Quebec Law 25**. Human review of decisions is planned for Release 2 (US-77). Until the Release 2 pilot, Iris holds fictional data only.
+Iris is designed with **privacy, fairness, and accountability** as core requirements. Personal information is minimized, important actions are recorded in an audit log, and personal data will be hosted in Canada (Azure Canada East) in accordance with **Quebec Law 25**. Human review of decisions is planned for Release 2 (US-77). Until the pilot with real households (tentatively Release 3), Iris holds fictional data only.
 
 The core workflow of the system is:
 

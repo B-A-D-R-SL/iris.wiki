@@ -27,13 +27,13 @@ If B.A.D.R. would rather not run a GitHub organization, the alternative is a tra
 | CI logs and artifacts | 90 days (the repository's Actions setting) | Deleted automatically by GitHub |
 | Staging data (fictional only) | Until handover | Staging database and storage deleted, or handed over empty |
 | Mock notices and seed data | In the repository | Fictional, kept as test data |
-| Real personal data (pilot and production, from Release 2) | B.A.D.R.'s retention periods (below) | Deleted or anonymized |
+| Real personal data (pilot and production, tentatively from Release 3) | B.A.D.R.'s retention periods (below) | Deleted or anonymized |
 
 ## Personal data under Law 25
 
-Real data enters Iris only for the Release 2 pilot, after B.A.D.R. signs the privacy impact assessment. From then on:
+Real data enters Iris only for the pilot with real households (tentatively Release 3), after B.A.D.R. signs the privacy impact assessment. From then on:
 
-- B.A.D.R. is responsible for it, and its retention periods apply: for example notice files 30 days after the decision, audit events 2 years, unrenewed household files anonymized 12 months after expiry. The full table is on [[Privacy & Data Protection]]; [US-74 (#567)](https://github.com/B-A-D-R-SL/iris/issues/567) applies them automatically (planned, Release 2).
+- B.A.D.R. is responsible for it, and its retention periods apply: for example notice files 30 days after the decision, audit events 2 years, unrenewed household files anonymized 12 months after expiry. The full table is on [[Privacy & Data Protection]]; [US-74 (#567)](https://github.com/B-A-D-R-SL/iris/issues/567) applies them automatically (planned, Release 3, tentative).
 - Law 25 requires personal information to be destroyed or anonymized once its purpose is achieved. Ending the course is not a reason to keep it: if B.A.D.R. stops using Iris, the production database, file storage and backups are deleted or anonymized according to its retention schedule.
 - At handover, every team member deletes any real data they may hold outside Iris (exports, downloads, screenshots) and confirms it in writing to B.A.D.R., as the confidentiality agreement will require ([[NDA]]).
 - Database backups follow the same periods; Azure point-in-time backups expire on their own (seven days on staging today, [azure-staging-operations.md](https://github.com/B-A-D-R-SL/iris/blob/main/docs/guides/azure-staging-operations.md)).

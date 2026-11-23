@@ -4,7 +4,7 @@ Status on November 17, 2026, against `main` at `c13fc04`. Code and test links po
 
 ## Release 1 requirements
 
-These are the project-specific security requirements for Release 1. All are built and tested. Release 1 runs on fictional data only; no real household data enters Iris before the Release 2 pilot.
+These are the project-specific security requirements for Release 1. All are built and tested. Release 1 runs on fictional data only; no real household data enters Iris before the pilot with real households (tentatively Release 3).
 
 | ID | Requirement | Status | Code | Tests |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Release 1 fixes that finished these: [FIX-29](https://github.com/B-A-D-R-SL/iris
 
 ## Release 2 requirements
 
-These two are required before the Release 2 pilot, when real households and their notices of assessment first enter Iris. Until then only fictional data is used, so they are not Release 1 requirements.
+These two are required before the pilot (tentatively Release 3), when real households and their notices of assessment first enter Iris. Until then only fictional data is used, so they are not Release 1 requirements.
 
 | ID | Requirement | Status | Story | Why Release 2 |
 | --- | --- | --- | --- | --- |

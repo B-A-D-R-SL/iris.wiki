@@ -2,7 +2,7 @@
 
 ## Planned (tentative)
 
-Reporting, needs, the assistant and furniture if time allows; accessibility and security audit; user acceptance testing; French admin guide and handover ([project overview](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md#releases)).
+Production on B.A.D.R.'s subscription and the pilot with real households, once B.A.D.R. signs the privacy impact assessment (moved from Release 2, tentative: [[Release 2 – Plan]]); reporting, needs, the assistant and furniture if time allows; accessibility and security audit; user acceptance testing; French admin guide and handover ([project overview](https://github.com/B-A-D-R-SL/iris/blob/main/docs/01-project/overview.md#releases)).
 
 Also due April 13, 2027: the final group presentation, peer evaluations and stakeholder feedback.
 

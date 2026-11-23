@@ -1,4 +1,4 @@
-**Status: draft.** These are the terms of use for the hosted Iris service. The draft was approved by B.A.D.R., recorded by the team on November 17, 2026. It has not been reviewed by a lawyer. Before the Release 2 pilot, B.A.D.R. still has to have it checked by a lawyer, adopt it formally (board or delegated authority) and publish the French and English versions in the app. Until then nobody is asked to accept it, because Release 1 runs only on fictional data and has no public deployment.
+**Status: draft.** These are the terms of use for the hosted Iris service. The draft was approved by B.A.D.R., recorded by the team on November 17, 2026. It has not been reviewed by a lawyer. Before the pilot with real households (tentatively Release 3), B.A.D.R. still has to have it checked by a lawyer, adopt it formally (board or delegated authority) and publish the French and English versions in the app. Until then nobody is asked to accept it, because Release 1 runs only on fictional data and has no public deployment.
 
 ## Two different licences
 

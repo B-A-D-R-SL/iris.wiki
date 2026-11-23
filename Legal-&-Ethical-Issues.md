@@ -12,7 +12,7 @@ Status on November 17, 2026. This is the team's understanding, not a legal opini
 | Stakeholder Responsibilities and Liability Limitation form | Signed; submitted privately to the instructor (it carries signatures) | [[Stakeholder]], [[Stakeholder Responsibilities]] |
 | Sponsorship Acknowledgement form | Signed; submitted privately | [[Stakeholder]] |
 | Concordia IP opt-out | Not needed: the course outline says it isn't required when the project uses the MIT licence | [[Copyright & IP]] |
-| NDA | None for Release 1 (fictional data only). A confidentiality agreement is required before the Release 2 pilot | [[NDA]] |
+| NDA | None for Release 1 (fictional data only). A confidentiality agreement is required before the pilot with real households (tentatively Release 3) | [[NDA]] |
 | Terms of use for the hosted service | Draft approved by B.A.D.R.; lawyer review and formal adoption before the pilot | [[End-User License Agreement]], [[User Consent]] |
 
 The MIT licence covers the code only. It gives no right to household data, uploaded documents, B.A.D.R.'s name and logo, the cities' logos or partner store logos ([[Copyright & IP]]). Third-party packages keep their own licences ([[External Libraries]]); a third-party notices file is still to be produced for the handover.
@@ -23,7 +23,7 @@ B.A.D.R. is responsible for the personal information in Iris under the *Act resp
 
 | Obligation | Section | What Iris does or will do |
 | --- | --- | --- |
-| A person in charge of personal information, with published contact details | s. 3.1 | **Nadia Misraoui, General Coordinator of B.A.D.R.**, is the person in charge; Iris shows her as its privacy officer. The Act gives this role to the person with the highest authority, who may delegate it in writing. Her name, title and phone number will be published in Iris (privacy page [US-73 #566](https://github.com/B-A-D-R-SL/iris/issues/566) and the [[End-User License Agreement]]) when Iris starts handling real documents, before the Release 2 pilot. Until then Iris holds fictional data only, so it is too early |
+| A person in charge of personal information, with published contact details | s. 3.1 | **Nadia Misraoui, General Coordinator of B.A.D.R.**, is the person in charge; Iris shows her as its privacy officer. The Act gives this role to the person with the highest authority, who may delegate it in writing. Her name, title and phone number will be published in Iris (privacy page [US-73 #566](https://github.com/B-A-D-R-SL/iris/issues/566) and the [[End-User License Agreement]]) when Iris starts handling real documents, before the pilot with real households. Until then Iris holds fictional data only, so it is too early |
 | Privacy impact assessment for an information-system project | s. 3.3 | B.A.D.R. signs it before any real data (PRV-09, [SET-23 #414](https://github.com/B-A-D-R-SL/iris/issues/414)) |
 | Collect only what is necessary; say why | ss. 5, 8 | Only line 199 of the notice; no SIN, immigration status or document number (PRV-01, built) |
 | Clear consent per purpose | ss. 9.1, 14 | Walk-in verbal consent stored with its text version (built); online consent per purpose ([US-20 #472](https://github.com/B-A-D-R-SL/iris/issues/472)) |

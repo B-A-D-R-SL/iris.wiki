@@ -137,6 +137,7 @@
 
 ## Release 2
 - [[Release 2 Overview]]: planned pages and due dates for Iterations 5 to 8
+- [[Release 2 – Plan]]: items, points and deployment by iteration (tentative)
 
 ### Iteration 5
 - [[Iteration 5 – Plan]]

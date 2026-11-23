@@ -34,4 +34,4 @@ As of November 17, 2026:
 
 - **Release 1** (due November 17, 2026): 20 user stories delivered and approved by B.A.D.R. See [[Release 1 Overview]], [[Iteration 4 – Summary]] and [[Iteration 4 – Sign-Off]].
 - **Not yet done:** staging is not deployed (Azure subscription activation is pending), and households can't browse and reserve in a running instance until their accounts are linked to their files (US-93). US-93 and the subscription follow-up are on [[Iteration 5 – Plan]].
-- **Next:** Iteration 5, November 18 to December 1, 2026, the first iteration of Release 2 ([[Release 2 Overview]]). All iterations and their pages are in the sidebar under Iterations & Releases; who did what is on [[Contributions]].
+- **Next:** Iteration 5, November 18 to December 1, 2026, the first iteration of Release 2 ([[Release 2 Overview]], [[Release 2 – Plan]]). All iterations and their pages are in the sidebar under Iterations & Releases; who did what is on [[Contributions]].
