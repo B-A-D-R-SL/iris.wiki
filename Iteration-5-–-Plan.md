@@ -2,7 +2,7 @@
 
 **Goal:** a light iteration. Link walk-in households to their accounts so they can browse and reserve (US-93), fix one small walk-in issue (FIX-27), give every other team member one small story or fix, and close the loose ends left from Release 1. The larger Release 2 work (testing, security and online registration) is planned for Iteration 7, December 16, 2026 to January 19, 2027, the longest iteration of the release, and Iteration 8 ([[Release 2 – Plan]]; [Iteration 5 milestone](https://github.com/B-A-D-R-SL/iris/milestone/35)).
 
-This plan was written on November 17, 2026 from the milestone, the open issues, [[Iteration 4 – Retrospective]] and [[Iteration 4 – Stakeholder Review]], and updated on November 23, 2026, when items 3 to 10 were added, FIX-27 was assigned and the later iterations were aligned with [[Release 2 – Plan]].
+This plan was written on November 17, 2026 from the milestone, the open issues, [[Iteration 4 – Retrospective]] and [[Iteration 4 – Stakeholder Review]], and updated on November 23, 2026, when items 3 to 10 were added, FIX-27 was assigned and the later iterations were aligned with [[Release 2 – Plan]]; FIX-36 (item 11) brings the repository docs in line with it.
 
 ## In the milestone
 
@@ -20,6 +20,7 @@ Points, priority and risk come from each issue; the owner is the assignee.
 | 8 | [US-15 Store manager edits store details](https://github.com/B-A-D-R-SL/iris/issues/455), with unit-tests task [#753](https://github.com/B-A-D-R-SL/iris/issues/753) | 2 | @leonlolleonlol | Should | Low |
 | 9 | [US-40 Estimated value per listing](https://github.com/B-A-D-R-SL/iris/issues/511), with unit-tests task [#755](https://github.com/B-A-D-R-SL/iris/issues/755) | 2 | @RyanCheung03 | Should | Low |
 | 10 | [FIX-35 Split PartnerApply and PartnerApplications under the size limits](https://github.com/B-A-D-R-SL/iris/issues/758), part of FIX-28 | 1 | @Reuven01 | Should | Low |
+| 11 | [FIX-36 Align the repository docs with the tentative Release 2 deployment target](https://github.com/B-A-D-R-SL/iris/issues/759), PR [#774](https://github.com/B-A-D-R-SL/iris/pull/774) | 1 | @MassPaol | Should | Low |
 
 US-93 goes first: its risk is high (a wrong link would show one household's file to someone else), and the household flows of Release 1 depend on it.
 
@@ -51,9 +52,9 @@ Items 3 to 10 were chosen on November 23 to fit the winter break: each is 1 or 2
 | --- | --- |
 | Iteration 4 velocity, all items | 137 |
 | Iteration 4 velocity, user stories only | 43 |
-| Iteration 5 plan | 21 |
+| Iteration 5 plan | 22 |
 
-Iteration 5 is deliberately small: 21 points against 137 in Iteration 4 (7 when it was first planned on November 17).
+Iteration 5 is deliberately small: 22 points against 137 in Iteration 4 (7 when it was first planned on November 17).
 
 ## Stakeholder review
 

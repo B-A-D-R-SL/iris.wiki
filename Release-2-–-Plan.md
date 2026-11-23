@@ -4,7 +4,7 @@
 
 **Goal:** Release 2 ends with Iris deployed on Azure, privately. The team and B.A.D.R. use it with fictional data, and it is not open to the public. On it, a household can create an account, apply online and have its notice of assessment read by AI. A clean file is approved automatically; any other file goes to the staff review queue. Priority tiers decide who sees listings first, no-shows earn strikes, and staff sign in with two factors.
 
-**Load:** Iterations 5 and 6 are light (about 21 points each) because they fall at the end of the fall term and during final exams. Most of the work is in Iteration 7, which covers the winter break, and Iteration 8, which ends with the deployment and the release.
+**Load:** Iterations 5 and 6 are light (about 22 points each) because they fall at the end of the fall term and during final exams. Most of the work is in Iteration 7, which covers the winter break, and Iteration 8, which ends with the deployment and the release.
 
 Written on November 23, 2026 from the milestones, the open issues, [[Iteration 5 – Plan]], [[Deployment Plan]] and [[Release Strategy]]. The team confirms each iteration's items and owners at its planning meeting and records any change on this page, with its date.
 
@@ -14,11 +14,11 @@ Written on November 23, 2026 from the milestones, the open issues, [[Iteration 5
 
 | Iteration | Dates | Committed points | Focus | Deployment step |
 | --- | --- | --- | --- | --- |
-| 5 | November 18 to December 1, 2026 | 21 | Link walk-in households to their accounts; one small item per person | Follow up on B.A.D.R.'s Microsoft case |
+| 5 | November 18 to December 1, 2026 | 22 | Link walk-in households to their accounts; one small item per person | Follow up on B.A.D.R.'s Microsoft case |
 | 6 | December 2 to 15, 2026 (final exams) | 22 | Small items with no open dependencies; first step of online registration | Choose the Azure subscription on December 2 |
 | 7 | December 16, 2026 to January 19, 2027 (winter break) | 63 | Online registration with AI reading, review queue, priority tiers, two-factor sign-in, end-to-end tests | First deployment to private Azure staging |
 | 8 | January 20 to February 5, 2027 | 43 (+14 stretch) | Automatic approval, strikes, privacy requests, load test, usability pilot | Deploy Release 2, record it, tag `Release2` |
-| **Release 2** | | **149** | | |
+| **Release 2** | | **150** | | |
 
 For comparison, Release 1 closed 36 points in Iteration 2, 49 in Iteration 3 and 137 in Iteration 4 (43 of them user stories). Every item's dependencies are closed or planned in an earlier iteration, or earlier in the same iteration where the table says so.
 
@@ -52,7 +52,8 @@ The end of the fall term, so this iteration is light: US-93, plus one small item
 | [US-15 Store manager edits store details](https://github.com/B-A-D-R-SL/iris/issues/455) | 2 | Fairness & partners | Should | Small: reuses the admin store form |
 | [US-40 Estimated value per listing](https://github.com/B-A-D-R-SL/iris/issues/511) | 2 | Goods | Should | Small: categories already have a default value |
 | [FIX-35 Split PartnerApply and PartnerApplications under the size limits](https://github.com/B-A-D-R-SL/iris/issues/758) | 1 | Fairness & partners | Should | The partner screens' part of FIX-28 |
-| **Total** | **21** | | | |
+| [FIX-36 Align the repository docs with the tentative Release 2 deployment target](https://github.com/B-A-D-R-SL/iris/issues/759), PR [#774](https://github.com/B-A-D-R-SL/iris/pull/774) | 1 | Platform & setup | Should | Brings the repository docs in line with this plan |
+| **Total** | **22** | | | |
 
 ## Iteration 6: December 2 to 15, 2026
 
