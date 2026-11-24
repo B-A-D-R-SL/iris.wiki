@@ -10,7 +10,7 @@ AI usage record for the course rubric ("Responsible use of AI-generated code"); 
 | 2 | Oct 7 to 20 | 10 | 50% or more: 10 | ChatGPT: 7; Claude Code: 3; OpenAI Codex: 2 | [[Iteration 2 – AI Usage]] |
 | 3 | Oct 21 to Nov 3 | 12 | 50% or more: 12 | Claude Code: 8; ChatGPT: 6; OpenAI Codex: 2 | [[Iteration 3 – AI Usage]] |
 | 4 | Nov 4 to 17 | 45 (1 whose pull request, [#620](https://github.com/B-A-D-R-SL/iris/pull/620), was closed; its pages are in the wiki) | 50% or more: 45 | Claude Code: 28; OpenAI Codex: 14; ChatGPT: 5 | [[Iteration 4 – AI Usage]] |
-| 5 | Nov 18 to Dec 1 | Starts November 18 | | | [[Iteration 5 – AI Usage]] |
+| 5 | Nov 18 to Dec 1 | 1 | 50% or more: 1 | Claude Code: 1 | [[Iteration 5 – AI Usage]] |
 | **Release 1** | | **67** | 50% or more: 67 | Claude Code: 39; ChatGPT: 18; OpenAI Codex: 18 | |
 
 ## Tools we use
@@ -18,7 +18,7 @@ AI usage record for the course rubric ("Responsible use of AI-generated code"); 
 | Tool | Used for | Entries | Directed by |
 | --- | --- | --- | --- |
 | Claude (Anthropic) | Drafting the first planning material: requirements, backlog structure, diagrams and documentation drafts. | Iteration 1 planning | Owners of the planning documents |
-| Claude Code (Anthropic) | Writing code, tests and documents in the repository for an assigned issue, under the owner's direction. | 39 | @ammarranko, @Anthony4044, @DaniK1001, @Lemonada10, @markantoun0, @MassPaol, @Reuven01, @RyanCheung03, @VladShteren |
+| Claude Code (Anthropic) | Writing code, tests and documents in the repository for an assigned issue, under the owner's direction. | 40 | @ammarranko, @Anthony4044, @DaniK1001, @Lemonada10, @markantoun0, @MassPaol, @Reuven01, @RyanCheung03, @VladShteren |
 | ChatGPT (OpenAI) | Writing code, tests, configuration and documentation for an assigned issue; debugging; French/English terminology. | 18 | @ammarranko, @DaniK1001, @leonlolleonlol, @markantoun0, @Reuven01, @RyanCheung03, @VladShteren |
 | OpenAI Codex | Writing code, tests and documentation in the repository for an assigned issue, under the owner's direction. | 18 | @Anthony4044, @DaniK1001, @Lemonada10, @leonlolleonlol, @markantoun0, @Reuven01, @VladShteren |
 
