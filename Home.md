@@ -14,11 +14,11 @@
 
 ---
 
-## 🌱 About Iris
+## About Iris
 
 Iris is a phone-first, bilingual web app for **B.A.D.R.**, a Montréal nonprofit supporting individuals and families in vulnerable situations. It verifies that households are eligible for help and gets surplus food and goods to them.
 
-## 🧭 Start here
+## Start here
 
 - [[Introduction]]: the problem and our objectives
 - [[Project Overview]]: how Iris works and who uses it
