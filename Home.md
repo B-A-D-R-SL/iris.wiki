@@ -36,3 +36,12 @@ As of November 17, 2026:
 - **Done in Iteration 5 so far:** US-93 ([#704](https://github.com/B-A-D-R-SL/iris/issues/704), merged November 25, 2026 in [#798](https://github.com/B-A-D-R-SL/iris/pull/798)) links an approved walk-in household's account to its file, so households can browse and reserve in a running instance. B.A.D.R. has signed it off.
 - **Not yet done:** staging is not deployed (Azure subscription activation is pending). The subscription follow-up is on [[Iteration 5 – Plan]].
 - **Next:** Iteration 5, November 18 to December 1, 2026, the first iteration of Release 2 ([[Release 2 Overview]], [[Release 2 – Plan]]). All iterations and their pages are in the sidebar under Iterations & Releases; who did what is on [[Contributions]].
+
+
+***
+
+## Grades
+
+[Grades](https://liveconcordia.sharepoint.com/:f:/t/SOEN490CapstoneF26-W27/IgBNzhEcylrCQ5aP5zDbt3AnAScfrcQYMrS8OD5nIti2Hl4?e=hIWlKh)
+
+You need to log in with your Concordia credentials
