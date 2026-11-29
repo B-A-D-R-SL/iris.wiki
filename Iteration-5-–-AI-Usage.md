@@ -8,7 +8,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | Feature | Directed by | AI tool | Level | Pull request |
 | --- | --- | --- | --- | --- |
 | [US-93 Link a walk-in household to its Iris account](#us-93-link-a-walk-in-household-to-its-iris-account) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#798](https://github.com/B-A-D-R-SL/iris/pull/798) |
-| [US-73 Plain-language privacy page](#us-73-plain-language-privacy-page) | @markantoun0 | OpenAI Codex | 50% or more | Pending |
+| [US-73 Plain-language privacy page](#us-73-plain-language-privacy-page) | @markantoun0 | OpenAI Codex | 50% or more | [#805](https://github.com/B-A-D-R-SL/iris/pull/805) |
 
 ## User stories
 
