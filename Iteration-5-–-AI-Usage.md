@@ -81,6 +81,33 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 </details>
 
+### US-73 Plain-language privacy page
+
+**Story** [#566](https://github.com/B-A-D-R-SL/iris/issues/566) · **Pull request** Pending · **Directed by** @markantoun0 · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** Codex reviewed the repo and wiki, built the bilingual privacy page, and wrote the tests. Mark supplied the final privacy contact.
+
+**How we verified it**
+
+- `PrivacyPage.test.tsx` checks both languages, both public entry points, contact links, and access when the session check fails. All 1,100 frontend tests passed, with 100% line coverage for the page and route.
+
+**Problems found and corrections**
+
+- Clarified the French wording about where AI notice reading happens. Updated the contact information after verifying the correctness with Ammar.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `frontend/src/areas/public/pages/PrivacyPage.tsx`
+- `frontend/src/areas/public/pages/PrivacyPage.test.tsx`
+- `frontend/src/app/routes/publicRoutes.tsx`
+- `frontend/src/shared/i18n/en/common.json`
+- `frontend/src/shared/i18n/en/public.json`
+- `frontend/src/shared/i18n/fr/common.json`
+- `frontend/src/shared/i18n/fr/public.json`
+
+</details>
+
 ## Setup and tooling
 
 ## Fixes
