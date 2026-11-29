@@ -9,6 +9,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | --- | --- | --- | --- | --- |
 | [US-93 Link a walk-in household to its Iris account](#us-93-link-a-walk-in-household-to-its-iris-account) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#798](https://github.com/B-A-D-R-SL/iris/pull/798) |
 | [US-73 Plain-language privacy page](#us-73-plain-language-privacy-page) | @markantoun0 | OpenAI Codex | 50% or more | [#805](https://github.com/B-A-D-R-SL/iris/pull/805) |
+| [US-15 Store manager edits store details](#us-15-store-manager-edits-store-details) | @leonlolleonlol | OpenAI Codex | 50% or more | [#804](https://github.com/B-A-D-R-SL/iris/pull/804) |
 
 ## User stories
 
@@ -106,6 +107,56 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/i18n/en/public.json`
 - `frontend/src/shared/i18n/fr/common.json`
 - `frontend/src/shared/i18n/fr/public.json`
+
+</details>
+
+### US-15 Store manager edits store details
+
+**Story** [#455](https://github.com/B-A-D-R-SL/iris/issues/455) (unit-tests task [#753](https://github.com/B-A-D-R-SL/iris/issues/753)) · **Pull request** [#804](https://github.com/B-A-D-R-SL/iris/pull/804) · **Directed by** @leonlolleonlol · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** Under Leon’s direction, Codex drafted the plan and built the bilingual store profile page, its GET and PATCH endpoints, the regression tests and the documentation. Leon approved the scope of manager self-service. Managers can change the phone, contact email, weekly opening hours and pickup instructions of their assigned store. Codex incorporated the review fixes Leon accepted.
+
+**How we verified it**
+
+- `test_store_profile_api.py`, `test_store_profile_service.py`, `test_store_profile_preconditions.py` and `test_endpoint_access.py` cover manager-only access, store ownership, protected fields, audit rollback and stale saves.
+- `StoreProfile.test.tsx`, `StoreProfileHours.test.tsx`, `profileApi.test.ts` and `profileForm.test.ts` cover the bilingual form, the exact PATCH request, cached access refusals, draft retention, schedule conflicts and request timeouts.
+- CodeRabbit reviewed the implementation and tests. @DaniK1001 requested changes for five cases involving stale drafts and requests, then approved the PR after the fixes. [CodeRabbit review](https://github.com/B-A-D-R-SL/iris/pull/804#pullrequestreview-6100122729) · [Danny’s review](https://github.com/B-A-D-R-SL/iris/pull/804#pullrequestreview-6101657166) · [Approval](https://github.com/B-A-D-R-SL/iris/pull/804#pullrequestreview-6104870043)
+- Final CI passed 4,038 backend tests at 96.95% coverage and 1,151 frontend tests at 96.75% line coverage. The SonarQube Cloud quality gate passed. [Backend](https://github.com/B-A-D-R-SL/iris/actions/runs/46237000930/job/141265132426) · [Frontend](https://github.com/B-A-D-R-SL/iris/actions/runs/46237000930/job/141265132393) · [Quality gate](https://sonarcloud.io/dashboard?id=B-A-D-R-SL_iris&pullRequest=804)
+
+**Problems found and corrections**
+
+- CodeRabbit found that replacing a legacy schedule could discard its notes and that a save error could linger after the manager corrected a field. The API now preserves legacy notes, and the form clears the stale banner while preserving focus and the other field errors. [Fix](https://github.com/B-A-D-R-SL/iris/commit/0d1b69c)
+- Danny found that a draft could write to the wrong store after reassignment and that a full-week save could overwrite someone else’s newer hours. The API now checks the draft’s store and original schedule version before writing. Both conflicts return `409`. The form keeps the draft during a schedule conflict. [Fix](https://github.com/B-A-D-R-SL/iris/commit/7347a13)
+- Danny also found that a failed refetch could leave the cached form editable, fresh data could leave pristine fields stale, and query cancellation could bypass the GET timeout. The form now honors access refusals, refreshes pristine values, preserves active drafts and combines cancellation with the 15-second timeout. [Fix](https://github.com/B-A-D-R-SL/iris/commit/7347a13)
+- CodeRabbit flagged generic validation assertions, a partial match on the API error fields and long test-suite wrappers. The tests now check specific validation messages and the exact error fields, and the suites were regrouped. [Validation assertions](https://github.com/B-A-D-R-SL/iris/commit/bfd36e6) · [Suite regrouping](https://github.com/B-A-D-R-SL/iris/commit/7347a13) · [Exact error fields](https://github.com/B-A-D-R-SL/iris/commit/b1a0ae5)
+- The four-field save test timed out in CI. It now sets each field in one event and still checks the complete PATCH request. It finished in about one second in final CI. [Fix](https://github.com/B-A-D-R-SL/iris/commit/b1a0ae5)
+- CodeRabbit suggested removing the frontend role and cache guards. We kept them because the server authorizes reads and writes, and the guards prevent stale profile data from appearing when the session changes or the API refuses a read. [Pre-merge warning](https://github.com/B-A-D-R-SL/iris/pull/804#issuecomment-7245787305)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/iris/urls.py`
+- `backend/modules/accounts/queries.py`
+- `backend/modules/stores/README.md`
+- `backend/modules/stores/api/profile_{serializers,urls,views}.py`
+- `backend/modules/stores/domain/profile_rules.py`
+- `backend/modules/stores/locale/fr/LC_MESSAGES/django.{po,mo}`
+- `backend/modules/stores/{permissions,queries,services,store_updates}.py`
+- `backend/modules/stores/tests/test_{profile_rules,store_profile_api,store_profile_preconditions,store_profile_service}.py`
+- `backend/tests/test_endpoint_access.py`
+- `docs/02-requirements/{business-rules,forms-and-fields}.md`
+- `docs/03-design/{api,database-schema}.md`
+- `frontend/src/app/navigation{,.test}.ts`
+- `frontend/src/app/routes/storeRoutes.tsx`
+- `frontend/src/areas/store/components/StoreProfileForm.tsx`
+- `frontend/src/areas/store/pages/StoreProfile{,.test}.tsx`
+- `frontend/src/areas/store/pages/StoreProfileHours.test.tsx`
+- `frontend/src/features/stores/OpeningHoursField.tsx`
+- `frontend/src/features/stores/{profileApi,profileForm}{,.test}.ts`
+- `frontend/src/features/stores/{storeForm,useStoreProfileEditor}.ts`
+- `frontend/src/shared/api/generated.d.ts`
+- `frontend/src/shared/i18n/{en,fr}/{common,store}.json`
+- `frontend/src/test/storeProfile.ts`
 
 </details>
 
