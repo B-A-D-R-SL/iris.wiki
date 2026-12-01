@@ -10,6 +10,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-93 Link a walk-in household to its Iris account](#us-93-link-a-walk-in-household-to-its-iris-account) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#798](https://github.com/B-A-D-R-SL/iris/pull/798) |
 | [US-73 Plain-language privacy page](#us-73-plain-language-privacy-page) | @markantoun0 | OpenAI Codex | 50% or more | [#805](https://github.com/B-A-D-R-SL/iris/pull/805) |
 | [US-15 Store manager edits store details](#us-15-store-manager-edits-store-details) | @leonlolleonlol | OpenAI Codex | 50% or more | [#804](https://github.com/B-A-D-R-SL/iris/pull/804) |
+| [US-40 Estimated value per listing](#us-40-estimated-value-per-listing) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#808](https://github.com/B-A-D-R-SL/iris/pull/808) |
 
 ## User stories
 
@@ -157,6 +158,49 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/api/generated.d.ts`
 - `frontend/src/shared/i18n/{en,fr}/{common,store}.json`
 - `frontend/src/test/storeProfile.ts`
+
+</details>
+
+### US-40 Estimated value per listing
+
+**Story** [#511](https://github.com/B-A-D-R-SL/iris/issues/511) (task [#755](https://github.com/B-A-D-R-SL/iris/issues/755)) · **Pull request** [#808](https://github.com/B-A-D-R-SL/iris/pull/808) · **Directed by** @RyanCheung03 · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code traced the requirement through the team pack, US-33 and the existing code, then wrote the valuation rule (BR-LIST-006), the `estimated_values` query, the posting-form hint in French and English, the doc updates and the tests. I decided that a typed value is per unit, that the category default is applied when the value is read and never saved, and that the form shows a hint rather than a new label.
+
+**How we verified it**
+
+- `test_valuation_rules.py`: the store's value wins, an empty value uses the category default, a typed $0 stays $0, and the largest value × largest quantity doesn't overflow.
+- `test_estimated_values.py`: every listing status; changing a category default re-values only listings without a value of their own; unknown IDs are left out; one query for several listings.
+- `test_post_listing_api.py`: posts through the API with and without a value and reads it back from the database.
+- `NewListing.test.tsx`: the hint is announced with the field in both languages, and an empty value is still sent as null.
+- Manual check: posted a Bakery listing with no value; it was saved as null and read back as $4.00 per unit, $20.00 in total.
+
+**Problems found and corrections**
+
+- The first frontend version passed new props from `NewListingForm` and broke the 50-line ESLint limit; `ConfirmSection` now looks up the chosen category itself.
+- The new test file's factory calls failed mypy; they now use typed `cast` helpers like the other listings tests.
+- The French hint test failed on the non-breaking space before "$"; it now matches any space there.
+- The frontend container ran stale code because it only picks up changes while `docker compose watch` runs; frontend checks were re-run against the real working tree.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/listings/domain/valuation.py`
+- `backend/modules/listings/queries.py`
+- `backend/modules/listings/api/serializers.py`
+- `backend/modules/listings/README.md`
+- `backend/modules/listings/tests/test_valuation_rules.py`
+- `backend/modules/listings/tests/test_estimated_values.py`
+- `backend/modules/listings/tests/test_post_listing_api.py`
+- `frontend/src/areas/store/components/NewListingSections.tsx`
+- `frontend/src/areas/store/pages/NewListing.tsx`
+- `frontend/src/areas/store/pages/NewListing.test.tsx`
+- `frontend/src/shared/i18n/en/store.json`
+- `frontend/src/shared/i18n/fr/store.json`
+- `docs/02-requirements/business-rules.md`
+- `docs/02-requirements/forms-and-fields.md`
+- `docs/03-design/database-schema.md`
+- `docs/guides/listing-posting.md`
 
 </details>
 
