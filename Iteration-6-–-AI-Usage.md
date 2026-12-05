@@ -15,14 +15,14 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 **Story** [#426](https://github.com/B-A-D-R-SL/iris/issues/426) (task [#760](https://github.com/B-A-D-R-SL/iris/issues/760)) · **Pull request** [#811](https://github.com/B-A-D-R-SL/iris/pull/811) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
 
-**What AI helped with.** Claude Code wrote the online sign-up and the mandatory email confirmation: the allauth signup form and settings, the receiver and migration that keep existing accounts signing in, the US-93 refusal for unconfirmed accounts, the `/sign-up` and `/verify-email` pages, sign-in's unconfirmed message, tests and docs. I chose mandatory confirmation that blocks sign-in, refusing staff links to unconfirmed accounts, and a confirm button instead of confirming on load.
+**What AI helped with.** Claude Code wrote the online sign-up and the mandatory email confirmation: the allauth signup form and settings, the opt-in email trust and the migration that keep existing accounts signing in, invitations that replace an unconfirmed sign-up, the `account_exists` email, the US-93 refusal for unconfirmed accounts, the `/sign-up` and `/verify-email` pages, sign-in's unconfirmed message, tests and docs. I chose mandatory confirmation that blocks sign-in, refusing staff links to unconfirmed accounts, and a confirm button instead of confirming on load.
 
 **How we verified it**
 
 - `modules/accounts/tests/signup/`: every field rule, the 24-hour boundary (24 h confirms, 24 h + 1 s is refused), same and other browser, a key used twice, each signed-in role, the same answer for an existing email, and a PostgreSQL journey from sign-up to `GET /api/me/` with a mixed-case email.
-- `test_trusted_emails.py` (no existing account path is locked out) and `households/tests/linking/test_unconfirmed_account.py` (staff cannot link an unconfirmed account, in both languages).
+- `test_trusted_emails.py` (no existing account path is locked out, and an account saved any other way must confirm), `signup/test_invitation_after_signup.py` and `households/tests/linking/test_unconfirmed_account.py` (staff cannot link an unconfirmed account, in both languages).
 - Frontend `SignUp.test.tsx`, `VerifyEmail.test.tsx`, `SignIn.unconfirmed.test.tsx`, `signup.test.ts`, with axe checks; the flow was walked once in the running app with Mailpit.
-- A fresh AI reviewer read the whole branch before the PR; its findings are below. Teammate review: requested from @ammarranko on [#811](https://github.com/B-A-D-R-SL/iris/pull/811); its comments and the corrections are added here before merge.
+- A fresh AI reviewer read the whole branch before the PR; its findings are below. Teammate review: @ammarranko's [review](https://github.com/B-A-D-R-SL/iris/pull/811#pullrequestreview-6200961135) requested four changes; they and the corrections are below.
 
 **Problems found and corrections**
 
@@ -35,11 +35,17 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - CodeRabbit [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4808955983) that the staff refusal message offered a password reset instead of confirming, but a reset does not confirm the email. Confirming is now the required step, and the reset an extra step for someone who did not create the account ([5bf422a](https://github.com/B-A-D-R-SL/iris/commit/5bf422a6383d4a11a3a64b8e5a1f3779b9853076)). We rejected its [suggestion](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4808956000) to drop the reset: confirming alone would leave the account with a password another person set.
 - CodeRabbit [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4808955988) that the sign-up "check the fields" notice stayed after the visitor fixed the fields. Any edit now clears it ([27bfa11](https://github.com/B-A-D-R-SL/iris/commit/27bfa11004c252f5398aa259607af48bbeae5b96)), and a new test in `SignUp.test.tsx` covers it.
 - CodeRabbit [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4808956006) that the unconfirmed sign-in message said a new link was sent, even within the 3-minute wait when none is. It now says the link stays valid 24 hours and that signing in again after 3 minutes sends a new one ([f7066a5](https://github.com/B-A-D-R-SL/iris/commit/f7066a5a54aebbcce3f36440d2932d734c22dc6b)).
+- @ammarranko [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4809439454) that an online sign-up nobody confirmed blocked every invitation for that email for good. Accepting an invitation now replaces an unconfirmed account, because the link proves the email; a confirmed account, or one other records point to, keeps it ([c36fc5d](https://github.com/B-A-D-R-SL/iris/commit/c36fc5d4b5f3242a8f18b02289a73c333fe58ccf)). The first test of the fix showed the invitation preflight refused the same case, so walk-in approval skipped its invitation; `test_invitation_after_signup.py` covers both.
+- @ammarranko [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4809439460) that new accounts were trusted unless an unsaved flag, set in one place, said otherwise, so any other way of creating an account would silently skip confirmation. Trust is now opt-in: only `create_user`, `seed` and `create_dev_admin` confirm the email ([ffc221a](https://github.com/B-A-D-R-SL/iris/commit/ffc221a4aacbd8e6255e3a6e22d88add84fd0ae6)), and a test checks that an account saved any other way has no verified address.
+- @ammarranko [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4809439463) that dropping allauth's "account already exists" email protected nothing, since it goes only to the address's owner, and left the owner no way to find out. This corrects our choice: it is now the bilingual `account_exists` email with a password-reset link ([8bc17bc](https://github.com/B-A-D-R-SL/iris/commit/8bc17bc0f50b314bb0b0f4cedf526acd36b0e00c)).
+- @ammarranko [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4809439465) that an existing email got its answer faster, because allauth skips hashing the password, so the timing revealed which emails have accounts. The form now hashes on that path too ([ecf1cde](https://github.com/B-A-D-R-SL/iris/commit/ecf1cdeaeaf622429da408ca34a4edf030f71bd1)); a test counts one hash on both paths and failed before the fix.
 - Deferred: CodeRabbit [asked](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4808955993) for the terms link to open the terms of use, not only the privacy policy. The terms exist only as an English draft ([[End-User License Agreement]]), and Iris must show an approved French version first (Charter of the French language, s. 55).
 
 <details>
 <summary>Files with substantial AI help</summary>
 
+- `backend/iris/management/commands/create_dev_admin.py`
+- `backend/iris/management/commands/seed.py`
 - `backend/iris/observability.py`
 - `backend/iris/settings/base.py`
 - `backend/modules/accounts/README.md`
@@ -49,6 +55,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `backend/modules/accounts/migrations/0007_confirm_existing_emails.py`
 - `backend/modules/accounts/models.py`
 - `backend/modules/accounts/queries.py`
+- `backend/modules/accounts/services.py`
 - `backend/modules/accounts/signals.py`
 - `backend/modules/accounts/tests/signup/__init__.py`
 - `backend/modules/accounts/tests/signup/conftest.py`
@@ -56,6 +63,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `backend/modules/accounts/tests/signup/test_access.py`
 - `backend/modules/accounts/tests/signup/test_confirmation.py`
 - `backend/modules/accounts/tests/signup/test_fields.py`
+- `backend/modules/accounts/tests/signup/test_invitation_after_signup.py`
 - `backend/modules/accounts/tests/signup/test_journey.py`
 - `backend/modules/accounts/tests/test_account_for_email.py`
 - `backend/modules/accounts/tests/test_accounts.py`
@@ -67,10 +75,19 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `backend/modules/households/locale/fr/LC_MESSAGES/django.po`
 - `backend/modules/households/tests/linking/test_unconfirmed_account.py`
 - `backend/modules/notifications/README.md`
+- `backend/modules/notifications/rendering.py`
 - `backend/modules/notifications/templates/notifications/en/account_confirmation_body.txt`
+- `backend/modules/notifications/templates/notifications/en/account_exists_body.txt`
+- `backend/modules/notifications/templates/notifications/en/account_exists_subject.txt`
 - `backend/modules/notifications/templates/notifications/fr/account_confirmation_body.txt`
+- `backend/modules/notifications/templates/notifications/fr/account_exists_body.txt`
+- `backend/modules/notifications/templates/notifications/fr/account_exists_subject.txt`
+- `backend/modules/notifications/tests/test_email_privacy.py`
+- `backend/modules/notifications/tests/test_rendering.py`
 - `backend/pyproject.toml`
 - `backend/tests/test_observability.py`
+- `backend/tests/test_platform_setup.py`
+- `backend/tests/test_seed.py`
 - `docs/02-requirements/business-rules.md`
 - `docs/03-design/api.md`
 - `docs/03-design/database-schema.md`
