@@ -40,6 +40,7 @@
   - [[Iteration 3 – AI Usage]]
   - [[Iteration 4 – AI Usage]]
   - [[Iteration 5 – AI Usage]]
+  - [[Iteration 6 – AI Usage]]
 
 ---
 
@@ -142,6 +143,9 @@
 ### Iteration 5
 - [[Iteration 5 – Plan]]
 - [[Iteration 5 – AI Usage]]
+
+### Iteration 6
+- [[Iteration 6 – AI Usage]]
 
 ### Iteration 7
 - [[Pilot Usability Testing]]
