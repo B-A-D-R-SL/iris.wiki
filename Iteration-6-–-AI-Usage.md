@@ -22,7 +22,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `modules/accounts/tests/signup/`: every field rule, the 24-hour boundary (24 h confirms, 24 h + 1 s is refused), same and other browser, a key used twice, each signed-in role, the same answer for an existing email, and a PostgreSQL journey from sign-up to `GET /api/me/` with a mixed-case email.
 - `test_trusted_emails.py` (no existing account path is locked out, and an account saved any other way must confirm), `signup/test_invitation_after_signup.py` and `households/tests/linking/test_unconfirmed_account.py` (staff cannot link an unconfirmed account, in both languages).
 - Frontend `SignUp.test.tsx`, `VerifyEmail.test.tsx`, `SignIn.unconfirmed.test.tsx`, `signup.test.ts`, with axe checks; the flow was walked once in the running app with Mailpit.
-- A fresh AI reviewer read the whole branch before the PR; its findings are below. Teammate review: @ammarranko's [review](https://github.com/B-A-D-R-SL/iris/pull/811#pullrequestreview-6200961135) requested four changes; they and the corrections are below.
+- A fresh AI reviewer read the whole branch before the PR; its findings are below. Teammate review: @ammarranko's [review](https://github.com/B-A-D-R-SL/iris/pull/811#pullrequestreview-6200961135) requested four changes; they and the corrections are below. @ammarranko then [approved](https://github.com/B-A-D-R-SL/iris/pull/811#pullrequestreview-6208857108) the corrections before the merge.
 
 **Problems found and corrections**
 

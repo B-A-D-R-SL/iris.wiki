@@ -11,7 +11,7 @@ The MIT licence gives no right to use B.A.D.R.'s hosted service, its data or its
 
 ## Where users accept it
 
-The household account story [US-02 (#426)](https://github.com/B-A-D-R-SL/iris/issues/426) requires an "I accept the terms of use and the privacy policy" box (French text already in [public.json](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/shared/i18n/fr/public.json)). These terms are what that box will link to. Staff and partner stores will accept them when they first sign in. This is planned for Release 2 and not built yet.
+Households accept them when they create an account ([US-02 (#426)](https://github.com/B-A-D-R-SL/iris/issues/426), [PR #811](https://github.com/B-A-D-R-SL/iris/pull/811)): the sign-up form requires an "I accept the terms of use and the privacy policy" box ([SignUpFields.tsx](https://github.com/B-A-D-R-SL/iris/blob/main/frontend/src/areas/public/pages/SignUpFields.tsx)), and the account records when it was ticked (`terms_accepted_at`). For now the box links only to the privacy policy: these terms are an English draft, and Iris must show an approved French version before linking them (Charter of the French language, s. 55). Staff and partner stores will accept them when they first sign in. This is planned for Release 2 and not built yet.
 
 ---
 
