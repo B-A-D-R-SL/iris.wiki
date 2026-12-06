@@ -8,6 +8,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | Feature | Directed by | AI tool | Level | Pull request |
 | --- | --- | --- | --- | --- |
 | [US-02 Create a household account](#us-02-create-a-household-account) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#811](https://github.com/B-A-D-R-SL/iris/pull/811) |
+| [FIX-28 Split the screens still over the size limits](#fix-28-split-the-screens-still-over-the-size-limits) | @ammarranko | Claude Code (Anthropic) | 50% or more | [#817](https://github.com/B-A-D-R-SL/iris/pull/817) |
 
 ## User stories
 
@@ -141,5 +142,55 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/i18n/fr/household.json`
 - `frontend/src/shared/i18n/fr/public.json`
 - `frontend/src/shared/logger.ts`
+
+</details>
+
+## Fixes
+
+### FIX-28 Split the screens still over the size limits
+
+**Story** [#694](https://github.com/B-A-D-R-SL/iris/issues/694) · **Pull request** [#817](https://github.com/B-A-D-R-SL/iris/pull/817) · **Directed by** @ammarranko · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code split the last four screens held in `OVER_THE_LIMIT`: `HolderStep`, `MembersStep` and `ReviewStep` into smaller components, and `CategoryDialog`'s form and save into a `useCategorySave` hook. It then emptied the list and updated the size guide. It also wrote the tests, and the review fixes below. I chose to keep the markup, text and behaviour unchanged, and to send the household limit from the server rather than keep a copy in the screen.
+
+**How we verified it**
+
+- ESLint with `OVER_THE_LIMIT` empty: every frontend function is 50 lines or fewer, complexity 15 or less. The existing walk-in and category tests pass unchanged.
+- `CategoriesPage.test.tsx`: a 400 with no matching field, a network failure, and a 409 or 500 refusal all show in the dialog, which keeps what was typed. `WalkIn.test.tsx`: the add-person button turns off at the server's limit (15, or 3) and stays on with no limit; the review step shows "Montréal (QC) H2X 1Y4".
+- `test_household_size.py`: the draft returns the published limit, or `null` without one (BR-HH-001).
+- Each new test failed against a deliberately broken copy of the code it covers.
+- @MassPaol's [review](https://github.com/B-A-D-R-SL/iris/pull/817#pullrequestreview-6212498257) checked that each split renders the same markup, props and order, and that the tests fail when the limit check or messages are broken. It requested the changes below.
+
+**Problems found and corrections**
+
+- CodeRabbit's "Error And Edge Tests" check found that the moved save paths and the add-person limit had no tests. Tests were added ([ea9ef78](https://github.com/B-A-D-R-SL/iris/commit/ea9ef7893453fb08105cf9993abe19ad5dafb1b9), [409feae](https://github.com/B-A-D-R-SL/iris/commit/409feae0b04dfb709602e2e6c3b389238929d90b)).
+- @MassPaol found that the walk-in screen hard-coded the household limit (`MAX_OTHER_MEMBERS = 14`) while the server reads it from the RuleSet (review rules 2 and 8), and that the new test locked the copy in place. The draft now returns `max_people`, the screen uses it, and the screen no longer counts people itself ([92a1127](https://github.com/B-A-D-R-SL/iris/commit/92a1127c2c3e1ce6b7c691b874bd0bc08806e7ef)). The issue predates this fix.
+- @MassPaol [found](https://github.com/B-A-D-R-SL/iris/pull/817#discussion_r4818268446) that the review step's "(QC)" bypassed translations (review rule 7). The city line and province now come from translations ([7f3107f](https://github.com/B-A-D-R-SL/iris/commit/7f3107fc96779ef9e23c3682dd79f818d051fae8)).
+- @MassPaol [found](https://github.com/B-A-D-R-SL/iris/pull/817#discussion_r4818264177) that `useCategorySave` had no test for a refusal other than 400. A test now covers it ([1e81e79](https://github.com/B-A-D-R-SL/iris/commit/1e81e79ed0b8be8a8366353042a0621eb04d8a21)).
+- @MassPaol found that the pull request did not list `WalkIn.test.tsx` and `CategoriesPage.test.tsx`, though both are headed as AI-generated. The list now matches the file headers.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/households/api/serializers.py`
+- `backend/modules/households/tests/test_household_size.py`
+- `docs/guides/design-system.md`
+- `frontend/eslint.config.js`
+- `frontend/src/areas/staff/pages/WalkIn/AddressStep.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/HolderStep.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/MembersStep.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/ReviewStep.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/WalkIn.test.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/WalkIn.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/walkInForm.test.ts`
+- `frontend/src/areas/staff/pages/WalkIn/walkInForm.ts`
+- `frontend/src/features/categories/CategoriesPage.test.tsx`
+- `frontend/src/features/categories/CategoryDialog.tsx`
+- `frontend/src/features/categories/useCategorySave.ts`
+- `frontend/src/shared/i18n/en/household.json`
+- `frontend/src/shared/i18n/en/staff.json`
+- `frontend/src/shared/i18n/fr/household.json`
+- `frontend/src/shared/i18n/fr/staff.json`
+- `frontend/src/test/walkInNotices.tsx`
 
 </details>
