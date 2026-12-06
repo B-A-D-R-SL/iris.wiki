@@ -51,6 +51,13 @@ Each entry gives what AI did, how we verified it and what we corrected.
   - The README no longer says that email is skipped ([d0d8b76](https://github.com/B-A-D-R-SL/iris/commit/d0d8b76b157381d58cb9b5c1e7f461ddc463cb61)).
 
   We rejected its [suggestion](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4814717817) to read the 10-character password minimum from the RuleSet: it is Django's password validator setting, which the server enforces.
+- CodeRabbit's fourth review [found](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4814948508) the same conflict on invitations: if another account had verified the invited email as an extra address, acceptance hit the constraint and could never complete. `trust_email` now applies the migration's rule ([ba556b2](https://github.com/B-A-D-R-SL/iris/commit/ba556b20e60e6ae990186b168cd04cc4eb1a9465)); a test accepts such an invitation, and it raised the IntegrityError before the fix. Smaller fixes:
+  - The terms checkbox now sets `aria-invalid` when unticked; Mantine shows the error but does not set it ([326437c](https://github.com/B-A-D-R-SL/iris/commit/326437cd44df235831870cca50e68243651d6e94)).
+  - The dev admin test only counted verified addresses, and the seed test had the same gap; both now check the sign-in address ([64f8c7a](https://github.com/B-A-D-R-SL/iris/commit/64f8c7a533aac16dcd8187dba132e17be25cf62f)).
+  - BR-SIGNUP-005 and its restatements now say that an unconfirmed account whose records block its deletion is kept, and the invitation stays unused ([09f830d](https://github.com/B-A-D-R-SL/iris/commit/09f830d94e15d5542686a7a0ee348b5b4647d875)).
+  - Its size check flagged two test blocks over 50 lines; they are split ([62616ac](https://github.com/B-A-D-R-SL/iris/commit/62616acf9dfdd4bb41166499e3014f02a67f7525)).
+
+  We rejected its [suggestion](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4814948505) to make migration 0007's reverse restore the unverified copies: that would first need the owner's sign-in row unverified again, which locks the owner out while confirmation is required.
 - Deferred: CodeRabbit [asked](https://github.com/B-A-D-R-SL/iris/pull/811#discussion_r4808955993) for the terms link to open the terms of use, not only the privacy policy. The terms exist only as an English draft ([[End-User License Agreement]]), and Iris must show an approved French version first (Charter of the French language, s. 55).
 
 <details>
