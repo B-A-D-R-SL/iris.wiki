@@ -151,12 +151,12 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 **Story** [#694](https://github.com/B-A-D-R-SL/iris/issues/694) · **Pull request** [#817](https://github.com/B-A-D-R-SL/iris/pull/817) · **Directed by** @ammarranko · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
 
-**What AI helped with.** Claude Code split the last four screens held in `OVER_THE_LIMIT`: `HolderStep`, `MembersStep` and `ReviewStep` into smaller components, and `CategoryDialog`'s form and save into a `useCategorySave` hook. It then emptied the list and updated the size guide. It also wrote the tests, and the review fixes below. I chose to keep the markup, text and behaviour unchanged, and to send the household limit from the server rather than keep a copy in the screen.
+**What AI helped with.** Claude Code split the last four screens held in `OVER_THE_LIMIT`: `HolderStep`, `MembersStep` and `ReviewStep` into smaller components, and `CategoryDialog`'s form and save into a `useCategorySave` hook. It then emptied the list and updated the size guide. It also wrote the tests, and the review fixes below. I chose to keep the split's markup, text and behaviour the same, and to send the household limit from the server rather than keep a copy in the screen.
 
 **How we verified it**
 
-- ESLint with `OVER_THE_LIMIT` empty: every frontend function is 50 lines or fewer, complexity 15 or less. The existing walk-in and category tests pass unchanged.
-- `CategoriesPage.test.tsx`: a 400 with no matching field, a network failure, and a 409 or 500 refusal all show in the dialog, which keeps what was typed. `WalkIn.test.tsx`: the add-person button turns off at the server's limit (15, or 3) and stays on with no limit; the review step shows "Montréal (QC) H2X 1Y4".
+- ESLint with `OVER_THE_LIMIT` empty: every frontend function is 50 lines or fewer, complexity 15 or less. The other existing walk-in and category tests still pass; `walkInForm.test.ts` "allows 14 other people and refuses a 15th" is replaced, since the screen no longer counts people.
+- `CategoriesPage.test.tsx`: a 400 with no matching field, a network failure, and a 409 or 500 refusal all show in the dialog, which keeps what was typed. `WalkInMembers.test.tsx`: the add-person button turns off at the server's limit (15, or 3) and stays on with no limit; the review step shows "Montréal (QC) H2X 1Y4".
 - `test_household_size.py`: the draft returns the published limit, or `null` without one (BR-HH-001).
 - Each new test failed against a deliberately broken copy of the code it covers.
 - @MassPaol's [review](https://github.com/B-A-D-R-SL/iris/pull/817#pullrequestreview-6212498257) checked that each split renders the same markup, props and order, and that the tests fail when the limit check or messages are broken. It requested the changes below.
@@ -168,6 +168,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - @MassPaol [found](https://github.com/B-A-D-R-SL/iris/pull/817#discussion_r4818268446) that the review step's "(QC)" bypassed translations (review rule 7). The city line and province now come from translations ([7f3107f](https://github.com/B-A-D-R-SL/iris/commit/7f3107fc96779ef9e23c3682dd79f818d051fae8)).
 - @MassPaol [found](https://github.com/B-A-D-R-SL/iris/pull/817#discussion_r4818264177) that `useCategorySave` had no test for a refusal other than 400. A test now covers it ([1e81e79](https://github.com/B-A-D-R-SL/iris/commit/1e81e79ed0b8be8a8366353042a0621eb04d8a21)).
 - @MassPaol found that the pull request did not list `WalkIn.test.tsx` and `CategoriesPage.test.tsx`, though both are headed as AI-generated. The list now matches the file headers.
+- @MassPaol found that `WalkIn.test.tsx` had grown to 523 lines, over the 500-line file limit. Its helpers moved to `src/test/walkInRegistration.tsx` and the members-step tests to `WalkInMembers.test.tsx`, with the same 20 tests ([122c494](https://github.com/B-A-D-R-SL/iris/commit/122c49431902feffb8e0bd365bcdc4d6579f1b76)). The issue's "Done when" now lists the server-side limit and the province translation.
 
 <details>
 <summary>Files with substantial AI help</summary>
@@ -181,6 +182,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/areas/staff/pages/WalkIn/MembersStep.tsx`
 - `frontend/src/areas/staff/pages/WalkIn/ReviewStep.tsx`
 - `frontend/src/areas/staff/pages/WalkIn/WalkIn.test.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/WalkInMembers.test.tsx`
 - `frontend/src/areas/staff/pages/WalkIn/WalkIn.tsx`
 - `frontend/src/areas/staff/pages/WalkIn/walkInForm.test.ts`
 - `frontend/src/areas/staff/pages/WalkIn/walkInForm.ts`
@@ -192,5 +194,6 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/i18n/fr/household.json`
 - `frontend/src/shared/i18n/fr/staff.json`
 - `frontend/src/test/walkInNotices.tsx`
+- `frontend/src/test/walkInRegistration.tsx`
 
 </details>
