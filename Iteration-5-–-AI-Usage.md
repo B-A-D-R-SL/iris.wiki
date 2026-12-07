@@ -11,6 +11,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-73 Plain-language privacy page](#us-73-plain-language-privacy-page) | @markantoun0 | OpenAI Codex | 50% or more | [#805](https://github.com/B-A-D-R-SL/iris/pull/805) |
 | [US-15 Store manager edits store details](#us-15-store-manager-edits-store-details) | @leonlolleonlol | OpenAI Codex | 50% or more | [#804](https://github.com/B-A-D-R-SL/iris/pull/804) |
 | [US-40 Estimated value per listing](#us-40-estimated-value-per-listing) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#808](https://github.com/B-A-D-R-SL/iris/pull/808) |
+| [FIX-27 Correct walk-in member details after recording a notice](#fix-27-correct-walk-in-member-details-after-recording-a-notice) | @VladShteren | OpenAI Codex | 50% or more | [#799](https://github.com/B-A-D-R-SL/iris/pull/799) |
 
 ## User stories
 
@@ -201,6 +202,49 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `docs/02-requirements/forms-and-fields.md`
 - `docs/03-design/database-schema.md`
 - `docs/guides/listing-posting.md`
+
+</details>
+
+### FIX-27 Correct walk-in member details after recording a notice
+
+**Story** [#666](https://github.com/B-A-D-R-SL/iris/issues/666) · **Pull request** [#799](https://github.com/B-A-D-R-SL/iris/pull/799) (merged Nov 25, 2026) · **Directed by** @VladShteren · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** OpenAI Codex wrote the draft-edit API changes, walk-in form updates, tests, and documentation. I kept the fix scoped to staff editing a draft. Staff can correct another adult’s name or date of birth while keeping the same member record and attached notice. The notice keeps the name it was originally recorded under.
+
+**How we verified it**
+
+- `test_member_edits_and_list.py` and `test_walk_in.py` cover member corrections, notice preservation, invalid IDs, and the age restriction for members with notices.
+- `WalkIn.test.tsx` and `walkInForm.test.ts` cover keeping member IDs across saves and showing errors on the Household members step.
+- A Chrome walkthrough confirmed that a corrected member and the original notice stayed linked after reopening the draft.
+- 3,517 backend tests and 1,000 frontend tests passed. The backend run had five skips and excluded the slow photo-expiry test. All 1,000 frontend tests passed again after the form refactor.
+
+**Problems found and corrections**
+
+- A newly added member’s ID could be lost before the next edit. The form now retains IDs from the API response, with a regression test for the second save. [Fix](https://github.com/B-A-D-R-SL/iris/commit/3a387bc)
+- CodeRabbit flagged the size of `WalkInForm`. I split the draft logic into a hook and smaller functions, then removed the ESLint exception. [Review follow-up](https://github.com/B-A-D-R-SL/iris/pull/799#issuecomment-7166991134)
+- Anthony flagged the confusing message for a member who had already been removed. I updated both languages to tell staff to reload and try again. All 15 related tests passed. [Review comment](https://github.com/B-A-D-R-SL/iris/pull/799#discussion_r4700003151) · [Follow-up](https://github.com/B-A-D-R-SL/iris/pull/799#discussion_r4700993613)
+- CodeRabbit’s final review also flagged the size of `_plan_member_edits`. The merged version retained that helper. [Final review](https://github.com/B-A-D-R-SL/iris/pull/799#pullrequestreview-6064950451)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/iris/settings/base.py`
+- `backend/modules/documents/queries.py`
+- `backend/modules/households/README.md`
+- `backend/modules/households/_draft_members.py`
+- `backend/modules/households/api/serializers.py`
+- `backend/modules/households/api/views.py`
+- `backend/modules/households/locale/fr/LC_MESSAGES/django.po`
+- `backend/modules/households/services.py`
+- `backend/modules/households/tests/notices/test_member_edits_and_list.py`
+- `backend/modules/households/tests/test_walk_in.py`
+- `frontend/eslint.config.js`
+- `frontend/src/areas/staff/pages/WalkIn/WalkIn.test.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/WalkIn.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/useWalkInDraft.ts`
+- `frontend/src/areas/staff/pages/WalkIn/walkInForm.test.ts`
+- `frontend/src/areas/staff/pages/WalkIn/walkInForm.ts`
+- `frontend/src/features/households/walkInApi.ts`
 
 </details>
 
