@@ -620,3 +620,22 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
   - [#712](https://github.com/B-A-D-R-SL/iris/pull/712): checked against the Code Quality Rubric: ran vulture with and without the ignore list (20 findings against 0), confirmed the guard test and the TODO search; approved after the changes.
   - [#659](https://github.com/B-A-D-R-SL/iris/pull/659): approved after checking the access controls, filtering, pagination and tests.
   - [#650](https://github.com/B-A-D-R-SL/iris/pull/650), [#660](https://github.com/B-A-D-R-SL/iris/pull/660), [#700](https://github.com/B-A-D-R-SL/iris/pull/700), [#715](https://github.com/B-A-D-R-SL/iris/pull/715) and [#716](https://github.com/B-A-D-R-SL/iris/pull/716): also reviewed.
+
+
+## Release 2
+
+### @VladShteren
+
+#### Iteration 5
+
+- **FIX-27 Correct walk-in member details after recording a notice** ([#666](https://github.com/B-A-D-R-SL/iris/issues/666), merged PR [#799](https://github.com/B-A-D-R-SL/iris/pull/799))
+  - Enabled staff to correct another adult household member’s name or date of birth while keeping the original notice attached.
+  - Fixed repeated draft saves so the form keeps member IDs, and added tests for member edits and notice preservation.
+  - Verified the edit flow in Chrome, split the walk-in form after CodeRabbit’s review, and clarified the English and French error messages after Anthony’s review.
+
+#### Iteration 6
+
+- **US-27 Status and expiry on the home screen** ([#482](https://github.com/B-A-D-R-SL/iris/issues/482), tests [#761](https://github.com/B-A-D-R-SL/iris/issues/761), open PR [#827](https://github.com/B-A-D-R-SL/iris/pull/827))
+  - Added a bilingual household Home screen showing file status, expiry date, and days left.
+  - Added a renewal banner and automatic refresh when the countdown or approval status changes.
+  - Added the file status API and tested file ownership, account changes, the renewal threshold, and French and English display.
