@@ -9,6 +9,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | --- | --- | --- | --- | --- |
 | [US-02 Create a household account](#us-02-create-a-household-account) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#811](https://github.com/B-A-D-R-SL/iris/pull/811) |
 | [FIX-28 Split the screens still over the size limits](#fix-28-split-the-screens-still-over-the-size-limits) | @ammarranko | Claude Code (Anthropic) | 50% or more | [#817](https://github.com/B-A-D-R-SL/iris/pull/817) |
+| [US-27 Status and expiry on the home screen](#us-27-status-and-expiry-on-the-home-screen) | @VladShteren | OpenAI Codex | 50% or more | [#827](https://github.com/B-A-D-R-SL/iris/pull/827) |
 
 ## User stories
 
@@ -195,5 +196,54 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/i18n/fr/staff.json`
 - `frontend/src/test/walkInNotices.tsx`
 - `frontend/src/test/walkInRegistration.tsx`
+
+</details>
+
+### US-27 Status and expiry on the home screen
+
+**Story** [#482](https://github.com/B-A-D-R-SL/iris/issues/482) (unit tests [#761](https://github.com/B-A-D-R-SL/iris/issues/761)) · **Pull request** [#827](https://github.com/B-A-D-R-SL/iris/pull/827) · **Directed by** @VladShteren · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** OpenAI Codex wrote the household status API, the bilingual Home screen, the expiry countdown and renewal banner, the navigation changes, tests, and documentation. I kept the scope to showing file status, expiry, and days left. The banner uses the active ruleset with a 30-day default. The Renew button stays disabled until the renewal flow is available.
+
+**How we verified it**
+
+- `test_api.py` covers file ownership, allowed and refused roles, changed sessions, missing expiry dates, the banner threshold, and expired approvals. `test_expiry.py` covers refresh timing across both Montréal clock changes.
+- `HouseholdHome.test.tsx` covers English and French display, missing file and expiry states, the renewal banner, refresh at expiry, and retry after an invalid response or account change.
+- All 1,228 frontend tests and 315 focused backend tests passed locally. A final run on the pushed commit passed 96 focused frontend tests.
+- The GitHub backend and frontend checks passed, along with the SonarCloud quality gate. [PR checks](https://github.com/B-A-D-R-SL/iris/pull/827/checks)
+
+**Problems found and corrections**
+
+- The displayed countdown changes at Montréal midnight, while approval can expire at a different time. The API calculates the countdown using Montréal calendar dates and tells the open screen to refresh at the earlier of those two times.
+- Switching accounts during an in-flight request can leave the old screen waiting for a response under a new session. The frontend ties the request to the account, and the API rejects a mismatched account. A regression test checks that retry verifies the account first.
+- CodeRabbit flagged that an uppercase spelling of the same account UUID receives a session-change error. This review item is open on the current PR. [Review comment](https://github.com/B-A-D-R-SL/iris/pull/827#discussion_r4828545109)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/accounts/queries.py`
+- `backend/modules/households/api/{home_views,urls}.py`
+- `backend/modules/households/domain/expiry.py`
+- `backend/modules/households/queries.py`
+- `backend/modules/households/tests/home/{__init__,test_api}.py`
+- `backend/modules/households/tests/test_expiry.py`
+- `backend/modules/reservations/api/permissions.py`
+- `backend/tests/test_endpoint_access.py`
+- `docs/02-requirements/business-rules.md`
+- `docs/03-design/household-api.md`
+- `docs/04-architecture/architecture.md`
+- `docs/guides/design-system.md`
+- `frontend/src/app/App.test.tsx`
+- `frontend/src/app/navigation{,.test}.ts`
+- `frontend/src/app/routes/householdRoutes.tsx`
+- `frontend/src/areas/household/components/NotApproved.tsx`
+- `frontend/src/areas/household/pages/HouseholdHome{,.test}.tsx`
+- `frontend/src/areas/household/pages/Listings.test.tsx`
+- `frontend/src/areas/public/pages/{SignIn,SignUp,VerifyEmail}.test.tsx`
+- `frontend/src/areas/staff/pages/Search.test.tsx`
+- `frontend/src/areas/store/pages/StoreProfile.test.tsx`
+- `frontend/src/features/households/homeApi.ts`
+- `frontend/src/shared/auth/roles{,.test}.ts`
+- `frontend/src/shared/i18n/{en,fr}/household.json`
 
 </details>
