@@ -214,9 +214,9 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 **Problems found and corrections**
 
-- The displayed countdown changes at Montréal midnight, while approval can expire at a different time. The API calculates the countdown using Montréal calendar dates and tells the open screen to refresh at the earlier of those two times.
 - Switching accounts during an in-flight request can leave the old screen waiting for a response under a new session. The frontend ties the request to the account, and the API rejects a mismatched account. A regression test checks that retry verifies the account first.
-- CodeRabbit flagged that an uppercase spelling of the same account UUID receives a session-change error. This review item is open on the current PR. [Review comment](https://github.com/B-A-D-R-SL/iris/pull/827#discussion_r4828545109)
+- CodeRabbit found that an uppercase UUID for the same account could incorrectly return `409 account_changed`. I fixed the comparison to use parsed UUIDs and added tests for uppercase, blank, and malformed headers. 1,757 backend tests passed. [Review](https://github.com/B-A-D-R-SL/iris/pull/827#discussion_r4828545109) · [Fix](https://github.com/B-A-D-R-SL/iris/commit/c36bcfb)
+- Reuven pointed out that a scheduled renewal rule could take effect while Home was open. Home now refreshes at the earliest of the next scheduled rule activation, Montréal midnight, or file expiry. A regression test confirms the banner appears when the threshold changes from 7 to 30 days with 20 days left. 387 focused backend tests and 10 Home screen tests passed. [Review](https://github.com/B-A-D-R-SL/iris/pull/827#discussion_r4835542928) · [Fix](https://github.com/B-A-D-R-SL/iris/commit/e72b72f)
 
 <details>
 <summary>Files with substantial AI help</summary>
@@ -245,5 +245,6 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/features/households/homeApi.ts`
 - `frontend/src/shared/auth/roles{,.test}.ts`
 - `frontend/src/shared/i18n/{en,fr}/household.json`
+- `backend/modules/rules/queries.py`
 
 </details>
