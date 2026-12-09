@@ -209,7 +209,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 - `test_api.py` covers file ownership, allowed and refused roles, changed sessions, missing expiry dates, the banner threshold, and expired approvals. `test_expiry.py` covers refresh timing across both Montréal clock changes.
 - `HouseholdHome.test.tsx` covers English and French display, missing file and expiry states, the renewal banner, refresh at expiry, and retry after an invalid response or account change.
-- All 1,228 frontend tests and 315 focused backend tests passed locally. A final run on the pushed commit passed 96 focused frontend tests.
+- Before review, 1,228 frontend tests and 315 focused backend tests passed locally. A focused run on the commit used to open the PR passed 96 frontend tests.
 - The GitHub backend and frontend checks passed, along with the SonarCloud quality gate. [PR checks](https://github.com/B-A-D-R-SL/iris/pull/827/checks)
 
 **Problems found and corrections**
