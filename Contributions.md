@@ -635,7 +635,7 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
 
 #### Iteration 6
 
-- **US-27 Status and expiry on the home screen** ([#482](https://github.com/B-A-D-R-SL/iris/issues/482), tests [#761](https://github.com/B-A-D-R-SL/iris/issues/761), open PR [#827](https://github.com/B-A-D-R-SL/iris/pull/827))
+- **US-27 Status and expiry on the home screen** ([#482](https://github.com/B-A-D-R-SL/iris/issues/482), tests [#761](https://github.com/B-A-D-R-SL/iris/issues/761), merged PR [#827](https://github.com/B-A-D-R-SL/iris/pull/827))
   - Added a bilingual household Home screen showing file status, expiry date, and days left.
-  - Added a renewal banner and automatic refresh when the countdown or approval status changes.
+  - Added a renewal banner and automatic refresh at Montréal midnight or file expiry. After Reuven’s review, added refresh when a scheduled renewal rule takes effect.
   - Added the file status API and tested file ownership, account changes, the renewal threshold, and French and English display.
