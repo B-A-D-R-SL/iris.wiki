@@ -10,6 +10,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-02 Create a household account](#us-02-create-a-household-account) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#811](https://github.com/B-A-D-R-SL/iris/pull/811) |
 | [FIX-28 Split the screens still over the size limits](#fix-28-split-the-screens-still-over-the-size-limits) | @ammarranko | Claude Code (Anthropic) | 50% or more | [#817](https://github.com/B-A-D-R-SL/iris/pull/817) |
 | [US-27 Status and expiry on the home screen](#us-27-status-and-expiry-on-the-home-screen) | @VladShteren | OpenAI Codex | 50% or more | [#827](https://github.com/B-A-D-R-SL/iris/pull/827) |
+| [US-06 Store manager invites store staff](#us-06-store-manager-invites-store-staff) | @leonlolleonlol | OpenAI Codex | 50% or more | [#828](https://github.com/B-A-D-R-SL/iris/pull/828) |
 
 ## User stories
 
@@ -143,6 +144,41 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/i18n/fr/household.json`
 - `frontend/src/shared/i18n/fr/public.json`
 - `frontend/src/shared/logger.ts`
+
+</details>
+
+### US-06 Store manager invites store staff
+
+**Story** [#433](https://github.com/B-A-D-R-SL/iris/issues/433) (unit-tests task [#767](https://github.com/B-A-D-R-SL/iris/issues/767)) · **Pull request** [#828](https://github.com/B-A-D-R-SL/iris/pull/828) · **Directed by** @leonlolleonlol · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** Codex drafted the plan and implemented the bilingual Team screen, the own-store API, invitation delivery, staff removal, tests and documentation. I approved the scope for managers to invite staff and managers and remove staff from their own store. I directed the review fixes for pending invitations, delivery feedback and restoration of removed staff through a same-store invitation.
+
+**How we verified it**
+
+- `store_team/test_api.py`, `test_concurrency.py` and `test_workflow.py` cover role and store restrictions, simultaneous invitations for the same email, delivery failures, and session revocation. `test_invitation_actions.py` and `test_restoration.py` verify that resend and cancellation invalidate old links and that restoration keeps the account while old sessions stay invalid.
+- `Team.test.tsx`, `TeamRemoval.test.tsx`, `TeamPendingInvitations.test.tsx` and `teamApi.test.ts` exercise bilingual errors, delivery feedback, confirmation dialogs and stale-session safeguards. 634 targeted backend tests and 123 frontend tests passed locally.
+- The final backend, frontend and dependency audit jobs passed, along with the SonarQube quality gate. Ammar approved the fixes after reviewing the invitation and removal flows. [CI checks](https://github.com/B-A-D-R-SL/iris/pull/828/checks) · [Ammar’s approval](https://github.com/B-A-D-R-SL/iris/pull/828#pullrequestreview-6316835186)
+
+**Problems found and corrections**
+
+- CodeRabbit flagged duplicate enforcement that relied on a store lock, invitations that could get stuck after a queue failure, and Team visibility hardcoded in React. The database now enforces pending-invitation uniqueness, a failed enqueue can be recovered through a new link, and the API supplies the Team capability and available roles. [CodeRabbit review](https://github.com/B-A-D-R-SL/iris/pull/828#discussion_r4900980181) · [Fix](https://github.com/B-A-D-R-SL/iris/commit/9b5cdfa)
+- The new uniqueness constraint exposed a regression in the second partner-invitation resend, which tried to move the expiry of an already expired link forward. Resend now expires only live links. [Failing backend job](https://github.com/B-A-D-R-SL/iris/actions/runs/49037559919/job/150835963691) · [Fix](https://github.com/B-A-D-R-SL/iris/commit/e0ea4c7)
+- CodeRabbit found that a French refusal could remain visible after switching to English and that JSON parse errors were discarded silently. The screen now uses a translated fallback after a language change, and parsing failures log an event name and HTTP status. [Inline finding](https://github.com/B-A-D-R-SL/iris/pull/828#discussion_r4901239831) · [Fix](https://github.com/B-A-D-R-SL/iris/commit/dc9caf5)
+- Ammar found that removal was irreversible, pending invitations were invisible, and immediate delivery failures looked like success. A removed staff member can now set a new password through a same-store invitation. Managers can see, resend and cancel pending links, including manager invitations before acceptance. The follow-up also added invitation-role audit metadata, a language choice and UUID validation. [Ammar’s review](https://github.com/B-A-D-R-SL/iris/pull/828#pullrequestreview-6316607399) · [Fix](https://github.com/B-A-D-R-SL/iris/commit/37a4a02)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/accounts/api/{serializers,team_serializers,team_views,urls,views}.py`
+- `backend/modules/accounts/{models,queries,services,team_services}.py` and the team invitation migrations
+- `backend/modules/accounts/tests/store_team/` and `backend/tests/test_endpoint_access.py`
+- `backend/modules/audit/services.py` and `backend/modules/notifications/{outcomes,services,tasks}.py`
+- `frontend/src/app/navigation.ts` and `frontend/src/app/routes/{StoreTeamRoute,storeRoutes}.tsx`
+- `frontend/src/areas/store/components/{TeamInviteForm,TeamPendingInvitations,TeamRoster}.tsx`
+- `frontend/src/areas/store/pages/{Team,Team.test,TeamPendingInvitations.test,TeamRemoval.test}.tsx`
+- `frontend/src/features/stores/{teamApi,teamApi.test,useStoreTeamMutation}.ts`
+- `frontend/src/shared/i18n/{en,fr}/store.json`
+- `docs/02-requirements/{business-rules,forms-and-fields}.md` and `docs/03-design/{api,database-schema,domain-model}.md`
 
 </details>
 
