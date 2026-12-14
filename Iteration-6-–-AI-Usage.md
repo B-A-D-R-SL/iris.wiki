@@ -11,6 +11,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [FIX-28 Split the screens still over the size limits](#fix-28-split-the-screens-still-over-the-size-limits) | @ammarranko | Claude Code (Anthropic) | 50% or more | [#817](https://github.com/B-A-D-R-SL/iris/pull/817) |
 | [US-27 Status and expiry on the home screen](#us-27-status-and-expiry-on-the-home-screen) | @VladShteren | OpenAI Codex | 50% or more | [#827](https://github.com/B-A-D-R-SL/iris/pull/827) |
 | [US-06 Store manager invites store staff](#us-06-store-manager-invites-store-staff) | @leonlolleonlol | OpenAI Codex | 50% or more | [#828](https://github.com/B-A-D-R-SL/iris/pull/828) |
+| [US-46 Close reservations when the window ends](#us-46-close-reservations-when-the-window-ends) | @markantoun0 | OpenAI Codex | 50% or more | [#832](https://github.com/B-A-D-R-SL/iris/pull/832) |
 
 ## User stories
 
@@ -282,5 +283,33 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/auth/roles{,.test}.ts`
 - `frontend/src/shared/i18n/{en,fr}/household.json`
 - `backend/modules/rules/queries.py`
+
+</details>
+
+### US-46 Close reservations when the window ends
+
+**Story** [#525](https://github.com/B-A-D-R-SL/iris/issues/525) (unit-tests task [#765](https://github.com/B-A-D-R-SL/iris/issues/765)) · **Pull request** [#832](https://github.com/B-A-D-R-SL/iris/pull/832) · **Directed by** @markantoun0 · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** Codex planned and implemented the 15-minute job that marks overdue reservations as no-shows and closes expired listings. It wrote the PostgreSQL tests and revised the job after review to process bounded batches and prune old queue records. I chose to keep strike recording and its acceptance test in the Priority follow-up. [US-54](https://github.com/B-A-D-R-SL/iris/issues/534)
+
+**How we verified it**
+
+- `test_expiry.py` covers job scheduling, pickup history through the API, the exact deadline, concurrent pickup confirmation, rollback and retry, and queue cleanup.
+- The targeted PostgreSQL run passed 1,194 tests with 2 skipped. Ruff, mypy, import boundaries, and migration checks passed locally. SonarQube reported 90.2% coverage on new code and passed its quality gate. [SonarQube result](https://github.com/B-A-D-R-SL/iris/pull/832#issuecomment-7685980734)
+
+**Problems found and corrections**
+
+- The first worker test let the scheduler enqueue a second sweep that could hide a bug in the delayed job. The revised test uses a dedicated test queue. A deliberately reintroduced timestamp bug made it fail as expected.
+- The first sweep could hold locks across the full backlog and retain completed jobs indefinitely. The revised sweep commits bounded batches, revisits locked rows on a later run, and prunes terminal jobs older than seven days from its own queue.
+- CodeRabbit flagged the deferred strike test in the linked task and suggested reading retention from the RuleSet. [Pre-merge checks](https://github.com/B-A-D-R-SL/iris/pull/832#issuecomment-7685818548) · [Retention review](https://github.com/B-A-D-R-SL/iris/pull/832#pullrequestreview-6324170815)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/listings/queries.py`
+- `backend/modules/listings/services.py`
+- `backend/modules/reservations/services.py`
+- `backend/modules/reservations/tasks.py`
+- `backend/modules/reservations/tests/test_expiry.py`
 
 </details>
