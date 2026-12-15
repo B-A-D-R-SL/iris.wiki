@@ -639,3 +639,20 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
   - Added a bilingual household Home screen showing file status, expiry date, and days left.
   - Added a renewal banner and automatic refresh at Montréal midnight or file expiry. After Reuven’s review, added refresh when a scheduled renewal rule takes effect.
   - Added the file status API and tested file ownership, account changes, the renewal threshold, and French and English display.
+
+### @Lemonada10
+
+#### Iteration 5
+
+- **T-08.59.1 Email privacy regression tests** (US-59 [#543](https://github.com/B-A-D-R-SL/iris/issues/543), task [#757](https://github.com/B-A-D-R-SL/iris/issues/757), merged PR [#802](https://github.com/B-A-D-R-SL/iris/pull/802)):
+  - Added regression tests checking that notification templates reject sensitive context fields, including income, score, tier, notice values and date of birth.
+  - Checked sign-in guidance and corrected the French digest wording.
+  - Verified the privacy and rendering tests: 385 passed. Existing staff-written reasons remain outside the sensitive-field guarantee.
+
+#### Iteration 6
+
+- **T-04.28.1 Household expiry reservation tests** (US-28 [#483](https://github.com/B-A-D-R-SL/iris/issues/483), task [#762](https://github.com/B-A-D-R-SL/iris/issues/762), merged PR [#835](https://github.com/B-A-D-R-SL/iris/pull/835)):
+  - Added 16 API/database regression cases for expiry boundaries, missing expiry dates, and renewal-needed or suspended households.
+  - Verified that refused reservations preserve existing records, stock counts and household history, while keeping other households’ records private.
+  - Ran backend and frontend validation, including coverage, lint, type checks and the frontend build.
+  - This contribution covers the existing reservation guards and history behavior; it does not implement the nightly 02:00 status-update job.
