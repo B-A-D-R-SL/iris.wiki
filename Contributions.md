@@ -676,3 +676,13 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
   - Added a bilingual confirmation email after each reservation: item and quantity, store name and address, pickup window in Montréal time, and pickup code, with no personal details. It is sent only if the reservation is saved.
   - Tested the full path from the reservation API to the delivered email, every role that can't reserve, and the QR by decoding the drawn image.
   - After CodeRabbit's review, made pickup times clear on the night the clocks go back, when 1 h to 2 h happens twice (« 1 h 30 HAE » or « 1 h 30 HNE »).
+
+### @markantoun0
+
+#### Iteration 5
+
+- **US-73 Plain-language privacy page** ([#566](https://github.com/B-A-D-R-SL/iris/issues/566), PR [#805](https://github.com/B-A-D-R-SL/iris/pull/805))
+  - Implemented the bilingual privacy page in French and English and made it accessible from both public entry points.
+  - Added tests covering language switching, contact links, public access, and session verification failures.
+  - Clarified the French wording regarding AI notice processing and updated the privacy contact information after confirming it with Ammar.
+  - Verified that all 1,100 frontend tests passed, achieving 100% line coverage for the privacy page and its route.
