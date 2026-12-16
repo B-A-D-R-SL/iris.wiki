@@ -656,3 +656,23 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
   - Verified that refused reservations preserve existing records, stock counts and household history, while keeping other households’ records private.
   - Ran backend and frontend validation, including coverage, lint, type checks and the frontend build.
   - This contribution covers the existing reservation guards and history behavior; it does not implement the nightly 02:00 status-update job.
+
+
+### @Anthony4044
+
+#### Iteration 5
+
+- **US-48 Pickup history** ([#527](https://github.com/B-A-D-R-SL/iris/issues/527), tests [#754](https://github.com/B-A-D-R-SL/iris/issues/754), merged PR [#801](https://github.com/B-A-D-R-SL/iris/pull/801)):
+  - Added `GET /api/reservations/me/`: a household sees only its own reservations, 20 a page, with upcoming ones first and their pickup codes.
+  - Built the « Mes réservations » screen and its tab, in French and English: upcoming reservations, then the history with date, store, item, quantity and status, plus an empty state and "show more".
+  - Tested every role, every file and reservation status, paging, the end of the pickup window, and accessibility with axe.
+  - Fixed problems found during review: pages stay stable, all upcoming reservations are counted, and loaded reservations stay on screen when the next page fails.
+- Reviewed PRs [#799](https://github.com/B-A-D-R-SL/iris/pull/799), [#802](https://github.com/B-A-D-R-SL/iris/pull/802) and [#805](https://github.com/B-A-D-R-SL/iris/pull/805).
+
+#### Iteration 6
+
+- **US-42 QR code and confirmation email** ([#518](https://github.com/B-A-D-R-SL/iris/issues/518), tests [#763](https://github.com/B-A-D-R-SL/iris/issues/763), merged PR [#829](https://github.com/B-A-D-R-SL/iris/pull/829)):
+  - Added « Afficher le code QR » to the « C'est réservé! » screen and to each upcoming reservation in « Mes réservations ». The QR encodes `IRIS:<reservation id>:<code>`, and the store's scan screen reads the code from it.
+  - Added a bilingual confirmation email after each reservation: item and quantity, store name and address, pickup window in Montréal time, and pickup code, with no personal details. It is sent only if the reservation is saved.
+  - Tested the full path from the reservation API to the delivered email, every role that can't reserve, and the QR by decoding the drawn image.
+  - After CodeRabbit's review, made pickup times clear on the night the clocks go back, when 1 h to 2 h happens twice (« 1 h 30 HAE » or « 1 h 30 HNE »).
