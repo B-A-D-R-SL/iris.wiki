@@ -12,6 +12,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-27 Status and expiry on the home screen](#us-27-status-and-expiry-on-the-home-screen) | @VladShteren | OpenAI Codex | 50% or more | [#827](https://github.com/B-A-D-R-SL/iris/pull/827) |
 | [US-06 Store manager invites store staff](#us-06-store-manager-invites-store-staff) | @leonlolleonlol | OpenAI Codex | 50% or more | [#828](https://github.com/B-A-D-R-SL/iris/pull/828) |
 | [US-46 Close reservations when the window ends](#us-46-close-reservations-when-the-window-ends) | @markantoun0 | OpenAI Codex | 50% or more | [#832](https://github.com/B-A-D-R-SL/iris/pull/832) |
+| [US-43 Cancel a reservation](#us-43-cancel-a-reservation) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#838](https://github.com/B-A-D-R-SL/iris/pull/838) |
 
 ## User stories
 
@@ -180,6 +181,41 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/features/stores/{teamApi,teamApi.test,useStoreTeamMutation}.ts`
 - `frontend/src/shared/i18n/{en,fr}/store.json`
 - `docs/02-requirements/{business-rules,forms-and-fields}.md` and `docs/03-design/{api,database-schema,domain-model}.md`
+
+</details>
+
+### US-43 Cancel a reservation
+
+**Story** [#519](https://github.com/B-A-D-R-SL/iris/issues/519) · **Pull request** [#838](https://github.com/B-A-D-R-SL/iris/pull/838) · **Directed by** @RyanCheung03 · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code wrote the plan, the cancellation rule, service and endpoint, the cancel button and dialog, the tests and the documentation. Ryan approved the plan and decided that a late cancellation also returns the units and that no cancellation date is stored. The team decided that a file only has to be valid when reserving.
+
+**How we verified it**
+
+- `test_cancellation_domain.py` and `test_cancel_service.py`: the exact start and end of the pickup window, every refusal, and the units returned.
+- `test_cancel_api.py`: access for each role, French and English messages, and a second household reserving the cancelled unit.
+- `test_cancel_reservation_concurrency.py`: cancelling at the same moment as another cancel, a pickup confirmation or a store deactivation.
+- `cancel.test.ts` and `ReservationsCancel.test.tsx`: both dialogs, retry after an error, double submit and accessibility.
+- Ryan tried the flow in the running app before, during and after pickup, and checked the English screens.
+
+**Problems found and corrections**
+
+- The new endpoint was missing from the access inventory; `test_endpoint_access.py` caught it and it was added.
+- In the browser, a French closing quotation mark wrapped onto its own line; non-breaking spaces fixed it.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/reservations/domain/cancellation.py`
+- `backend/modules/reservations/cancellation_services.py`
+- `backend/modules/reservations/api/cancel_views.py`
+- `backend/modules/reservations/api/cancel_serializers.py`
+- `frontend/src/features/reservations/cancel.ts`
+- `frontend/src/areas/household/useCancelReservation.ts`
+- `frontend/src/areas/household/components/CancelReservationDialog.tsx`
+- `frontend/src/areas/household/components/ReservationCard.tsx`
+- `frontend/src/areas/household/pages/Reservations.tsx`
+- The test files named above
 
 </details>
 
