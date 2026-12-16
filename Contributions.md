@@ -686,3 +686,13 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
   - Added tests covering language switching, contact links, public access, and session verification failures.
   - Clarified the French wording regarding AI notice processing and updated the privacy contact information after confirming it with Ammar.
   - Verified that all 1,100 frontend tests passed, achieving 100% line coverage for the privacy page and its route.
+
+#### Iteration 6
+
+- **US-46 Close reservations when the window ends** ([#525](https://github.com/B-A-D-R-SL/iris/issues/525), merged PR [#832](https://github.com/B-A-D-R-SL/iris/pull/832))
+  - Implemented a background job that runs every 15 minutes to mark overdue reservations as no-shows and close expired listings.
+  - Added unit and integration tests ([#765](https://github.com/B-A-D-R-SL/iris/issues/765)) covering pickup deadlines, concurrent confirmations, rollback, retries, and queue cleanup.
+  - Improved job processing after review by limiting batch sizes, handling locked rows, and removing completed jobs older than seven days.
+  - Verified that 1,194 tests passed and achieved 90.2% coverage on new code, passing the SonarQube quality gate.
+
+- Reviewed and approved PR [#839](https://github.com/B-A-D-R-SL/iris/pull/839), covering automatic household file expiry, reservation restrictions, and history preservation.
