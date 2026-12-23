@@ -137,14 +137,32 @@
 ---
 
 ## Release 2
-- [[Release 2 Overview]]: planned pages and due dates for Iterations 5 to 8
+- [[Release 2 Overview]]: pages and due dates for Iterations 5 to 8
 - [[Release 2 – Plan]]: items, points and deployment by iteration (tentative)
 
 ### Iteration 5
 - [[Iteration 5 – Plan]]
+- [[Iteration 5 – Summary]]
+- [[Iteration 5 – Stakeholder Review]]
+- [[Iteration 5 – Sign-Off]]
+- [[Iteration 5 – Retrospective]]
+- [[Iteration 5 – Unit Testing]]
+- [[Iteration 5 – Test Code Coverage]]
+- [[Iteration 5 – Bug Report]]
+- [[Iteration 5 – Refactoring Report]]
+- [[Iteration 5 – Code Review Report]]
 - [[Iteration 5 – AI Usage]]
 
 ### Iteration 6
+- [[Iteration 6 – Summary]]
+- [[Iteration 6 – Stakeholder Review]]
+- [[Iteration 6 – Sign-Off]]
+- [[Iteration 6 – Retrospective]]
+- [[Iteration 6 – Unit Testing]]
+- [[Iteration 6 – Test Code Coverage]]
+- [[Iteration 6 – Bug Report]]
+- [[Iteration 6 – Refactoring Report]]
+- [[Iteration 6 – Code Review Report]]
 - [[Iteration 6 – AI Usage]]
 
 ### Iteration 7

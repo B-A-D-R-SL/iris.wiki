@@ -30,12 +30,12 @@ Iris is a phone-first, bilingual web app for **B.A.D.R.**, a Montréal nonprofit
 
 ## Current status
 
-As of November 17, 2026:
+As of December 23, 2026:
 
 - **Release 1** (due November 17, 2026): 20 user stories delivered and approved by B.A.D.R. See [[Release 1 Overview]], [[Iteration 4 – Summary]] and [[Iteration 4 – Sign-Off]].
-- **Done in Iteration 5 so far:** US-93 ([#704](https://github.com/B-A-D-R-SL/iris/issues/704), merged November 25, 2026 in [#798](https://github.com/B-A-D-R-SL/iris/pull/798)) links an approved walk-in household's account to its file, so households can browse and reserve in a running instance. B.A.D.R. has signed it off.
-- **Not yet done:** staging is not deployed (Azure subscription activation is pending). The subscription follow-up is on [[Iteration 5 – Plan]].
-- **Next:** Iteration 5, November 18 to December 1, 2026, the first iteration of Release 2 ([[Release 2 Overview]], [[Release 2 – Plan]]). All iterations and their pages are in the sidebar under Iterations & Releases; who did what is on [[Contributions]].
+- **Release 2, Iterations 5 and 6 are done** (November 18 to December 15, 2026): 17 user stories and 5 fixes, 45 points. The account of a walk-in household can be linked to its file, so the household can browse and reserve. A household can also create its account online, see the status of its file, cancel a reservation, and receive a QR code and a reminder. See [[Iteration 5 – Summary]] and [[Iteration 6 – Summary]].
+- **Not yet done:** staging is not deployed; it still needs an Azure subscription. The first deployment is planned for Iteration 7 ([[Deployment Plan]]).
+- **Next:** Iteration 7, December 16, 2026 to January 19, 2027 ([milestone 37](https://github.com/B-A-D-R-SL/iris/milestone/37)): the online application with AI reading, the review queue, priority tiers, two-factor sign-in and end-to-end tests ([[Release 2 Overview]], [[Release 2 – Plan]]). All iterations and their pages are in the sidebar under Iterations & Releases; who did what is on [[Contributions]].
 
 
 ***
