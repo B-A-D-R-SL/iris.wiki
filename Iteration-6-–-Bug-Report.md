@@ -7,7 +7,7 @@ No issues were labelled `bug` this iteration. FIX-37 is the only issue opened fo
 | Where | Defects |
 | --- | --- |
 | On `main`, fixed during the iteration | 2 |
-| Found in this iteration's pull requests and fixed before merge | 39 (21 by a teammate, 17 by CodeRabbit, 1 by CI) |
+| Found in this iteration's pull requests and fixed before merge | 40 (21 by a teammate, 17 by CodeRabbit, 1 by CI, 1 by the author) |
 | On `main` at the end of the iteration | 8, none of which stops a feature from working |
 
 SonarQube reports 0 bugs and 0 vulnerabilities on `main` ([[Iteration 6 – Refactoring Report]]).
@@ -21,7 +21,7 @@ SonarQube reports 0 bugs and 0 vulnerabilities on `main` ([[Iteration 6 – Refa
 
 ## Found and fixed before merge
 
-"Found by" links to the review comment. "CI" links to the failed job.
+"Found by" links to the review comment. "CI" links to the failed job. "Author" means the author found it in their own pull request.
 
 | Item | Defect | Found by | Fixed in |
 | --- | --- | --- | --- |
@@ -56,6 +56,7 @@ SonarQube reports 0 bugs and 0 vulnerabilities on `main` ([[Iteration 6 – Refa
 | US-46 [#832](https://github.com/B-A-D-R-SL/iris/pull/832) | Closing jobs piled up in the queue while the worker was busy | [Teammate](https://github.com/B-A-D-R-SL/iris/pull/832#discussion_r4907945013) | [`2d8c8e0`](https://github.com/B-A-D-R-SL/iris/commit/2d8c8e0) |
 | US-58 [#816](https://github.com/B-A-D-R-SL/iris/pull/816) | The reminder did not say which reservation, store or time it was about | [Teammate](https://github.com/B-A-D-R-SL/iris/pull/816#discussion_r4818778216) | [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1) |
 | US-58 [#816](https://github.com/B-A-D-R-SL/iris/pull/816) | Households without an email were checked again every minute | [Teammate](https://github.com/B-A-D-R-SL/iris/pull/816#discussion_r4818778218) | [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1) |
+| US-58 [#816](https://github.com/B-A-D-R-SL/iris/pull/816) | A reminder and a cancellation at the same time could block each other (deadlock) | Author | [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1) |
 | US-61 [#836](https://github.com/B-A-D-R-SL/iris/pull/836) | One badly formed report made Iris lose the valid reports sent with it | [Teammate](https://github.com/B-A-D-R-SL/iris/pull/836#discussion_r4924305727) | [`51e6ce7`](https://github.com/B-A-D-R-SL/iris/commit/51e6ce7) |
 | US-61 [#836](https://github.com/B-A-D-R-SL/iris/pull/836) | An ID used twice by the email service made Iris send the email again | [Teammate](https://github.com/B-A-D-R-SL/iris/pull/836#discussion_r4924305733) | [`51e6ce7`](https://github.com/B-A-D-R-SL/iris/commit/51e6ce7) |
 | US-61 [#836](https://github.com/B-A-D-R-SL/iris/pull/836) | A recipient with an invalid character caused a server error | [Teammate](https://github.com/B-A-D-R-SL/iris/pull/836#discussion_r4924305741) | [`51e6ce7`](https://github.com/B-A-D-R-SL/iris/commit/51e6ce7) |
