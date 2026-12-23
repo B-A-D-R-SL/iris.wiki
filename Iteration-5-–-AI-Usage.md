@@ -13,6 +13,13 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-40 Estimated value per listing](#us-40-estimated-value-per-listing) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#808](https://github.com/B-A-D-R-SL/iris/pull/808) |
 | [FIX-27 Correct walk-in member details after recording a notice](#fix-27-correct-walk-in-member-details-after-recording-a-notice) | @VladShteren | OpenAI Codex | 50% or more | [#799](https://github.com/B-A-D-R-SL/iris/pull/799) |
 | [FIX-36 Align the repository docs with the tentative Release 2 deployment target](#fix-36-align-the-repository-docs-with-the-tentative-release-2-deployment-target) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#774](https://github.com/B-A-D-R-SL/iris/pull/774) |
+| [US-03 Reset a forgotten password](#us-03-reset-a-forgotten-password) | @DaniK1001 | To confirm | 50% or more | [#803](https://github.com/B-A-D-R-SL/iris/pull/803) |
+| [US-08 Choose French or English](#us-08-choose-french-or-english) | @ammarranko | To confirm | 50% or more | [#800](https://github.com/B-A-D-R-SL/iris/pull/800) |
+| [US-48 Pickup history](#us-48-pickup-history) | @Anthony4044 | To confirm | 50% or more | [#801](https://github.com/B-A-D-R-SL/iris/pull/801) |
+| [US-59 No sensitive details in emails](#us-59-no-sensitive-details-in-emails) | @Lemonada10 | To confirm | 50% or more | [#802](https://github.com/B-A-D-R-SL/iris/pull/802) |
+| [FIX-35 Split PartnerApply and PartnerApplications under the size limits](#fix-35-split-partnerapply-and-partnerapplications-under-the-size-limits) | @Reuven01 | OpenAI Codex | 50% or more | [#809](https://github.com/B-A-D-R-SL/iris/pull/809) |
+
+Entries marked "To confirm" were written from their pull requests on December 23, 2026. Their owner still has to confirm the AI tool.
 
 ## User stories
 
@@ -88,7 +95,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 ### US-73 Plain-language privacy page
 
-**Story** [#566](https://github.com/B-A-D-R-SL/iris/issues/566) · **Pull request** Pending · **Directed by** @markantoun0 · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+**Story** [#566](https://github.com/B-A-D-R-SL/iris/issues/566) · **Pull request** [#805](https://github.com/B-A-D-R-SL/iris/pull/805) · **Directed by** @markantoun0 · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
 
 **What AI helped with.** Codex reviewed the repo and wiki, built the bilingual privacy page, and wrote the tests. Mark supplied the final privacy contact.
 
@@ -249,9 +256,238 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 </details>
 
+### US-03 Reset a forgotten password
+
+**Story** [#427](https://github.com/B-A-D-R-SL/iris/issues/427) (task [#752](https://github.com/B-A-D-R-SL/iris/issues/752)) · **Pull request** [#803](https://github.com/B-A-D-R-SL/iris/pull/803) · **Directed by** @DaniK1001 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the password-reset flow on django-allauth: the checks around the single-use, 60-minute link, the French and English screens to ask for a link and choose a new password, and the tests. The answer is the same for known, unknown and inactive emails. The account is locked before its password changes, so one link can't be used twice at the same time.
+
+**How we verified it**
+
+- `password_reset/test_flow.py`, `test_api.py` and `test_failures.py`: the link works up to 3,600 seconds and is refused at 3,601; used links and inactive accounts are refused; so is the sixth email in an hour.
+- `password_reset/test_concurrency.py`: two requests with one link, only one succeeds, and its password is the one saved.
+- `PasswordReset.test.tsx` and `passwordReset.test.ts`: both screens, their errors and their requests.
+- Reviews by [@ammarranko](https://github.com/B-A-D-R-SL/iris/pull/803#pullrequestreview-6068149942) and [@leonlolleonlol](https://github.com/B-A-D-R-SL/iris/pull/803#issuecomment-7208929090), who found an edge case while testing.
+
+**Problems found and corrections**
+
+- The reset key stayed in the address bar and the browser history. [Review](https://github.com/B-A-D-R-SL/iris/pull/803#discussion_r4703550331) · [`006aa9f`](https://github.com/B-A-D-R-SL/iris/commit/006aa9f)
+- Nothing limited reset emails to one address over an hour; the limit is now 5. [Review](https://github.com/B-A-D-R-SL/iris/pull/803#discussion_r4703550336) · [`006aa9f`](https://github.com/B-A-D-R-SL/iris/commit/006aa9f)
+- A profile request still running during the reset could keep the ended session on screen. [Review](https://github.com/B-A-D-R-SL/iris/pull/803#issuecomment-7208929090) · [`b2a035b`](https://github.com/B-A-D-R-SL/iris/commit/b2a035b)
+- Account data stayed in the browser's cache, and the concurrency test did not check whose password was saved. [Review](https://github.com/B-A-D-R-SL/iris/pull/803#discussion_r4703527251) · [`b2ed759`](https://github.com/B-A-D-R-SL/iris/commit/b2ed759)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/iris/settings/base.py`
+- `backend/iris/urls.py`
+- `backend/modules/accounts/README.md`
+- `backend/modules/accounts/adapter.py`
+- `backend/modules/accounts/password_reset.py`
+- `backend/modules/accounts/signals.py`
+- `backend/modules/accounts/tests/password_reset/__init__.py`
+- `backend/modules/accounts/tests/password_reset/conftest.py`
+- `backend/modules/accounts/tests/password_reset/test_api.py`
+- `backend/modules/accounts/tests/password_reset/test_concurrency.py`
+- `backend/modules/accounts/tests/password_reset/test_failures.py`
+- `backend/modules/accounts/tests/password_reset/test_flow.py`
+- `backend/pyproject.toml`
+- `docs/guides/auth-routing.md`
+- `frontend/index.html`
+- `frontend/src/app/App.test.tsx`
+- `frontend/src/app/routes/publicRoutes.tsx`
+- `frontend/src/areas/public/pages/ForgotPassword.tsx`
+- `frontend/src/areas/public/pages/PasswordReset.test.tsx`
+- `frontend/src/areas/public/pages/ResetPassword.tsx`
+- `frontend/src/areas/public/pages/SignIn.test.tsx`
+- `frontend/src/areas/public/pages/SignIn.tsx`
+- `frontend/src/areas/public/pages/passwordResetUi.tsx`
+- `frontend/src/areas/public/pages/useResetSubmission.ts`
+- `frontend/src/features/accounts/passwordReset.test.ts`
+- `frontend/src/features/accounts/passwordReset.ts`
+- `frontend/src/shared/auth/AuthProvider.tsx`
+- `frontend/src/shared/auth/api.ts`
+- `frontend/src/shared/auth/authContext.ts`
+- `frontend/src/shared/i18n/en/public.json`
+- `frontend/src/shared/i18n/fr/public.json`
+- `frontend/src/shared/logger.ts`
+
+</details>
+
+### US-08 Choose French or English
+
+**Story** [#435](https://github.com/B-A-D-R-SL/iris/issues/435) (task [#751](https://github.com/B-A-D-R-SL/iris/issues/751)) · **Pull request** [#800](https://github.com/B-A-D-R-SL/iris/pull/800) · **Directed by** @ammarranko · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the endpoint that saves the language on the account, the switch on every page, the queue that sends language changes one at a time, and the tests. French is the default. Signed-out visitors keep their choice in the browser; for a signed-in user it is saved on the account, and the emails of a linked household follow it.
+
+**How we verified it**
+
+- `test_language.py`: only French and English are accepted, for every signed-in role; a change meant for another account is refused.
+- `test_holder_language.py` and `test_account_for_email.py`: the emails of a household follow the language of its account.
+- `language.test.tsx`: quick switches, a choice made while the account loads, a save that fails.
+- Review by [@MassPaol](https://github.com/B-A-D-R-SL/iris/pull/800#pullrequestreview-6067119075), with seven points.
+
+**Problems found and corrections**
+
+- Two changes at the same time were compared without locking the account. [Review](https://github.com/B-A-D-R-SL/iris/pull/800#discussion_r4702238296) · [`76f3ae0`](https://github.com/B-A-D-R-SL/iris/commit/76f3ae0)
+- Quick switches could save an older choice. [Review](https://github.com/B-A-D-R-SL/iris/pull/800#discussion_r4702238315) · [`557b1e6`](https://github.com/B-A-D-R-SL/iris/commit/557b1e6)
+- A save still waiting could reach the account of the next person who signs in. [`c5b8e1c`](https://github.com/B-A-D-R-SL/iris/commit/c5b8e1c), [`8267a35`](https://github.com/B-A-D-R-SL/iris/commit/8267a35)
+- A choice made while the account was loading was lost, and every failed save was logged the same way. [Review](https://github.com/B-A-D-R-SL/iris/pull/800#discussion_r4702690599) · [`036fb98`](https://github.com/B-A-D-R-SL/iris/commit/036fb98)
+- There were two lists of languages, and the error format was rebuilt by hand. [`7f3e1e8`](https://github.com/B-A-D-R-SL/iris/commit/7f3e1e8)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/accounts/api/serializers.py`
+- `backend/modules/accounts/api/urls.py`
+- `backend/modules/accounts/api/views.py`
+- `backend/modules/accounts/queries.py`
+- `backend/modules/accounts/services.py`
+- `backend/modules/accounts/tests/test_account_for_email.py`
+- `backend/modules/accounts/tests/test_accounts.py`
+- `backend/modules/accounts/tests/test_language.py`
+- `backend/modules/households/account_link_services.py`
+- `backend/modules/households/apps.py`
+- `backend/modules/households/tests/linking/test_holder_language.py`
+- `frontend/src/areas/staff/pages/Household.test.tsx`
+- `frontend/src/areas/staff/pages/Search.test.tsx`
+- `frontend/src/areas/staff/pages/WalkIn/WalkIn.test.tsx`
+- `frontend/src/shared/auth/AuthProvider.tsx`
+- `frontend/src/shared/auth/currentUser.ts`
+- `frontend/src/shared/i18n/index.ts`
+- `frontend/src/shared/i18n/language.test.tsx`
+- `frontend/src/shared/i18n/languagePreference.ts`
+- `frontend/src/shared/i18n/useLanguageSwitch.ts`
+- `frontend/src/shared/logger.ts`
+- `frontend/src/shared/ui/AppBar.tsx`
+- `frontend/src/shared/ui/LanguageSwitch.tsx`
+- `frontend/src/test/render.tsx`
+
+</details>
+
+### US-48 Pickup history
+
+**Story** [#527](https://github.com/B-A-D-R-SL/iris/issues/527) (task [#754](https://github.com/B-A-D-R-SL/iris/issues/754)) · **Pull request** [#801](https://github.com/B-A-D-R-SL/iris/pull/801) · **Directed by** @Anthony4044 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the endpoint and the queries that list a household's reservations, the "Réservations" screen with upcoming pickups and the history, its texts, and the tests. The order is computed in the database, so pages stay stable. The pickup code is shown for upcoming reservations only. The QR code (US-42) and cancelling (US-43) were left to their own stories.
+
+**How we verified it**
+
+- `test_history_api.py` and `test_history_queries.py`: date, store, item, quantity and status; the end of the pickup window; paging.
+- `test_held_household.py`: the household is found whatever the status of its file.
+- `Reservations.test.tsx` and `history.test.ts`: the screen, incomplete answers and pages that fail to load.
+- Review by [@Lemonada10](https://github.com/B-A-D-R-SL/iris/pull/801#discussion_r4702759706), with three comments.
+
+**Problems found and corrections**
+
+- A pickup window ending between two pages showed one reservation twice and hid another. [Review](https://github.com/B-A-D-R-SL/iris/pull/801#discussion_r4702759706) · [`f34afd1`](https://github.com/B-A-D-R-SL/iris/commit/f34afd1)
+- An incomplete answer from the API crashed the screen. [Review](https://github.com/B-A-D-R-SL/iris/pull/801#discussion_r4702761831) · [`f34afd1`](https://github.com/B-A-D-R-SL/iris/commit/f34afd1)
+- The number of upcoming reservations only counted the loaded pages. [Review](https://github.com/B-A-D-R-SL/iris/pull/801#discussion_r4702769501) · [`edff383`](https://github.com/B-A-D-R-SL/iris/commit/edff383)
+- Loaded reservations disappeared when the next page failed, and "today" did not change after midnight. [Review](https://github.com/B-A-D-R-SL/iris/pull/801#discussion_r4703375234) · [`8cc54c8`](https://github.com/B-A-D-R-SL/iris/commit/8cc54c8), [`882ab47`](https://github.com/B-A-D-R-SL/iris/commit/882ab47)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/iris/settings/base.py`
+- `backend/modules/households/README.md`
+- `backend/modules/households/queries.py`
+- `backend/modules/households/tests/test_held_household.py`
+- `backend/modules/listings/README.md`
+- `backend/modules/listings/queries.py`
+- `backend/modules/reservations/README.md`
+- `backend/modules/reservations/api/history_serializers.py`
+- `backend/modules/reservations/api/history_views.py`
+- `backend/modules/reservations/api/urls.py`
+- `backend/modules/reservations/locale/fr/LC_MESSAGES/django.po`
+- `backend/modules/reservations/queries.py`
+- `backend/modules/reservations/tests/test_history_api.py`
+- `backend/modules/reservations/tests/test_history_queries.py`
+- `backend/tests/test_endpoint_access.py`
+- `docs/02-requirements/business-rules.md`
+- `docs/03-design/api.md`
+- `frontend/src/app/App.test.tsx`
+- `frontend/src/app/navigation.test.ts`
+- `frontend/src/app/navigation.ts`
+- `frontend/src/app/routes/householdRoutes.tsx`
+- `frontend/src/areas/household/components/ReservationCard.tsx`
+- `frontend/src/areas/household/listingFormat.test.ts`
+- `frontend/src/areas/household/listingFormat.ts`
+- `frontend/src/areas/household/pages/Reservations.module.css`
+- `frontend/src/areas/household/pages/Reservations.test.tsx`
+- `frontend/src/areas/household/pages/Reservations.tsx`
+- `frontend/src/areas/household/pages/testReservations.ts`
+- `frontend/src/areas/household/useReservationText.test.ts`
+- `frontend/src/areas/household/useReservationText.ts`
+- `frontend/src/features/reservations/PickupCode.module.css`
+- `frontend/src/features/reservations/PickupCode.tsx`
+- `frontend/src/features/reservations/ReservationConfirmation.module.css`
+- `frontend/src/features/reservations/ReservationConfirmation.tsx`
+- `frontend/src/features/reservations/history.test.ts`
+- `frontend/src/features/reservations/history.ts`
+- `frontend/src/shared/i18n/en/household.json`
+- `frontend/src/shared/i18n/fr/household.json`
+- `frontend/src/shared/ui/statusTones.ts`
+
+</details>
+
+### US-59 No sensitive details in emails
+
+**Story** [#543](https://github.com/B-A-D-R-SL/iris/issues/543) (task [#757](https://github.com/B-A-D-R-SL/iris/issues/757)) · **Pull request** [#802](https://github.com/B-A-D-R-SL/iris/pull/802) · **Directed by** @Lemonada10 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write a test that goes through every email template in French and English and fails if one contains income, score, tier, notice values or a date of birth. It also checks that these fields are refused when an email is prepared, and that account notices say to sign in for details. The wording of the French digest was aligned with the other emails.
+
+**How we verified it**
+
+- `test_email_privacy.py`: 212 cases over all templates. With the other notification tests, 385 passed locally.
+- [@Anthony4044](https://github.com/B-A-D-R-SL/iris/pull/802#pullrequestreview-6067350048) ran the tests and put a sensitive field in a template to see them fail.
+
+**Problems found and corrections**
+
+- The test missed a sensitive field written with a template filter. [Review](https://github.com/B-A-D-R-SL/iris/pull/802#discussion_r4702720899) · [`95ba444`](https://github.com/B-A-D-R-SL/iris/commit/95ba444)
+- Known limit: some emails include a reason typed by staff. The tests can't check what a person writes there.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/notifications/tests/test_email_privacy.py`
+- `backend/modules/notifications/templates/notifications/fr/digest_body.txt`
+
+</details>
+
 ## Setup and tooling
 
 ## Fixes
+
+### FIX-35 Split PartnerApply and PartnerApplications under the size limits
+
+**Story** [#758](https://github.com/B-A-D-R-SL/iris/issues/758) · **Pull request** [#809](https://github.com/B-A-D-R-SL/iris/pull/809) · **Directed by** @Reuven01 · **AI tool** OpenAI Codex · **Level** 50% or more AI-generated
+
+**What AI helped with.** OpenAI Codex split the partner application form and the staff review screen into smaller components, hooks, validation groups and API functions, and removed their exceptions to the size limits. The behaviour of both screens stayed the same.
+
+**How we verified it**
+
+- `PartnerApply.test.tsx` and `PartnerApplications.test.tsx`: the tests of both screens pass after the split.
+- `partnerApplicationsApi.test.ts`: badly formed refusals, server errors and lists that fail to load.
+- ESLint passes without the two exceptions: 50 lines per function, complexity 15.
+- Review by [@DaniK1001](https://github.com/B-A-D-R-SL/iris/pull/809#pullrequestreview-6144403096).
+
+**Problems found and corrections**
+
+- Failures had no tests. [Review](https://github.com/B-A-D-R-SL/iris/pull/809#discussion_r4762992636) · [`e04c4e9`](https://github.com/B-A-D-R-SL/iris/commit/e04c4e9)
+- The API file was in the wrong folder, and components received more than they needed. [Review](https://github.com/B-A-D-R-SL/iris/pull/809#discussion_r4764430646) · [`26f7d21`](https://github.com/B-A-D-R-SL/iris/commit/26f7d21)
+- Dependency updates had been added to repair the audit. They were taken out to keep the pull request to its subject ([`c41b8b7`](https://github.com/B-A-D-R-SL/iris/commit/c41b8b7)) and came back in [FIX-37](https://github.com/B-A-D-R-SL/iris/issues/812).
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `frontend/eslint.config.js`
+- `frontend/src/areas/public/pages/PartnerApply.tsx`
+- `frontend/src/areas/staff/pages/PartnerApplications.tsx`
+- `frontend/src/features/stores/partnerApplicationsApi.ts`
+- `frontend/src/areas/public/pages/PartnerApply.test.tsx`
+- `frontend/src/features/stores/partnerApplicationsApi.test.ts`
+
+</details>
 
 ### FIX-36 Align the repository docs with the tentative Release 2 deployment target
 
@@ -267,6 +503,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 **Problems found and corrections**
 
 - The README mentioned the Release 2 plan without a link. [Review](https://github.com/B-A-D-R-SL/iris/pull/774#pullrequestreview-6033635941) · [`e1538bf`](https://github.com/B-A-D-R-SL/iris/commit/e1538bf)
+- The README presented the private deployment as decided, while the plan is tentative. [Review](https://github.com/B-A-D-R-SL/iris/pull/774#pullrequestreview-6033635941) · [`e1538bf`](https://github.com/B-A-D-R-SL/iris/commit/e1538bf)
 
 <details>
 <summary>Files with substantial AI help</summary>

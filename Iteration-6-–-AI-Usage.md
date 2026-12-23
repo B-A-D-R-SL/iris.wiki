@@ -13,6 +13,13 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-06 Store manager invites store staff](#us-06-store-manager-invites-store-staff) | @leonlolleonlol | OpenAI Codex | 50% or more | [#828](https://github.com/B-A-D-R-SL/iris/pull/828) |
 | [US-46 Close reservations when the window ends](#us-46-close-reservations-when-the-window-ends) | @markantoun0 | OpenAI Codex | 50% or more | [#832](https://github.com/B-A-D-R-SL/iris/pull/832) |
 | [US-43 Cancel a reservation](#us-43-cancel-a-reservation) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#838](https://github.com/B-A-D-R-SL/iris/pull/838) |
+| [US-28 Expired files limited automatically](#us-28-expired-files-limited-automatically) | @Lemonada10 | To confirm | 50% or more | [#835](https://github.com/B-A-D-R-SL/iris/pull/835), [#839](https://github.com/B-A-D-R-SL/iris/pull/839) |
+| [US-42 QR code and confirmation email](#us-42-qr-code-and-confirmation-email) | @Anthony4044 | To confirm | 50% or more | [#829](https://github.com/B-A-D-R-SL/iris/pull/829) |
+| [US-58 Pickup window reminder](#us-58-pickup-window-reminder) | @DaniK1001 | To confirm | 50% or more | [#816](https://github.com/B-A-D-R-SL/iris/pull/816) |
+| [US-61 Failed emails listed for staff](#us-61-failed-emails-listed-for-staff) | @Reuven01 | To confirm | 50% or more | [#836](https://github.com/B-A-D-R-SL/iris/pull/836) |
+| [FIX-37 Clear the dependency audit failures on main and keep Dependabot's frontend lockfiles valid](#fix-37-clear-the-dependency-audit-failures-on-main-and-keep-dependabots-frontend-lockfiles-valid) | @ammarranko | To confirm | 50% or more | [#813](https://github.com/B-A-D-R-SL/iris/pull/813) |
+
+Entries marked "To confirm" were written from their pull requests on December 23, 2026. Their owner still has to confirm the AI tool.
 
 ## User stories
 
@@ -219,6 +226,212 @@ Each entry gives what AI did, how we verified it and what we corrected.
 
 </details>
 
+### US-28 Expired files limited automatically
+
+**Story** [#483](https://github.com/B-A-D-R-SL/iris/issues/483) (task [#762](https://github.com/B-A-D-R-SL/iris/issues/762)) · **Pull request** [#835](https://github.com/B-A-D-R-SL/iris/pull/835) and [#839](https://github.com/B-A-D-R-SL/iris/pull/839) · **Directed by** @Lemonada10 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the job that runs at 02:00 in Montréal and marks approved files past their expiry date as "renewal needed", and its tests. A first pull request (#835) only tested the refusals and the history that already existed. It was reverted, and #839 delivered the job and the tests together.
+
+**How we verified it**
+
+- `test_nightly_expiry.py`: 02:00 on normal days and on the days the clocks change, every file status, repeated runs, a file changed while the job runs.
+- `test_household_expiry_api.py`: the real worker, then a refused reservation and an unchanged history.
+- Reviews by [@ammarranko](https://github.com/B-A-D-R-SL/iris/pull/835#pullrequestreview-6361843181) on #835 and [@markantoun0](https://github.com/B-A-D-R-SL/iris/pull/839#pullrequestreview-6364863704) on #839.
+
+**Problems found and corrections**
+
+- The first pull request left out the nightly job, so the story was reopened. [`45b69f9`](https://github.com/B-A-D-R-SL/iris/commit/45b69f9) · [`7dfab0a`](https://github.com/B-A-D-R-SL/iris/commit/7dfab0a)
+- Two CodeRabbit suggestions on the tests were rejected with a reason. [First](https://github.com/B-A-D-R-SL/iris/pull/839#discussion_r4940869332) · [second](https://github.com/B-A-D-R-SL/iris/pull/839#discussion_r4940872550)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/reservations/tests/test_household_expiry_api.py`
+- `backend/modules/households/README.md`
+- `backend/modules/households/domain/expiry.py`
+- `backend/modules/households/services.py`
+- `backend/modules/households/tasks.py`
+- `backend/modules/households/tests/test_nightly_expiry.py`
+- `docs/02-requirements/business-rules.md`
+
+</details>
+
+### US-42 QR code and confirmation email
+
+**Story** [#518](https://github.com/B-A-D-R-SL/iris/issues/518) (task [#763](https://github.com/B-A-D-R-SL/iris/issues/763)) · **Pull request** [#829](https://github.com/B-A-D-R-SL/iris/pull/829) · **Directed by** @Anthony4044 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the QR code shown after reserving and in "Mes réservations", the confirmation email with the store, its address, the pickup window and the code, and the tests. The QR code is drawn with `@zxing/browser`, which the store's scanner already uses, so there is no new runtime dependency.
+
+**How we verified it**
+
+- `test_reservation_confirmation_email.py` and `test_pickup_details.py`: the text in both languages, personal fields refused, invalid values refused, pickup times when the clocks change.
+- `test_confirmation_email_api.py`: from the reservation request to the delivered email.
+- `qr.test.ts`: the image is decoded and gives back the reservation and its code.
+- Review by [@Lemonada10](https://github.com/B-A-D-R-SL/iris/pull/829#pullrequestreview-6321404452).
+
+**Problems found and corrections**
+
+- Pickup times were ambiguous on the night the clocks go back. [Review](https://github.com/B-A-D-R-SL/iris/pull/829#discussion_r4905283111) · [`9512fa3`](https://github.com/B-A-D-R-SL/iris/commit/9512fa3)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/modules/listings/queries.py`
+- `backend/modules/listings/README.md`
+- `backend/modules/notifications/README.md`
+- `backend/modules/notifications/rendering.py`
+- `backend/modules/notifications/domain/__init__.py`
+- `backend/modules/notifications/domain/pickup_details.py`
+- `backend/modules/notifications/templates/notifications/en/reservation_confirmed_body.txt`
+- `backend/modules/notifications/templates/notifications/fr/reservation_confirmed_body.txt`
+- `backend/modules/notifications/tests/test_email_privacy.py`
+- `backend/modules/notifications/tests/test_pickup_details.py`
+- `backend/modules/notifications/tests/test_rendering.py`
+- `backend/modules/notifications/tests/test_reservation_confirmation_email.py`
+- `backend/modules/reservations/README.md`
+- `backend/modules/reservations/services.py`
+- `backend/modules/reservations/domain/confirmation.py`
+- `backend/modules/reservations/tests/test_confirmation_domain.py`
+- `backend/modules/reservations/tests/test_confirmation_email_api.py`
+- `backend/modules/reservations/tests/test_reserve_confirmation.py`
+- `backend/pyproject.toml`
+- `docs/02-requirements/business-rules.md`
+- `frontend/package.json`
+- `frontend/src/areas/household/components/ReservationCard.tsx`
+- `frontend/src/areas/household/pages/ListingDetailReserve.test.tsx`
+- `frontend/src/areas/household/pages/Reservations.test.tsx`
+- `frontend/src/areas/household/pages/Reservations.tsx`
+- `frontend/src/features/reservations/PickupCode.module.css`
+- `frontend/src/features/reservations/PickupCode.tsx`
+- `frontend/src/features/reservations/PickupQr.tsx`
+- `frontend/src/features/reservations/qr.test.ts`
+- `frontend/src/features/reservations/qr.ts`
+- `frontend/src/features/reservations/ReservationCode.test.tsx`
+- `frontend/src/features/reservations/ReservationCode.tsx`
+- `frontend/src/features/reservations/ReservationConfirmation.module.css`
+- `frontend/src/features/reservations/ReservationConfirmation.tsx`
+- `frontend/src/shared/i18n/en/household.json`
+- `frontend/src/shared/i18n/fr/household.json`
+- `frontend/src/test/qr.ts`
+
+</details>
+
+### US-58 Pickup window reminder
+
+**Story** [#542](https://github.com/B-A-D-R-SL/iris/issues/542) (task [#766](https://github.com/B-A-D-R-SL/iris/issues/766)) · **Pull request** [#816](https://github.com/B-A-D-R-SL/iris/pull/816) · **Directed by** @DaniK1001 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the job that looks every minute for pickup windows that have opened, the reminder email in French and English with the store, the item and the closing time, the migration and the tests. A household gets one reminder per listing and pickup window, which a database constraint guarantees.
+
+**How we verified it**
+
+- `test_pickup_reminders.py`: both ends of the window, every reservation status, repeated scans, retries.
+- `test_pickup_reminder_groups.py`, `_locking.py`, `_migration.py` and `_cleanup.py`: one reminder per window, no deadlock with a cancellation, existing data migrated, finished jobs deleted.
+- `test_pickup_window_email.py`: the content in both languages.
+- Review by [@ammarranko](https://github.com/B-A-D-R-SL/iris/pull/816#pullrequestreview-6213139868), with four points.
+
+**Problems found and corrections**
+
+- The reminder did not say which reservation, store or time it was about. [Review](https://github.com/B-A-D-R-SL/iris/pull/816#discussion_r4818778216) · [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1)
+- Households without an email were checked again every minute, and the cleanup of `notifications` depended on `reservations`. [Review](https://github.com/B-A-D-R-SL/iris/pull/816#discussion_r4818778218), [review](https://github.com/B-A-D-R-SL/iris/pull/816#discussion_r4818778224) · [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1)
+- A reminder and a cancellation at the same time could block each other. Reproduced first, then fixed by locking in the same order. [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1)
+- The AI's working notes had been added under `docs/`. They were removed. [Review](https://github.com/B-A-D-R-SL/iris/pull/816#discussion_r4818778227) · [`27988c1`](https://github.com/B-A-D-R-SL/iris/commit/27988c1)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/iris/observability.py`
+- `backend/modules/households/queries.py`
+- `backend/modules/households/services.py`
+- `backend/modules/listings/queries.py`
+- `backend/modules/notifications/README.md`
+- `backend/modules/notifications/rendering.py`
+- `backend/modules/notifications/templates/notifications/en/pickup_window_open_body.txt`
+- `backend/modules/notifications/templates/notifications/fr/pickup_window_open_body.txt`
+- `backend/modules/notifications/tests/test_email_privacy.py`
+- `backend/modules/notifications/tests/test_pickup_window_email.py`
+- `backend/modules/notifications/tests/test_rendering.py`
+- `backend/modules/reservations/README.md`
+- `backend/modules/reservations/migrations/0003_reservation_pickup_reminder_queued_at.py`
+- `backend/modules/reservations/migrations/0004_pickup_reminder.py`
+- `backend/modules/reservations/models.py`
+- `backend/modules/reservations/services.py`
+- `backend/modules/reservations/tasks.py`
+- `backend/modules/reservations/tests/test_pickup_reminder_cleanup.py`
+- `backend/modules/reservations/tests/test_pickup_reminder_groups.py`
+- `backend/modules/reservations/tests/test_pickup_reminder_locking.py`
+- `backend/modules/reservations/tests/test_pickup_reminder_migration.py`
+- `backend/modules/reservations/tests/test_pickup_reminders.py`
+- `backend/pyproject.toml`
+- `docs/02-requirements/business-rules.md`
+- `docs/03-design/database-schema.md`
+
+</details>
+
+### US-61 Failed emails listed for staff
+
+**Story** [#545](https://github.com/B-A-D-R-SL/iris/issues/545) (task [#768](https://github.com/B-A-D-R-SL/iris/issues/768)) · **Pull request** [#836](https://github.com/B-A-D-R-SL/iris/pull/836) · **Directed by** @Reuven01 · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped write the endpoint that receives Azure's reports of undelivered emails, the check of their signature, the page where administrators see the failed emails (recipient and template, never the content), and the tests.
+
+**How we verified it**
+
+- `test_acs_bounces.py`: from the signed report to the administrator's list; refused tokens, a change of signing key, badly formed reports, a report that arrives before the email is saved.
+- `test_failed_email_api.py` and `FailedEmails.test.tsx`: administrators only, and no content shown.
+- Review by [@DaniK1001](https://github.com/B-A-D-R-SL/iris/pull/836#pullrequestreview-6344482372), with five points, each checked by running the code.
+- Not verified with the real Azure service yet: it needs the staging environment.
+
+**Problems found and corrections**
+
+- One badly formed report lost the valid ones sent with it, an ID repeated by the provider could send an email again, an invalid character caused a server error, and the list could stay in the browser's cache. [Review](https://github.com/B-A-D-R-SL/iris/pull/836#discussion_r4924305727) · [`51e6ce7`](https://github.com/B-A-D-R-SL/iris/commit/51e6ce7)
+- Reports were lost while Microsoft changed its signing keys. [Review](https://github.com/B-A-D-R-SL/iris/pull/836#discussion_r4924161404) · [`106a43b`](https://github.com/B-A-D-R-SL/iris/commit/106a43b)
+- The names of the emails were technical and not translated. [Review](https://github.com/B-A-D-R-SL/iris/pull/836#discussion_r4924161418) · [`60b5bec`](https://github.com/B-A-D-R-SL/iris/commit/60b5bec)
+- The function that checks a report was too complex (17, now 12), and database failures were not handled. The reviewer pushed this fix. [Note](https://github.com/B-A-D-R-SL/iris/pull/836#issuecomment-7753208853) · [`8303f55`](https://github.com/B-A-D-R-SL/iris/commit/8303f55)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `backend/.env.example`
+- `backend/adapters/entra_keys.py`
+- `backend/adapters/mailer/azure.py`
+- `backend/adapters/mailer/base.py`
+- `backend/adapters/mailer/fake.py`
+- `backend/adapters/mailer/smtp.py`
+- `backend/iris/settings/base.py`
+- `backend/iris/urls.py`
+- `backend/modules/notifications/README.md`
+- `backend/modules/notifications/api/__init__.py`
+- `backend/modules/notifications/api/event_grid.py`
+- `backend/modules/notifications/api/event_grid_auth.py`
+- `backend/modules/notifications/api/urls.py`
+- `backend/modules/notifications/api/views.py`
+- `backend/modules/notifications/bounces.py`
+- `backend/modules/notifications/migrations/0002_acs_bounce_metadata.py`
+- `backend/modules/notifications/models.py`
+- `backend/modules/notifications/recipients.py`
+- `backend/modules/notifications/tasks.py`
+- `backend/modules/notifications/tests/test_acs_bounces.py`
+- `backend/modules/notifications/tests/test_delivery.py`
+- `backend/pyproject.toml`
+- `backend/tests/test_endpoint_access.py`
+- `backend/tests/test_failed_email_api.py`
+- `backend/tests/test_mailer.py`
+- `backend/tests/test_mailers.py`
+- `backend/tests/test_platform_setup.py`
+- `backend/uv.lock`
+- `docs/02-requirements/business-rules.md`
+- `frontend/src/app/App.test.tsx`
+- `frontend/src/app/navigation.ts`
+- `frontend/src/app/routes/staffRoutes.tsx`
+- `frontend/src/areas/staff/pages/FailedEmails.test.tsx`
+- `frontend/src/areas/staff/pages/FailedEmails.tsx`
+- `frontend/src/shared/api/generated.d.ts`
+- `frontend/src/shared/i18n/en/common.json`
+- `frontend/src/shared/i18n/en/staff.json`
+- `frontend/src/shared/i18n/fr/common.json`
+- `frontend/src/shared/i18n/fr/staff.json`
+
+</details>
+
 ## Fixes
 
 ### FIX-28 Split the screens still over the size limits
@@ -269,6 +482,31 @@ Each entry gives what AI did, how we verified it and what we corrected.
 - `frontend/src/shared/i18n/fr/staff.json`
 - `frontend/src/test/walkInNotices.tsx`
 - `frontend/src/test/walkInRegistration.tsx`
+
+</details>
+
+### FIX-37 Clear the dependency audit failures on main and keep Dependabot's frontend lockfiles valid
+
+**Story** [#812](https://github.com/B-A-D-R-SL/iris/issues/812) · **Pull request** [#813](https://github.com/B-A-D-R-SL/iris/pull/813) · **Directed by** @ammarranko · **AI tool** To confirm · **Level** 50% or more AI-generated
+
+**What AI helped with.** AI helped update react-router, cross-spawn and filelock past their security advisories, and name the pnpm version in `frontend/package.json` so that Dependabot creates valid lockfiles. Only dependency files changed.
+
+**How we verified it**
+
+- `pnpm audit` and `pip-audit --strict`: no high or critical advisory left (before: 1 critical and 4 high in the frontend, 30 advisories in the backend).
+- `pnpm install --frozen-lockfile` passes and keeps the security overrides.
+- Frontend lint, type check and build locally; both test suites in CI.
+
+**Problems found and corrections**
+
+- No problem in the AI's output is recorded on the pull request.
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `frontend/package.json`
+- `frontend/pnpm-lock.yaml`
+- `backend/uv.lock`
 
 </details>
 
