@@ -1,7 +1,5 @@
 **Release 2** · Iteration 5, November 18 to December 1, 2026
 
-> This page was compiled on December 23, 2026 from the GitHub history (issues, pull requests, reviews and CI runs). Every point links to its evidence.
-
 The Iteration 4 actions are on [[Iteration 4 – Retrospective]]. The delivered work is on [[Iteration 5 – Summary]].
 
 ## What went well
