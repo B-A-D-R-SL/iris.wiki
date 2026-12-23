@@ -26,7 +26,7 @@ The Iteration 4 actions are on [[Iteration 4 – Retrospective]]. The delivered 
 | In two pull requests, a later push dismissed the teammate's approval, and CodeRabbit's approval was the last one before merge. The same happened six times in Iteration 4. | [#799](https://github.com/B-A-D-R-SL/iris/pull/799), [#801](https://github.com/B-A-D-R-SL/iris/pull/801) |
 | The two weak tests from the Release 1 audit were not fixed. The task was in the plan without an owner. | [[Iteration 5 – Plan]], [[Iteration 5 – Unit Testing]] |
 | The follow-up on B.A.D.R.'s Microsoft case is not recorded, so staging still waits for a subscription. | [[Deployment Plan]] |
-| AI usage entries are behind. When this page was compiled, 5 of the 11 items had an entry. | [[Iteration 5 – AI Usage]] |
+| AI usage entries were late. 6 of the 11 were only added on December 23, after the iteration, and 4 of them still have their AI tool to confirm. | [[Iteration 5 – AI Usage]] |
 
 ## What happened to the Iteration 4 actions
 

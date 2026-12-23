@@ -28,7 +28,7 @@ What happened to the Iteration 4 actions and to the points of Iteration 5 is on 
 | The `backend` check is close to its time limit. It is stopped after 15 minutes, and the tests alone now take more than 10. | [run 49720630785](https://github.com/B-A-D-R-SL/iris/actions/runs/49720630785), [FIX-42 #891](https://github.com/B-A-D-R-SL/iris/issues/891) |
 | A test that measures time failed once on `main`: household search took 735 ms on a busy CI machine, for a limit of 500 ms. The next full run passed and the test is unchanged, so it can happen again. | [run 47580713138](https://github.com/B-A-D-R-SL/iris/actions/runs/47580713138), [[Iteration 6 – Bug Report]] |
 | The two weak tests from the Release 1 audit are still there. | [[Iteration 6 – Unit Testing]] |
-| AI usage entries are behind. When this page was compiled, 6 of the 11 items had an entry. | [[Iteration 6 – AI Usage]] |
+| AI usage entries were late. 5 of the 11 were only added on December 23, after the iteration, and all 5 still have their AI tool to confirm. | [[Iteration 6 – AI Usage]] |
 
 ## Actions for Iteration 7
 
@@ -44,7 +44,7 @@ Owners and dates come from the issues of [milestone 37](https://github.com/B-A-D
 | Deploy to staging for the first time and record it on [[Deployment Records]] ([T-00.37.2](https://github.com/B-A-D-R-SL/iris/issues/847)) | @DaniK1001 | January 9, 2027 |
 | Add end-to-end tests ([SET-20](https://github.com/B-A-D-R-SL/iris/issues/411)) | @Reuven01 | January 15, 2027 |
 | Write the wiki pages of the iteration before it ends ([SET-40](https://github.com/B-A-D-R-SL/iris/issues/893)) | @markantoun0 | January 17, 2027 |
-| Add the missing AI usage entries of Iterations 5 and 6 | Owner of each item | January 2027 |
+| Check the AI usage entries added on December 23, and fill in the AI tool where it says "To confirm" ([[Iteration 5 – AI Usage]], [[Iteration 6 – AI Usage]]) | Owner of each entry | January 2027 |
 | Hold the review with B.A.D.R. on Iterations 5, 6 and 7, and write the same day what was shown, what B.A.D.R. said and how each story was approved | Whole team | January 18 or 19, 2027 |
 | Close a story only when each of its criteria works on `main` | Whole team | Every story |
 | Ask for a new approval after the last push, including on small fixes and dependency updates | Whole team | Every pull request |
