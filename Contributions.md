@@ -696,3 +696,33 @@ Three commits show the author **AIEM Kiosk** (`gsuite@aiemont.com`) instead of @
   - Verified that 1,194 tests passed and achieved 90.2% coverage on new code, passing the SonarQube quality gate.
 
 - Reviewed and approved PR [#839](https://github.com/B-A-D-R-SL/iris/pull/839), covering automatic household file expiry, reservation restrictions, and history preservation.
+
+### @MassPaol
+
+#### Iteration 5
+
+- US-93 Link a walk-in household to its Iris account ([#704](https://github.com/B-A-D-R-SL/iris/issues/704), merged PR [#798](https://github.com/B-A-D-R-SL/iris/pull/798)), so that an approved walk-in household can browse and reserve by itself:
+  - Link on acceptance ([#706](https://github.com/B-A-D-R-SL/iris/issues/706)): accepting the set-password invitation makes the new account the holder of the household's file. If the file already has a holder, no account is created.
+  - Link at the counter ([#707](https://github.com/B-A-D-R-SL/iris/issues/707)): staff link an existing account that uses the file's email, after comparing the name on the account with the person's ID. The link is recorded in the audit log.
+  - New invitation ([#709](https://github.com/B-A-D-R-SL/iris/issues/709)): staff can send the set-password email again, and the earlier link stops working.
+  - Screens, emails and docs ([#708](https://github.com/B-A-D-R-SL/iris/issues/708)): an account section on the staff household page and under the walk-in decision, French and English wording that no longer promises online access before the account is linked, and the rules BR-HH-ACCOUNT-001 to 005.
+  - Tests ([#705](https://github.com/B-A-D-R-SL/iris/issues/705)): `test_invitation_link.py`, `test_link_existing.py`, `test_account_state.py`, `test_account_api.py`, `test_resend.py` and `test_resend_api.py`; `test_link_concurrency.py` and `test_resend_concurrency.py` for two actions at the same moment; `test_linked_holder.py` from the linked account to a reservation; `HouseholdAccount.test.tsx` for the staff screen.
+- FIX-36 Align the repository docs with the tentative Release 2 deployment target ([#759](https://github.com/B-A-D-R-SL/iris/issues/759), merged PR [#774](https://github.com/B-A-D-R-SL/iris/pull/774)): the README and the project overview now describe Release 2 as a private Azure deployment with fictional data. Also linked the Release 1 presentation from the README (merged PR [#749](https://github.com/B-A-D-R-SL/iris/pull/749)).
+- Planned Release 2 on November 23, 2026: wrote [[Release 2 – Plan]], updated [[Iteration 5 – Plan]], and brought the release, deployment, privacy and risk pages in line with a private Azure deployment (wiki history, November 23). Opened 46 issues, from [#751](https://github.com/B-A-D-R-SL/iris/issues/751) to [#797](https://github.com/B-A-D-R-SL/iris/issues/797): a unit-test task for 41 stories of Iterations 5 to 8, FIX-35 ([#758](https://github.com/B-A-D-R-SL/iris/issues/758)), FIX-36, the deployments SET-37 ([#795](https://github.com/B-A-D-R-SL/iris/issues/795)) and SET-38 ([#796](https://github.com/B-A-D-R-SL/iris/issues/796)), and the usability pilot ([#797](https://github.com/B-A-D-R-SL/iris/issues/797)).
+- Reviewed PR [#800](https://github.com/B-A-D-R-SL/iris/pull/800) (US-08), with changes requested on seven points: for example, a language chosen while the account was still loading was not saved, and a refused save and a server error were logged the same way. Approved after checking each fix.
+
+#### Iteration 6
+
+- US-02 Create a household account ([#426](https://github.com/B-A-D-R-SL/iris/issues/426), tests [#760](https://github.com/B-A-D-R-SL/iris/issues/760), merged PR [#811](https://github.com/B-A-D-R-SL/iris/pull/811)):
+  - Sign-up page: email, password, preferred language and acceptance of the terms, all checked by the server. It creates a beneficiary account with no household yet.
+  - Email confirmation: the account can't sign in until the person confirms the email, with a link valid for 24 hours. The page asks for a click, so a mail scanner that opens the link confirms nothing.
+  - An email that already has an account gets the same answer, in about the same time, as a new one. Only its owner is told, by email.
+  - Existing accounts and invitations: a migration confirms the accounts that existed before, and accepting an invitation replaces an online account that nobody confirmed.
+  - Tests: `test_fields.py`, `test_confirmation.py`, `test_access.py`, `test_journey.py`, `test_invitation_after_signup.py`, `test_trusted_emails.py` and `test_unconfirmed_account.py`; `SignUp.test.tsx`, `VerifyEmail.test.tsx`, `SignIn.unconfirmed.test.tsx` and `signup.test.ts`.
+- Recorded the decision on what the reservation confirmation email of US-42 contains ([comment on #518](https://github.com/B-A-D-R-SL/iris/issues/518#issuecomment-7398035192), December 3, 2026), and opened T-08.61.2 ([#810](https://github.com/B-A-D-R-SL/iris/issues/810)) so that staff also see emails that bounce.
+- Reviewed PR [#817](https://github.com/B-A-D-R-SL/iris/pull/817) (FIX-28), with changes requested: the walk-in screen had its own copy of the household-size limit, one kind of refusal had no test, "(QC)" was not translated, the AI usage entry was missing, and `WalkIn.test.tsx` had grown to 523 lines. Approved after the fixes.
+
+#### Iteration 7
+
+- Prepared the iteration on GitHub on December 23, 2026: split the stories and set-up items into 44 tasks ([#843](https://github.com/B-A-D-R-SL/iris/issues/843) to [#886](https://github.com/B-A-D-R-SL/iris/issues/886)), each with its files, tests and definition of done; opened FIX-38 to FIX-42 ([#887](https://github.com/B-A-D-R-SL/iris/issues/887) to [#891](https://github.com/B-A-D-R-SL/iris/issues/891)), SET-39 ([#892](https://github.com/B-A-D-R-SL/iris/issues/892)) and SET-40 ([#893](https://github.com/B-A-D-R-SL/iris/issues/893)); set the owners, dates and dependencies; and opened the tracker ([#894](https://github.com/B-A-D-R-SL/iris/issues/894)).
+- Wrote the wiki pages of Iterations 5 and 6: summary, stakeholder review, sign-off, retrospective, unit testing, coverage, bugs, refactoring and code reviews ([[Iteration 5 – Summary]], [[Iteration 6 – Summary]]). Updated [[Code Quality]] to match `main` (wiki history, December 23, 2026).
