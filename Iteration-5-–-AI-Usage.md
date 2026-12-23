@@ -12,6 +12,7 @@ Each entry gives what AI did, how we verified it and what we corrected.
 | [US-15 Store manager edits store details](#us-15-store-manager-edits-store-details) | @leonlolleonlol | OpenAI Codex | 50% or more | [#804](https://github.com/B-A-D-R-SL/iris/pull/804) |
 | [US-40 Estimated value per listing](#us-40-estimated-value-per-listing) | @RyanCheung03 | Claude Code (Anthropic) | 50% or more | [#808](https://github.com/B-A-D-R-SL/iris/pull/808) |
 | [FIX-27 Correct walk-in member details after recording a notice](#fix-27-correct-walk-in-member-details-after-recording-a-notice) | @VladShteren | OpenAI Codex | 50% or more | [#799](https://github.com/B-A-D-R-SL/iris/pull/799) |
+| [FIX-36 Align the repository docs with the tentative Release 2 deployment target](#fix-36-align-the-repository-docs-with-the-tentative-release-2-deployment-target) | @MassPaol | Claude Code (Anthropic) | 50% or more | [#774](https://github.com/B-A-D-R-SL/iris/pull/774) |
 
 ## User stories
 
@@ -251,3 +252,26 @@ Each entry gives what AI did, how we verified it and what we corrected.
 ## Setup and tooling
 
 ## Fixes
+
+### FIX-36 Align the repository docs with the tentative Release 2 deployment target
+
+**Story** [#759](https://github.com/B-A-D-R-SL/iris/issues/759) · **Pull request** [#774](https://github.com/B-A-D-R-SL/iris/pull/774) · **Directed by** @MassPaol · **AI tool** Claude Code (Anthropic) · **Level** 50% or more AI-generated
+
+**What AI helped with.** Claude Code updated `README.md` and `docs/01-project/overview.md` to match the team's decision of November 23, 2026: Release 2 is a private Azure deployment with fictional data (tentative), and production and the pilot with real households move to Release 3.
+
+**How we verified it**
+
+- A search over the repository's Markdown files found no other document that ties the pilot or production to Release 2.
+- Review by [@ammarranko](https://github.com/B-A-D-R-SL/iris/pull/774#pullrequestreview-6033635941). There are no tests: documentation only.
+
+**Problems found and corrections**
+
+- The README mentioned the Release 2 plan without a link. [Review](https://github.com/B-A-D-R-SL/iris/pull/774#pullrequestreview-6033635941) · [`e1538bf`](https://github.com/B-A-D-R-SL/iris/commit/e1538bf)
+
+<details>
+<summary>Files with substantial AI help</summary>
+
+- `README.md`
+- `docs/01-project/overview.md`
+
+</details>
