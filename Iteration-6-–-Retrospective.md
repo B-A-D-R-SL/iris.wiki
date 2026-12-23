@@ -1,7 +1,5 @@
 **Release 2** · Iteration 6, December 2 to 15, 2026
 
-> This page was compiled on December 23, 2026 from the GitHub history (issues, pull requests, reviews and CI runs). Every point links to its evidence.
-
 What happened to the Iteration 4 actions and to the points of Iteration 5 is on [[Iteration 5 – Retrospective]]. The delivered work is on [[Iteration 6 – Summary]].
 
 ## What went well
