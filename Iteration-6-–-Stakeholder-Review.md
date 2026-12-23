@@ -1,10 +1,10 @@
 B.A.D.R.'s involvement during Iteration 6 (December 2 to 15, 2026). The stakeholder and her role are described on [[Stakeholder]].
 
-No meeting with B.A.D.R. is recorded in this window. [[Release 2 – Plan]] allowed this review to be held by email during exams; neither the repository nor the wiki has a record of one. The last meeting on [[Meeting Minutes]] is November 11, 2026 ([[Iteration 4 – Stakeholder Review]]). This page was written on December 23, 2026 from the GitHub history.
+There was no meeting with B.A.D.R. in this window. The last one was the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026) ([[Iteration 4 – Stakeholder Review]]). [[Release 2 – Plan]] allowed this review to be held by email during exams; no such email is recorded. This page was written on December 23, 2026.
 
 ## What B.A.D.R. contributed
 
-- The 9 stories of the iteration have carried the `signed-off` label since December 4, 2026, before their code was merged ([[Iteration 6 – Sign-Off]]).
+- **Pre-approval of the stories.** B.A.D.R. pre-approved the 9 user stories of this iteration at the November 11 meeting, where the team went through all the user stories ([[Iteration 6 – Sign-Off]]).
 
 ## Decisions made by the team
 
@@ -31,11 +31,11 @@ All nine stories are on `main` and run locally with Docker Compose:
 | A store manager invites and removes the store's staff | [US-06](https://github.com/B-A-D-R-SL/iris/issues/433) |
 | B.A.D.R. administrators see the emails that could not be delivered | [US-61](https://github.com/B-A-D-R-SL/iris/issues/545) |
 
-## What is not recorded
+## Still open
 
-- No demonstration of the Iteration 6 work to B.A.D.R., and no feedback on it.
-- No answer on the two points of Iteration 5: Release 2 staying private, and the name of the privacy officer ([[Iteration 5 – Stakeholder Review]]).
-- No decision on the Azure subscription, planned for December 2 ([[Deployment Plan]]).
+- The Iteration 6 work has not been shown to B.A.D.R. in a meeting yet, so there is no feedback on it.
+- The two points of Iteration 5 are still to be confirmed with B.A.D.R.: Release 2 staying private, and the name of the privacy officer ([[Iteration 5 – Stakeholder Review]]).
+- The decision on the Azure subscription, planned for December 2, is not recorded yet ([[Deployment Plan]]).
 
 The next review is planned for January 18 or 19, 2027 ([SET-40 #893](https://github.com/B-A-D-R-SL/iris/issues/893)). It should cover Iterations 5, 6 and 7.
 

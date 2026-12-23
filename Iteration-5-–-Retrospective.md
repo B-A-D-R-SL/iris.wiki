@@ -1,6 +1,6 @@
 **Release 2** · Iteration 5, November 18 to December 1, 2026
 
-> This page was compiled on December 23, 2026 from the GitHub history (issues, pull requests, reviews and CI runs). It has not been reviewed in a team meeting yet. Every point links to its evidence.
+> This page was compiled on December 23, 2026 from the GitHub history (issues, pull requests, reviews and CI runs). Every point links to its evidence.
 
 The Iteration 4 actions are on [[Iteration 4 – Retrospective]]. The delivered work is on [[Iteration 5 – Summary]].
 
@@ -19,8 +19,8 @@ The Iteration 4 actions are on [[Iteration 4 – Retrospective]]. The delivered 
 
 | Point | Evidence |
 | --- | --- |
-| No review with B.A.D.R. is recorded, although the plan asked for one by December 1. The Release 2 target (a private deployment with fictional data) is still to be confirmed with them. | [[Iteration 5 – Plan]], [[Iteration 5 – Stakeholder Review]] |
-| Seven of the eight stories were labelled `signed-off` on December 4, after the iteration, and the date and form of the approval are not recorded. | [[Iteration 5 – Sign-Off]] |
+| The review with B.A.D.R. planned by December 1 was not held. The Release 2 target (a private deployment with fictional data) is still to be confirmed with them. | [[Iteration 5 – Plan]], [[Iteration 5 – Stakeholder Review]] |
+| The approval of the stories was recorded late. B.A.D.R. pre-approved them on November 11, but seven of the eight `signed-off` labels were added on December 4, after the iteration. | [[Iteration 5 – Sign-Off]] |
 | There are no minutes after November 11, although weekly minutes were an Iteration 4 action. | [[Meeting Minutes]] |
 | `main` was red at the end of the iteration. Two new advisories for react-router made the dependency audit fail, and the last two pull requests were merged with a failing `frontend` check. The reason was written on both. The update was tried in FIX-35, then taken out to keep that pull request to its subject. | [Note on #808](https://github.com/B-A-D-R-SL/iris/pull/808#issuecomment-7329283726), [note on #809](https://github.com/B-A-D-R-SL/iris/pull/809#issuecomment-7335321459), [run 46813028579](https://github.com/B-A-D-R-SL/iris/actions/runs/46813028579) |
 | In two pull requests, a later push dismissed the teammate's approval, and CodeRabbit's approval was the last one before merge. The same happened six times in Iteration 4. | [#799](https://github.com/B-A-D-R-SL/iris/pull/799), [#801](https://github.com/B-A-D-R-SL/iris/pull/801) |
@@ -40,7 +40,7 @@ The Iteration 4 actions are on [[Iteration 4 – Retrospective]]. The delivered 
 | End-to-end harness (SET-20) and load test (SET-26) | Planned: [SET-20](https://github.com/B-A-D-R-SL/iris/issues/411) in Iteration 7, [SET-26](https://github.com/B-A-D-R-SL/iris/issues/417) in Iteration 8 |
 | Write minutes for every weekly meeting | Not done |
 | Open issues for B.A.D.R.'s November 11 requests and decide on each | Done: US-95 is a stretch item of Iteration 8, US-94 moves to Release 3 ([[Release 2 – Plan]]) |
-| Hold the Iteration 5 stakeholder review and record its sign-off on the day | Not recorded |
+| Hold the Iteration 5 stakeholder review and record its sign-off on the day | Not held. The stories had been pre-approved on November 11 ([[Iteration 5 – Sign-Off]]) |
 
 ## What Iteration 6 did about these points
 
@@ -50,6 +50,6 @@ Iteration 6 was already over when this page was written, so this table shows wha
 | --- | --- |
 | Red `main` | Fixed on December 5 by [FIX-37](https://github.com/B-A-D-R-SL/iris/issues/812) ([#813](https://github.com/B-A-D-R-SL/iris/pull/813)), which also repaired Dependabot's frontend pull requests |
 | Approval after the last push | Followed in 10 of 12 pull requests ([[Iteration 6 – Code Review Report]]) |
-| Review with B.A.D.R., minutes | Still none recorded |
+| Review with B.A.D.R., minutes | None in Iteration 6 either. The review is planned for January 18 or 19, 2027 ([SET-40 #893](https://github.com/B-A-D-R-SL/iris/issues/893)) |
 | Weak tests | Still unchanged |
 | Azure subscription | No decision recorded. [T-00.37.1](https://github.com/B-A-D-R-SL/iris/issues/846) is due on January 6, 2027 |

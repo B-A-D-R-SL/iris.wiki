@@ -1,6 +1,6 @@
 **Release 2** · Iteration 6, December 2 to 15, 2026
 
-> This page was compiled on December 23, 2026 from the GitHub history (issues, pull requests, reviews and CI runs). It has not been reviewed in a team meeting yet. Every point links to its evidence.
+> This page was compiled on December 23, 2026 from the GitHub history (issues, pull requests, reviews and CI runs). Every point links to its evidence.
 
 What happened to the Iteration 4 actions and to the points of Iteration 5 is on [[Iteration 5 – Retrospective]]. The delivered work is on [[Iteration 6 – Summary]].
 
@@ -20,7 +20,7 @@ What happened to the Iteration 4 actions and to the points of Iteration 5 is on 
 
 | Point | Evidence |
 | --- | --- |
-| No review with B.A.D.R. and no minutes are recorded, for the second iteration in a row. The `signed-off` labels were added before the code of the stories was merged. | [[Iteration 6 – Stakeholder Review]], [[Iteration 6 – Sign-Off]] |
+| There was no meeting with B.A.D.R. and there are no minutes, for the second iteration in a row. The stories were pre-approved on November 11, but the finished screens still have to be shown to B.A.D.R. | [[Iteration 6 – Stakeholder Review]], [[Iteration 6 – Sign-Off]] |
 | A story was closed before it was finished. The first pull request of US-28 only added tests. The issue was reopened on the evening of December 15 to add the missing nightly job, in a pull request that was opened, reviewed and merged within 19 minutes. | [US-28 #483](https://github.com/B-A-D-R-SL/iris/issues/483), [#835](https://github.com/B-A-D-R-SL/iris/pull/835), [#839](https://github.com/B-A-D-R-SL/iris/pull/839) |
 | Work piled up at the end. 4 of the 12 pull requests were merged on the last day, the last one at 11:44 pm. [#816](https://github.com/B-A-D-R-SL/iris/pull/816) stayed open for 8 days. | [[Iteration 6 – Summary]] |
 | One fix was merged without a teammate's review, as were the 8 Dependabot updates. In another pull request, a later push dismissed the approval. | [#813](https://github.com/B-A-D-R-SL/iris/pull/813), [#827](https://github.com/B-A-D-R-SL/iris/pull/827), [[Iteration 6 – Code Review Report]] |
@@ -30,9 +30,9 @@ What happened to the Iteration 4 actions and to the points of Iteration 5 is on 
 | The two weak tests from the Release 1 audit are still there. | [[Iteration 6 – Unit Testing]] |
 | AI usage entries are behind. When this page was compiled, 6 of the 11 items had an entry. | [[Iteration 6 – AI Usage]] |
 
-## Proposed actions for Iteration 7
+## Actions for Iteration 7
 
-Owners and dates come from the issues of [milestone 37](https://github.com/B-A-D-R-SL/iris/milestone/37). Actions without an issue have no owner yet; the team can confirm or change them at its next meeting.
+Owners and dates come from the issues of [milestone 37](https://github.com/B-A-D-R-SL/iris/milestone/37).
 
 | Action | Owner | Due |
 | --- | --- | --- |

@@ -1,8 +1,10 @@
 **Release 2** · Iteration 6, December 2 to 15, 2026
 
-The 9 user stories of Iteration 6 carry the `signed-off` label. All nine labels were added on December 4, 2026, before the pull requests of these stories were merged (December 6 to 15). They record B.A.D.R.'s agreement with the stories, not with the finished work: [[Acceptance Criteria]] defines the label as B.A.D.R. confirming that the story works.
+The 9 user stories of Iteration 6 were pre-approved by B.A.D.R. at the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026), its last meeting with the team, where the team went through all the user stories ([[Iteration 4 – Stakeholder Review]]). There is no written sign-off; this page, written on December 23, 2026, is the record of the approval.
 
-There is no written sign-off. The date and the form of B.A.D.R.'s approval (meeting, call or message) are not recorded in the repository or on [[Meeting Minutes]]. The finished screens still have to be shown to B.A.D.R., at the review planned for January 18 or 19, 2027 ([[Iteration 6 – Stakeholder Review]]). This page was written on December 23, 2026 from the GitHub history.
+The `signed-off` label records this pre-approval. It was added to all nine stories on December 4, 2026, before their code was merged (December 6 to 15). The finished screens still have to be shown to B.A.D.R., at the review planned for January 18 or 19, 2027 ([[Iteration 6 – Stakeholder Review]]).
+
+How sign-off works is described on [[Acceptance Criteria]]: each story's acceptance criteria are listed in its issue, and the approval is recorded with the `signed-off` label.
 
 | Story | Pull requests | Acceptance criteria | `signed-off` label |
 | --- | --- | --- | --- |

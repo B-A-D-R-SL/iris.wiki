@@ -45,7 +45,7 @@ All 23 issues of the milestone are closed: the 11 items above and the 12 tasks o
 
 - **The gap left at the end of Release 1 is closed.** The account of an approved walk-in household can be linked to its file (US-93), so the household can browse and reserve in a running instance ([[Iteration 4 – Summary]]).
 - **Staging is not deployed.** Every `deploy-staging` run was skipped and GitHub records no deployment. The choice of an Azure subscription was planned for December 2 ([[Deployment Plan]]).
-- **Two small tasks of the plan were not done.** The two weak tests from the Release 1 audit are unchanged ([[Iteration 5 – Unit Testing]]), and no review with B.A.D.R. is recorded ([[Iteration 5 – Stakeholder Review]]).
+- **Two small tasks of the plan were not done.** The two weak tests from the Release 1 audit are unchanged ([[Iteration 5 – Unit Testing]]), and the review with B.A.D.R. was not held ([[Iteration 5 – Stakeholder Review]]).
 
 ## More on this iteration
 

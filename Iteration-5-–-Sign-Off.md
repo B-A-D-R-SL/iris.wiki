@@ -1,8 +1,8 @@
 **Release 2** · Iteration 5, November 18 to December 1, 2026
 
-The 8 user stories of Iteration 5 carry the `signed-off` label, which means that B.A.D.R. confirmed the story works ([[Acceptance Criteria]]). US-93 was labelled on November 25, 2026, the day it was merged. The other seven were labelled on December 4, 2026, three days after the end of the iteration.
+The user stories of Iteration 5 were pre-approved by B.A.D.R. at the [November 11, 2026 meeting](Meeting-Minutes#november-11-2026), its last meeting with the team, where the team went through all the user stories ([[Iteration 4 – Stakeholder Review]]). US-93 was opened three days later to complete US-18 (walk-in registration), which B.A.D.R. approved at the same meeting ([[Iteration 4 – Sign-Off]]). There is no written sign-off; this page, written on December 23, 2026, is the record of the approval.
 
-There is no written sign-off. The date and the form of B.A.D.R.'s approval (meeting, call or message) are not recorded in the repository or on [[Meeting Minutes]]. This page, written on December 23, 2026, shows what the GitHub history contains.
+The `signed-off` label records this pre-approval. It was added to US-93 on November 25, 2026, the day it was merged, and to the other seven stories on December 4, 2026. The finished screens still have to be shown to B.A.D.R., at the review planned for January 18 or 19, 2027 ([[Iteration 5 – Stakeholder Review]]).
 
 How sign-off works is described on [[Acceptance Criteria]]: each story's acceptance criteria are listed in its issue, and the approval is recorded with the `signed-off` label.
 
